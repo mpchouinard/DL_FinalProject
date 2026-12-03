@@ -55,7 +55,27 @@ jupyter notebook MintPilot.ipynb   # or: python -m src.mint_pilot
 Training compares fold 0 **pooled ESM** vs **MINT contextualized pooled** and writes
 `checkpoints/mint_pilot/metrics.json`.
 
-On Turing, run embedding and training on a GPU node (`sjupyter` or Open OnDemand), same as
+### Turing Slurm (commit the script, then submit)
+
+Yes — commit [`scripts/mint_pilot_gpu.sh`](scripts/mint_pilot_gpu.sh). You do **not** run the
+Python steps by hand on the login node; you only queue the script:
+
+```bash
+ssh <user>@turing.wpi.edu
+cd ~/DL_FinalProject
+git pull
+# one-time: venv, pip install -r requirements.txt, download models/mint.ckpt (see above)
+mkdir -p logs
+sbatch scripts/mint_pilot_gpu.sh
+```
+
+You can disconnect after `sbatch`. Check progress with `squeue -u $USER` and
+`tail -f logs/mint_pilot_<jobid>.out`.
+
+For a CS class account, edit the script: `#SBATCH --partition=academic` and
+`#SBATCH --gres=gpu:1` only.
+
+Interactive alternative: `sjupyter` or Open OnDemand — see
 [`CrossAttentionTraining.ipynb`](CrossAttentionTraining.ipynb).
 
 ## Files
