@@ -199,8 +199,9 @@ def train_one_fold(
             f"val mAP {val['map']:.4f}  val AUPRC {val['auprc']:.4f}"
         )
 
-        if val[config["select_by"]] > best_score:
-            best_score = val[config["select_by"]]
+        score = val[config["select_by"]]
+        if np.isfinite(score) and score > best_score:
+            best_score = score
             best_epoch = epoch
             best_val = val
             best_weights = {
@@ -210,8 +211,11 @@ def train_one_fold(
             print(f"  early stop (best epoch {best_epoch}, val mAP {best_score:.4f})")
             break
 
-    model.load_state_dict(best_weights)
-    if fold_id is not None:
+    if best_weights is not None:
+        model.load_state_dict(best_weights)
+    else:
+        print("  warning: no finite validation score; keeping last epoch weights")
+    if fold_id is not None and best_val is not None:
         print(f"  -> fold {fold_id} best val mAP {best_val['map']:.4f} (epoch {best_epoch})")
     return model, best_weights, best_val
 

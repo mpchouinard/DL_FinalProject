@@ -40,3 +40,8 @@ slurm-*.out
 
 # Training outputs
 checkpoints/
+
+# MINT checkpoint (large; download locally — see README)
+/models/
+*.ckpt
+embeddings/mint_pilot_pairs.npz
