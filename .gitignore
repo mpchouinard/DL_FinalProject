@@ -32,6 +32,7 @@ venv/
 /wandb/
 /outputs/
 slurm-*.out
+optuna_study.db
 
 # Editors and OS
 .vscode/
