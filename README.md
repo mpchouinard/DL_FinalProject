@@ -67,18 +67,20 @@ git pull
 # one-time: venv, pip install -r requirements.txt, download models/mint.ckpt (see above)
 mkdir -p logs
 
-# CS 541: account cs541 + partition short (see scripts/mint_pilot_gpu.sh)
+# CS 541: account cs541 + partition academic (NOT your email, NOT short alone)
 sacctmgr show associations user=$USER format=Account,Partition,QOS -p
 sbatch scripts/mint_pilot_gpu.sh
+# or explicitly:
+# sbatch --account=cs541 --partition=academic scripts/mint_pilot_gpu.sh
 ```
 
 You can disconnect after `sbatch`. Check progress with `squeue -u $USER` and
 `tail -f logs/mint_pilot_<jobid>.out`.
 
-**`Invalid account or account/partition combination`:** You must use **both**
-`--account` and `--partition` that match `sacctmgr` ([Turing FAQ #10](https://docs.turing.wpi.edu/help/faq/)).
-For CS 541 that is usually `--account=cs541` and `--partition=short` — not
-`short` alone and not `academic` unless your row says so.
+**`Invalid account or account/partition combination`:** Match **account + partition**
+([Turing FAQ #10](https://docs.turing.wpi.edu/help/faq/)). For CS 541:
+`--account=cs541` with `--partition=academic`. The QOS column (`long,quick,short`)
+is not the partition name. Do not use `nsfass@wpi.edu` as `--account`.
 
 Interactive alternative: `sjupyter` or Open OnDemand — see
 [`CrossAttentionTraining.ipynb`](CrossAttentionTraining.ipynb).

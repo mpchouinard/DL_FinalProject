@@ -2,15 +2,17 @@
 # Submit on Turing login node:
 #   cd ~/DL_FinalProject && mkdir -p logs && sbatch scripts/mint_pilot_gpu.sh
 #
-# CS 541 on Turing (sacctmgr shows Account=cs541, QOS long/short/quick):
-#   #SBATCH --account=cs541  and  --partition=short  (required together)
+# CS 541 (sacctmgr Account=cs541):
+#   Use --account=cs541  and  --partition=academic  (class GPU partition)
+#   NOT your email, and NOT partition=short — cs541 is not billed on "short".
 #
-# Other users: sacctmgr show associations user=$USER format=Account,Partition,QOS -p
-# and match --account + --partition to that output.
+# Debug access:
+#   sacctmgr show associations user=$USER format=Account,Partition,QOS -p
+#   sinfo -s
 
 #SBATCH --job-name=mint_pilot
 #SBATCH --account=cs541
-#SBATCH --partition=short
+#SBATCH --partition=academic
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
