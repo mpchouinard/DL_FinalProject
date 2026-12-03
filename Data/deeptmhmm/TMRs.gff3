@@ -1,0 +1,2986 @@
+##gff-version 3
+# ACTHR Length: 297
+# ACTHR Number of predicted TMRs: 7
+ACTHR	outside	1	28				
+ACTHR	TMhelix	29	49				
+ACTHR	inside	50	61				
+ACTHR	TMhelix	62	86				
+ACTHR	outside	87	104				
+ACTHR	TMhelix	105	126				
+ACTHR	inside	127	146				
+ACTHR	TMhelix	147	168				
+ACTHR	outside	169	173				
+ACTHR	TMhelix	174	194				
+ACTHR	inside	195	222				
+ACTHR	TMhelix	223	244				
+ACTHR	outside	245	254				
+ACTHR	TMhelix	255	278				
+ACTHR	inside	279	297				
+//
+# AEX-2-1 Length: 321
+# AEX-2-1 Number of predicted TMRs: 7
+AEX-2-1	outside	1	23				
+AEX-2-1	TMhelix	24	45				
+AEX-2-1	inside	46	56				
+AEX-2-1	TMhelix	57	76				
+AEX-2-1	outside	77	89				
+AEX-2-1	TMhelix	90	111				
+AEX-2-1	inside	112	131				
+AEX-2-1	TMhelix	132	153				
+AEX-2-1	outside	154	169				
+AEX-2-1	TMhelix	170	190				
+AEX-2-1	inside	191	221				
+AEX-2-1	TMhelix	222	237				
+AEX-2-1	outside	238	256				
+AEX-2-1	TMhelix	257	275				
+AEX-2-1	inside	276	321				
+//
+# AGTR1 Length: 359
+# AGTR1 Number of predicted TMRs: 7
+AGTR1	outside	1	27				
+AGTR1	TMhelix	28	52				
+AGTR1	inside	53	64				
+AGTR1	TMhelix	65	87				
+AGTR1	outside	88	102				
+AGTR1	TMhelix	103	124				
+AGTR1	inside	125	142				
+AGTR1	TMhelix	143	162				
+AGTR1	outside	163	192				
+AGTR1	TMhelix	193	214				
+AGTR1	inside	215	240				
+AGTR1	TMhelix	241	262				
+AGTR1	outside	263	275				
+AGTR1	TMhelix	276	296				
+AGTR1	inside	297	359				
+//
+# AGTR2 Length: 363
+# AGTR2 Number of predicted TMRs: 7
+AGTR2	outside	1	45				
+AGTR2	TMhelix	46	71				
+AGTR2	inside	72	80				
+AGTR2	TMhelix	81	102				
+AGTR2	outside	103	119				
+AGTR2	TMhelix	120	140				
+AGTR2	inside	141	160				
+AGTR2	TMhelix	161	179				
+AGTR2	outside	180	208				
+AGTR2	TMhelix	209	234				
+AGTR2	inside	235	256				
+AGTR2	TMhelix	257	278				
+AGTR2	outside	279	297				
+AGTR2	TMhelix	298	318				
+AGTR2	inside	319	363				
+//
+# APJ Length: 380
+# APJ Number of predicted TMRs: 7
+APJ	outside	1	30				
+APJ	TMhelix	31	52				
+APJ	inside	53	65				
+APJ	TMhelix	66	87				
+APJ	outside	88	103				
+APJ	TMhelix	104	125				
+APJ	inside	126	147				
+APJ	TMhelix	148	169				
+APJ	outside	170	198				
+APJ	TMhelix	199	220				
+APJ	inside	221	249				
+APJ	TMhelix	250	273				
+APJ	outside	274	289				
+APJ	TMhelix	290	311				
+APJ	inside	312	380				
+//
+# Allatostatin-A_receptor_1 Length: 352
+# Allatostatin-A_receptor_1 Number of predicted TMRs: 7
+Allatostatin-A_receptor_1	outside	1	33				
+Allatostatin-A_receptor_1	TMhelix	34	57				
+Allatostatin-A_receptor_1	inside	58	69				
+Allatostatin-A_receptor_1	TMhelix	70	90				
+Allatostatin-A_receptor_1	outside	91	107				
+Allatostatin-A_receptor_1	TMhelix	108	129				
+Allatostatin-A_receptor_1	inside	130	149				
+Allatostatin-A_receptor_1	TMhelix	150	170				
+Allatostatin-A_receptor_1	outside	171	200				
+Allatostatin-A_receptor_1	TMhelix	201	223				
+Allatostatin-A_receptor_1	inside	224	252				
+Allatostatin-A_receptor_1	TMhelix	253	273				
+Allatostatin-A_receptor_1	outside	274	290				
+Allatostatin-A_receptor_1	TMhelix	291	311				
+Allatostatin-A_receptor_1	inside	312	352				
+//
+# Allatostatin-C_receptor_1 Length: 366
+# Allatostatin-C_receptor_1 Number of predicted TMRs: 7
+Allatostatin-C_receptor_1	outside	1	26				
+Allatostatin-C_receptor_1	TMhelix	27	52				
+Allatostatin-C_receptor_1	inside	53	62				
+Allatostatin-C_receptor_1	TMhelix	63	84				
+Allatostatin-C_receptor_1	outside	85	99				
+Allatostatin-C_receptor_1	TMhelix	100	121				
+Allatostatin-C_receptor_1	inside	122	141				
+Allatostatin-C_receptor_1	TMhelix	142	162				
+Allatostatin-C_receptor_1	outside	163	190				
+Allatostatin-C_receptor_1	TMhelix	191	213				
+Allatostatin-C_receptor_1	inside	214	240				
+Allatostatin-C_receptor_1	TMhelix	241	261				
+Allatostatin-C_receptor_1	outside	262	277				
+Allatostatin-C_receptor_1	TMhelix	278	301				
+Allatostatin-C_receptor_1	inside	302	366				
+//
+# Allatotropin_receptor_1 Length: 342
+# Allatotropin_receptor_1 Number of predicted TMRs: 7
+Allatotropin_receptor_1	outside	1	12				
+Allatotropin_receptor_1	TMhelix	13	36				
+Allatotropin_receptor_1	inside	37	48				
+Allatotropin_receptor_1	TMhelix	49	72				
+Allatotropin_receptor_1	outside	73	86				
+Allatotropin_receptor_1	TMhelix	87	108				
+Allatotropin_receptor_1	inside	109	128				
+Allatotropin_receptor_1	TMhelix	129	149				
+Allatotropin_receptor_1	outside	150	176				
+Allatotropin_receptor_1	TMhelix	177	203				
+Allatotropin_receptor_1	inside	204	242				
+Allatotropin_receptor_1	TMhelix	243	263				
+Allatotropin_receptor_1	outside	264	277				
+Allatotropin_receptor_1	TMhelix	278	301				
+Allatotropin_receptor_1	inside	302	342				
+//
+# Allatotropin_receptor_2 Length: 416
+# Allatotropin_receptor_2 Number of predicted TMRs: 7
+Allatotropin_receptor_2	outside	1	65				
+Allatotropin_receptor_2	TMhelix	66	89				
+Allatotropin_receptor_2	inside	90	101				
+Allatotropin_receptor_2	TMhelix	102	125				
+Allatotropin_receptor_2	outside	126	139				
+Allatotropin_receptor_2	TMhelix	140	161				
+Allatotropin_receptor_2	inside	162	181				
+Allatotropin_receptor_2	TMhelix	182	202				
+Allatotropin_receptor_2	outside	203	229				
+Allatotropin_receptor_2	TMhelix	230	256				
+Allatotropin_receptor_2	inside	257	295				
+Allatotropin_receptor_2	TMhelix	296	316				
+Allatotropin_receptor_2	outside	317	330				
+Allatotropin_receptor_2	TMhelix	331	351				
+Allatotropin_receptor_2	inside	352	416				
+//
+# BKRB1 Length: 353
+# BKRB1 Number of predicted TMRs: 7
+BKRB1	outside	1	38				
+BKRB1	TMhelix	39	63				
+BKRB1	inside	64	73				
+BKRB1	TMhelix	74	94				
+BKRB1	outside	95	107				
+BKRB1	TMhelix	108	133				
+BKRB1	inside	134	153				
+BKRB1	TMhelix	154	175				
+BKRB1	outside	176	199				
+BKRB1	TMhelix	200	223				
+BKRB1	inside	224	250				
+BKRB1	TMhelix	251	272				
+BKRB1	outside	273	288				
+BKRB1	TMhelix	289	315				
+BKRB1	inside	316	353				
+//
+# BKRB2 Length: 391
+# BKRB2 Number of predicted TMRs: 7
+BKRB2	outside	1	61				
+BKRB2	TMhelix	62	82				
+BKRB2	inside	83	93				
+BKRB2	TMhelix	94	115				
+BKRB2	outside	116	132				
+BKRB2	TMhelix	133	153				
+BKRB2	inside	154	175				
+BKRB2	TMhelix	176	197				
+BKRB2	outside	198	221				
+BKRB2	TMhelix	222	245				
+BKRB2	inside	246	269				
+BKRB2	TMhelix	270	292				
+BKRB2	outside	293	311				
+BKRB2	TMhelix	312	335				
+BKRB2	inside	336	391				
+//
+# C3AR Length: 482
+# C3AR Number of predicted TMRs: 7
+C3AR	outside	1	24				
+C3AR	TMhelix	25	47				
+C3AR	inside	48	58				
+C3AR	TMhelix	59	84				
+C3AR	outside	85	97				
+C3AR	TMhelix	98	118				
+C3AR	inside	119	137				
+C3AR	TMhelix	138	159				
+C3AR	outside	160	340				
+C3AR	TMhelix	341	361				
+C3AR	inside	362	377				
+C3AR	TMhelix	378	402				
+C3AR	outside	403	417				
+C3AR	TMhelix	418	438				
+C3AR	inside	439	482				
+//
+# CALCR Length: 474
+# CALCR Number of predicted TMRs: 7
+CALCR	signal	1	24				
+CALCR	outside	25	146				
+CALCR	TMhelix	147	169				
+CALCR	inside	170	182				
+CALCR	TMhelix	183	204				
+CALCR	outside	205	217				
+CALCR	TMhelix	218	242				
+CALCR	inside	243	260				
+CALCR	TMhelix	261	283				
+CALCR	outside	284	294				
+CALCR	TMhelix	295	318				
+CALCR	inside	319	340				
+CALCR	TMhelix	341	359				
+CALCR	outside	360	367				
+CALCR	TMhelix	368	394				
+CALCR	inside	395	474				
+//
+# CCKAR Length: 428
+# CCKAR Number of predicted TMRs: 7
+CCKAR	outside	1	41				
+CCKAR	TMhelix	42	67				
+CCKAR	inside	68	77				
+CCKAR	TMhelix	78	104				
+CCKAR	outside	105	115				
+CCKAR	TMhelix	116	137				
+CCKAR	inside	138	157				
+CCKAR	TMhelix	158	178				
+CCKAR	outside	179	210				
+CCKAR	TMhelix	211	234				
+CCKAR	inside	235	313				
+CCKAR	TMhelix	314	334				
+CCKAR	outside	335	349				
+CCKAR	TMhelix	350	373				
+CCKAR	inside	374	428				
+//
+# CCR6 Length: 374
+# CCR6 Number of predicted TMRs: 7
+CCR6	outside	1	47				
+CCR6	TMhelix	48	74				
+CCR6	inside	75	83				
+CCR6	TMhelix	84	104				
+CCR6	outside	105	119				
+CCR6	TMhelix	120	141				
+CCR6	inside	142	159				
+CCR6	TMhelix	160	180				
+CCR6	outside	181	211				
+CCR6	TMhelix	212	238				
+CCR6	inside	239	254				
+CCR6	TMhelix	255	279				
+CCR6	outside	280	303				
+CCR6	TMhelix	304	321				
+CCR6	inside	322	374				
+//
+# CKR-1-1 Length: 421
+# CKR-1-1 Number of predicted TMRs: 7
+CKR-1-1	outside	1	13				
+CKR-1-1	TMhelix	14	38				
+CKR-1-1	inside	39	50				
+CKR-1-1	TMhelix	51	77				
+CKR-1-1	outside	78	88				
+CKR-1-1	TMhelix	89	110				
+CKR-1-1	inside	111	130				
+CKR-1-1	TMhelix	131	152				
+CKR-1-1	outside	153	172				
+CKR-1-1	TMhelix	173	195				
+CKR-1-1	inside	196	307				
+CKR-1-1	TMhelix	308	328				
+CKR-1-1	outside	329	344				
+CKR-1-1	TMhelix	345	367				
+CKR-1-1	inside	368	421				
+//
+# CKR-2-1 Length: 399
+# CKR-2-1 Number of predicted TMRs: 7
+CKR-2-1	outside	1	18				
+CKR-2-1	TMhelix	19	44				
+CKR-2-1	inside	45	54				
+CKR-2-1	TMhelix	55	81				
+CKR-2-1	outside	82	92				
+CKR-2-1	TMhelix	93	114				
+CKR-2-1	inside	115	134				
+CKR-2-1	TMhelix	135	156				
+CKR-2-1	outside	157	178				
+CKR-2-1	TMhelix	179	206				
+CKR-2-1	inside	207	298				
+CKR-2-1	TMhelix	299	322				
+CKR-2-1	outside	323	338				
+CKR-2-1	TMhelix	339	361				
+CKR-2-1	inside	362	399				
+//
+# CRFR1 Length: 444
+# CRFR1 Number of predicted TMRs: 7
+CRFR1	signal	1	23				
+CRFR1	outside	24	117				
+CRFR1	TMhelix	118	139				
+CRFR1	inside	140	178				
+CRFR1	TMhelix	179	203				
+CRFR1	outside	204	218				
+CRFR1	TMhelix	219	247				
+CRFR1	inside	248	254				
+CRFR1	TMhelix	255	282				
+CRFR1	outside	283	298				
+CRFR1	TMhelix	299	324				
+CRFR1	inside	325	335				
+CRFR1	TMhelix	336	360				
+CRFR1	outside	361	367				
+CRFR1	TMhelix	368	396				
+CRFR1	inside	397	444				
+//
+# CRFR2 Length: 411
+# CRFR2 Number of predicted TMRs: 7
+CRFR2	outside	1	114				
+CRFR2	TMhelix	115	137				
+CRFR2	inside	138	150				
+CRFR2	TMhelix	151	171				
+CRFR2	outside	172	185				
+CRFR2	TMhelix	186	206				
+CRFR2	inside	207	224				
+CRFR2	TMhelix	225	248				
+CRFR2	outside	249	262				
+CRFR2	TMhelix	263	285				
+CRFR2	inside	286	307				
+CRFR2	TMhelix	308	328				
+CRFR2	outside	329	336				
+CRFR2	TMhelix	337	362				
+CRFR2	inside	363	411				
+//
+# DH31-like_receptor_1 Length: 404
+# DH31-like_receptor_1 Number of predicted TMRs: 7
+DH31-like_receptor_1	outside	1	107				
+DH31-like_receptor_1	TMhelix	108	129				
+DH31-like_receptor_1	inside	130	142				
+DH31-like_receptor_1	TMhelix	143	164				
+DH31-like_receptor_1	outside	165	177				
+DH31-like_receptor_1	TMhelix	178	202				
+DH31-like_receptor_1	inside	203	217				
+DH31-like_receptor_1	TMhelix	218	240				
+DH31-like_receptor_1	outside	241	256				
+DH31-like_receptor_1	TMhelix	257	279				
+DH31-like_receptor_1	inside	280	301				
+DH31-like_receptor_1	TMhelix	302	322				
+DH31-like_receptor_1	outside	323	332				
+DH31-like_receptor_1	TMhelix	333	356				
+DH31-like_receptor_1	inside	357	404				
+//
+# DH31-like_receptor_2 Length: 359
+# DH31-like_receptor_2 Number of predicted TMRs: 7
+DH31-like_receptor_2	outside	1	48				
+DH31-like_receptor_2	TMhelix	49	71				
+DH31-like_receptor_2	inside	72	84				
+DH31-like_receptor_2	TMhelix	85	107				
+DH31-like_receptor_2	outside	108	122				
+DH31-like_receptor_2	TMhelix	123	144				
+DH31-like_receptor_2	inside	145	164				
+DH31-like_receptor_2	TMhelix	165	186				
+DH31-like_receptor_2	outside	187	206				
+DH31-like_receptor_2	TMhelix	207	229				
+DH31-like_receptor_2	inside	230	258				
+DH31-like_receptor_2	TMhelix	259	279				
+DH31-like_receptor_2	outside	280	293				
+DH31-like_receptor_2	TMhelix	294	314				
+DH31-like_receptor_2	inside	315	359				
+//
+# DMSR-1-1 Length: 510
+# DMSR-1-1 Number of predicted TMRs: 7
+DMSR-1-1	outside	1	32				
+DMSR-1-1	TMhelix	33	56				
+DMSR-1-1	inside	57	67				
+DMSR-1-1	TMhelix	68	88				
+DMSR-1-1	outside	89	109				
+DMSR-1-1	TMhelix	110	135				
+DMSR-1-1	inside	136	156				
+DMSR-1-1	TMhelix	157	177				
+DMSR-1-1	outside	178	219				
+DMSR-1-1	TMhelix	220	245				
+DMSR-1-1	inside	246	306				
+DMSR-1-1	TMhelix	307	331				
+DMSR-1-1	outside	332	343				
+DMSR-1-1	TMhelix	344	364				
+DMSR-1-1	inside	365	510				
+//
+# DMSR-1-2 Length: 441
+# DMSR-1-2 Number of predicted TMRs: 7
+DMSR-1-2	outside	1	32				
+DMSR-1-2	TMhelix	33	56				
+DMSR-1-2	inside	57	66				
+DMSR-1-2	TMhelix	67	88				
+DMSR-1-2	outside	89	109				
+DMSR-1-2	TMhelix	110	135				
+DMSR-1-2	inside	136	156				
+DMSR-1-2	TMhelix	157	177				
+DMSR-1-2	outside	178	219				
+DMSR-1-2	TMhelix	220	245				
+DMSR-1-2	inside	246	306				
+DMSR-1-2	TMhelix	307	331				
+DMSR-1-2	outside	332	343				
+DMSR-1-2	TMhelix	344	362				
+DMSR-1-2	inside	363	441				
+//
+# DMSR-2-1 Length: 407
+# DMSR-2-1 Number of predicted TMRs: 7
+DMSR-2-1	outside	1	34				
+DMSR-2-1	TMhelix	35	55				
+DMSR-2-1	inside	56	66				
+DMSR-2-1	TMhelix	67	85				
+DMSR-2-1	outside	86	106				
+DMSR-2-1	TMhelix	107	129				
+DMSR-2-1	inside	130	153				
+DMSR-2-1	TMhelix	154	173				
+DMSR-2-1	outside	174	221				
+DMSR-2-1	TMhelix	222	247				
+DMSR-2-1	inside	248	276				
+DMSR-2-1	TMhelix	277	301				
+DMSR-2-1	outside	302	311				
+DMSR-2-1	TMhelix	312	334				
+DMSR-2-1	inside	335	407				
+//
+# DMSR-3-1 Length: 376
+# DMSR-3-1 Number of predicted TMRs: 7
+DMSR-3-1	outside	1	23				
+DMSR-3-1	TMhelix	24	44				
+DMSR-3-1	inside	45	56				
+DMSR-3-1	TMhelix	57	78				
+DMSR-3-1	outside	79	100				
+DMSR-3-1	TMhelix	101	122				
+DMSR-3-1	inside	123	147				
+DMSR-3-1	TMhelix	148	166				
+DMSR-3-1	outside	167	206				
+DMSR-3-1	TMhelix	207	227				
+DMSR-3-1	inside	228	257				
+DMSR-3-1	TMhelix	258	279				
+DMSR-3-1	outside	280	290				
+DMSR-3-1	TMhelix	291	311				
+DMSR-3-1	inside	312	376				
+//
+# DMSR-5-1 Length: 401
+# DMSR-5-1 Number of predicted TMRs: 7
+DMSR-5-1	outside	1	31				
+DMSR-5-1	TMhelix	32	55				
+DMSR-5-1	inside	56	67				
+DMSR-5-1	TMhelix	68	89				
+DMSR-5-1	outside	90	108				
+DMSR-5-1	TMhelix	109	135				
+DMSR-5-1	inside	136	155				
+DMSR-5-1	TMhelix	156	174				
+DMSR-5-1	outside	175	217				
+DMSR-5-1	TMhelix	218	243				
+DMSR-5-1	inside	244	304				
+DMSR-5-1	TMhelix	305	329				
+DMSR-5-1	outside	330	337				
+DMSR-5-1	TMhelix	338	363				
+DMSR-5-1	inside	364	401				
+//
+# DMSR-6-1 Length: 394
+# DMSR-6-1 Number of predicted TMRs: 7
+DMSR-6-1	outside	1	32				
+DMSR-6-1	TMhelix	33	55				
+DMSR-6-1	inside	56	67				
+DMSR-6-1	TMhelix	68	88				
+DMSR-6-1	outside	89	111				
+DMSR-6-1	TMhelix	112	132				
+DMSR-6-1	inside	133	150				
+DMSR-6-1	TMhelix	151	171				
+DMSR-6-1	outside	172	209				
+DMSR-6-1	TMhelix	210	230				
+DMSR-6-1	inside	231	261				
+DMSR-6-1	TMhelix	262	287				
+DMSR-6-1	outside	288	298				
+DMSR-6-1	TMhelix	299	320				
+DMSR-6-1	inside	321	394				
+//
+# DMSR-7-1 Length: 429
+# DMSR-7-1 Number of predicted TMRs: 7
+DMSR-7-1	outside	1	33				
+DMSR-7-1	TMhelix	34	57				
+DMSR-7-1	inside	58	69				
+DMSR-7-1	TMhelix	70	90				
+DMSR-7-1	outside	91	110				
+DMSR-7-1	TMhelix	111	136				
+DMSR-7-1	inside	137	158				
+DMSR-7-1	TMhelix	159	177				
+DMSR-7-1	outside	178	225				
+DMSR-7-1	TMhelix	226	246				
+DMSR-7-1	inside	247	287				
+DMSR-7-1	TMhelix	288	313				
+DMSR-7-1	outside	314	321				
+DMSR-7-1	TMhelix	322	348				
+DMSR-7-1	inside	349	429				
+//
+# DMSR-8-2 Length: 483
+# DMSR-8-2 Number of predicted TMRs: 7
+DMSR-8-2	outside	1	25				
+DMSR-8-2	TMhelix	26	48				
+DMSR-8-2	inside	49	60				
+DMSR-8-2	TMhelix	61	81				
+DMSR-8-2	outside	82	107				
+DMSR-8-2	TMhelix	108	128				
+DMSR-8-2	inside	129	149				
+DMSR-8-2	TMhelix	150	170				
+DMSR-8-2	outside	171	209				
+DMSR-8-2	TMhelix	210	235				
+DMSR-8-2	inside	236	264				
+DMSR-8-2	TMhelix	265	289				
+DMSR-8-2	outside	290	298				
+DMSR-8-2	TMhelix	299	325				
+DMSR-8-2	inside	326	483				
+//
+# EDNRA Length: 427
+# EDNRA Number of predicted TMRs: 7
+EDNRA	signal	1	20				
+EDNRA	outside	21	80				
+EDNRA	TMhelix	81	103				
+EDNRA	inside	104	116				
+EDNRA	TMhelix	117	142				
+EDNRA	outside	143	155				
+EDNRA	TMhelix	156	181				
+EDNRA	inside	182	201				
+EDNRA	TMhelix	202	223				
+EDNRA	outside	224	249				
+EDNRA	TMhelix	250	276				
+EDNRA	inside	277	306				
+EDNRA	TMhelix	307	328				
+EDNRA	outside	329	345				
+EDNRA	TMhelix	346	371				
+EDNRA	inside	372	427				
+//
+# EDNRB Length: 442
+# EDNRB Number of predicted TMRs: 7
+EDNRB	signal	1	26				
+EDNRB	outside	27	98				
+EDNRB	TMhelix	99	124				
+EDNRB	inside	125	137				
+EDNRB	TMhelix	138	163				
+EDNRB	outside	164	171				
+EDNRB	TMhelix	172	197				
+EDNRB	inside	198	217				
+EDNRB	TMhelix	218	239				
+EDNRB	outside	240	267				
+EDNRB	TMhelix	268	294				
+EDNRB	inside	295	323				
+EDNRB	TMhelix	324	345				
+EDNRB	outside	346	362				
+EDNRB	TMhelix	363	388				
+EDNRB	inside	389	442				
+//
+# EFLGamide_receptor_1 Length: 431
+# EFLGamide_receptor_1 Number of predicted TMRs: 7
+EFLGamide_receptor_1	outside	1	52				
+EFLGamide_receptor_1	TMhelix	53	78				
+EFLGamide_receptor_1	inside	79	88				
+EFLGamide_receptor_1	TMhelix	89	110				
+EFLGamide_receptor_1	outside	111	128				
+EFLGamide_receptor_1	TMhelix	129	150				
+EFLGamide_receptor_1	inside	151	173				
+EFLGamide_receptor_1	TMhelix	174	194				
+EFLGamide_receptor_1	outside	195	219				
+EFLGamide_receptor_1	TMhelix	220	245				
+EFLGamide_receptor_1	inside	246	281				
+EFLGamide_receptor_1	TMhelix	282	302				
+EFLGamide_receptor_1	outside	303	314				
+EFLGamide_receptor_1	TMhelix	315	335				
+EFLGamide_receptor_1	inside	336	431				
+//
+# EGL-6-1 Length: 395
+# EGL-6-1 Number of predicted TMRs: 7
+EGL-6-1	outside	1	34				
+EGL-6-1	TMhelix	35	58				
+EGL-6-1	inside	59	68				
+EGL-6-1	TMhelix	69	90				
+EGL-6-1	outside	91	111				
+EGL-6-1	TMhelix	112	134				
+EGL-6-1	inside	135	156				
+EGL-6-1	TMhelix	157	177				
+EGL-6-1	outside	178	213				
+EGL-6-1	TMhelix	214	239				
+EGL-6-1	inside	240	280				
+EGL-6-1	TMhelix	281	305				
+EGL-6-1	outside	306	316				
+EGL-6-1	TMhelix	317	337				
+EGL-6-1	inside	338	395				
+//
+# EGL-6-2 Length: 384
+# EGL-6-2 Number of predicted TMRs: 7
+EGL-6-2	outside	1	23				
+EGL-6-2	TMhelix	24	47				
+EGL-6-2	inside	48	57				
+EGL-6-2	TMhelix	58	79				
+EGL-6-2	outside	80	100				
+EGL-6-2	TMhelix	101	123				
+EGL-6-2	inside	124	145				
+EGL-6-2	TMhelix	146	166				
+EGL-6-2	outside	167	202				
+EGL-6-2	TMhelix	203	228				
+EGL-6-2	inside	229	269				
+EGL-6-2	TMhelix	270	294				
+EGL-6-2	outside	295	305				
+EGL-6-2	TMhelix	306	326				
+EGL-6-2	inside	327	384				
+//
+# Elevenin_receptor_1 Length: 501
+# Elevenin_receptor_1 Number of predicted TMRs: 7
+Elevenin_receptor_1	outside	1	92				
+Elevenin_receptor_1	TMhelix	93	119				
+Elevenin_receptor_1	inside	120	129				
+Elevenin_receptor_1	TMhelix	130	151				
+Elevenin_receptor_1	outside	152	168				
+Elevenin_receptor_1	TMhelix	169	189				
+Elevenin_receptor_1	inside	190	209				
+Elevenin_receptor_1	TMhelix	210	230				
+Elevenin_receptor_1	outside	231	257				
+Elevenin_receptor_1	TMhelix	258	280				
+Elevenin_receptor_1	inside	281	342				
+Elevenin_receptor_1	TMhelix	343	364				
+Elevenin_receptor_1	outside	365	380				
+Elevenin_receptor_1	TMhelix	381	403				
+Elevenin_receptor_1	inside	404	501				
+//
+# Elevenin_receptor_2 Length: 413
+# Elevenin_receptor_2 Number of predicted TMRs: 7
+Elevenin_receptor_2	outside	1	34				
+Elevenin_receptor_2	TMhelix	35	61				
+Elevenin_receptor_2	inside	62	71				
+Elevenin_receptor_2	TMhelix	72	93				
+Elevenin_receptor_2	outside	94	109				
+Elevenin_receptor_2	TMhelix	110	131				
+Elevenin_receptor_2	inside	132	151				
+Elevenin_receptor_2	TMhelix	152	172				
+Elevenin_receptor_2	outside	173	200				
+Elevenin_receptor_2	TMhelix	201	223				
+Elevenin_receptor_2	inside	224	274				
+Elevenin_receptor_2	TMhelix	275	295				
+Elevenin_receptor_2	outside	296	312				
+Elevenin_receptor_2	TMhelix	313	335				
+Elevenin_receptor_2	inside	336	413				
+//
+# Excitatory_peptide_receptor_1 Length: 382
+# Excitatory_peptide_receptor_1 Number of predicted TMRs: 7
+Excitatory_peptide_receptor_1	outside	1	46				
+Excitatory_peptide_receptor_1	TMhelix	47	69				
+Excitatory_peptide_receptor_1	inside	70	81				
+Excitatory_peptide_receptor_1	TMhelix	82	106				
+Excitatory_peptide_receptor_1	outside	107	119				
+Excitatory_peptide_receptor_1	TMhelix	120	141				
+Excitatory_peptide_receptor_1	inside	142	162				
+Excitatory_peptide_receptor_1	TMhelix	163	183				
+Excitatory_peptide_receptor_1	outside	184	214				
+Excitatory_peptide_receptor_1	TMhelix	215	235				
+Excitatory_peptide_receptor_1	inside	236	271				
+Excitatory_peptide_receptor_1	TMhelix	272	293				
+Excitatory_peptide_receptor_1	outside	294	306				
+Excitatory_peptide_receptor_1	TMhelix	307	330				
+Excitatory_peptide_receptor_1	inside	331	382				
+//
+# FLamide_receptor_1 Length: 382
+# FLamide_receptor_1 Number of predicted TMRs: 7
+FLamide_receptor_1	outside	1	47				
+FLamide_receptor_1	TMhelix	48	70				
+FLamide_receptor_1	inside	71	83				
+FLamide_receptor_1	TMhelix	84	103				
+FLamide_receptor_1	outside	104	121				
+FLamide_receptor_1	TMhelix	122	143				
+FLamide_receptor_1	inside	144	163				
+FLamide_receptor_1	TMhelix	164	184				
+FLamide_receptor_1	outside	185	209				
+FLamide_receptor_1	TMhelix	210	232				
+FLamide_receptor_1	inside	233	262				
+FLamide_receptor_1	TMhelix	263	284				
+FLamide_receptor_1	outside	285	297				
+FLamide_receptor_1	TMhelix	298	318				
+FLamide_receptor_1	inside	319	382				
+//
+# FMRFamide_receptor_1 Length: 448
+# FMRFamide_receptor_1 Number of predicted TMRs: 7
+FMRFamide_receptor_1	outside	1	53				
+FMRFamide_receptor_1	TMhelix	54	76				
+FMRFamide_receptor_1	inside	77	88				
+FMRFamide_receptor_1	TMhelix	89	109				
+FMRFamide_receptor_1	outside	110	126				
+FMRFamide_receptor_1	TMhelix	127	148				
+FMRFamide_receptor_1	inside	149	168				
+FMRFamide_receptor_1	TMhelix	169	188				
+FMRFamide_receptor_1	outside	189	220				
+FMRFamide_receptor_1	TMhelix	221	241				
+FMRFamide_receptor_1	inside	242	273				
+FMRFamide_receptor_1	TMhelix	274	295				
+FMRFamide_receptor_1	outside	296	312				
+FMRFamide_receptor_1	TMhelix	313	336				
+FMRFamide_receptor_1	inside	337	448				
+//
+# FPR1 Length: 350
+# FPR1 Number of predicted TMRs: 7
+FPR1	outside	1	26				
+FPR1	TMhelix	27	50				
+FPR1	inside	51	61				
+FPR1	TMhelix	62	83				
+FPR1	outside	84	100				
+FPR1	TMhelix	101	121				
+FPR1	inside	122	140				
+FPR1	TMhelix	141	162				
+FPR1	outside	163	205				
+FPR1	TMhelix	206	226				
+FPR1	inside	227	242				
+FPR1	TMhelix	243	266				
+FPR1	outside	267	284				
+FPR1	TMhelix	285	305				
+FPR1	inside	306	350				
+//
+# FPR2 Length: 351
+# FPR2 Number of predicted TMRs: 7
+FPR2	outside	1	27				
+FPR2	TMhelix	28	50				
+FPR2	inside	51	61				
+FPR2	TMhelix	62	83				
+FPR2	outside	84	100				
+FPR2	TMhelix	101	121				
+FPR2	inside	122	140				
+FPR2	TMhelix	141	162				
+FPR2	outside	163	205				
+FPR2	TMhelix	206	226				
+FPR2	inside	227	242				
+FPR2	TMhelix	243	266				
+FPR2	outside	267	286				
+FPR2	TMhelix	287	306				
+FPR2	inside	307	351				
+//
+# FPR3 Length: 353
+# FPR3 Number of predicted TMRs: 7
+FPR3	outside	1	27				
+FPR3	TMhelix	28	50				
+FPR3	inside	51	61				
+FPR3	TMhelix	62	83				
+FPR3	outside	84	100				
+FPR3	TMhelix	101	121				
+FPR3	inside	122	140				
+FPR3	TMhelix	141	162				
+FPR3	outside	163	205				
+FPR3	TMhelix	206	226				
+FPR3	inside	227	242				
+FPR3	TMhelix	243	266				
+FPR3	outside	267	286				
+FPR3	TMhelix	287	306				
+FPR3	inside	307	353				
+//
+# FRPR-15-1 Length: 433
+# FRPR-15-1 Number of predicted TMRs: 7
+FRPR-15-1	outside	1	24				
+FRPR-15-1	TMhelix	25	45				
+FRPR-15-1	inside	46	56				
+FRPR-15-1	TMhelix	57	79				
+FRPR-15-1	outside	80	97				
+FRPR-15-1	TMhelix	98	122				
+FRPR-15-1	inside	123	144				
+FRPR-15-1	TMhelix	145	163				
+FRPR-15-1	outside	164	199				
+FRPR-15-1	TMhelix	200	220				
+FRPR-15-1	inside	221	295				
+FRPR-15-1	TMhelix	296	318				
+FRPR-15-1	outside	319	331				
+FRPR-15-1	TMhelix	332	354				
+FRPR-15-1	inside	355	433				
+//
+# FRPR-16-1 Length: 340
+# FRPR-16-1 Number of predicted TMRs: 7
+FRPR-16-1	outside	1	10				
+FRPR-16-1	TMhelix	11	31				
+FRPR-16-1	inside	32	44				
+FRPR-16-1	TMhelix	45	66				
+FRPR-16-1	outside	67	92				
+FRPR-16-1	TMhelix	93	113				
+FRPR-16-1	inside	114	136				
+FRPR-16-1	TMhelix	137	154				
+FRPR-16-1	outside	155	178				
+FRPR-16-1	TMhelix	179	201				
+FRPR-16-1	inside	202	231				
+FRPR-16-1	TMhelix	232	252				
+FRPR-16-1	outside	253	269				
+FRPR-16-1	TMhelix	270	292				
+FRPR-16-1	inside	293	340				
+//
+# FRPR-18-1 Length: 411
+# FRPR-18-1 Number of predicted TMRs: 7
+FRPR-18-1	outside	1	5				
+FRPR-18-1	TMhelix	6	29				
+FRPR-18-1	inside	30	40				
+FRPR-18-1	TMhelix	41	63				
+FRPR-18-1	outside	64	84				
+FRPR-18-1	TMhelix	85	106				
+FRPR-18-1	inside	107	129				
+FRPR-18-1	TMhelix	130	147				
+FRPR-18-1	outside	148	178				
+FRPR-18-1	TMhelix	179	199				
+FRPR-18-1	inside	200	226				
+FRPR-18-1	TMhelix	227	248				
+FRPR-18-1	outside	249	264				
+FRPR-18-1	TMhelix	265	290				
+FRPR-18-1	inside	291	411				
+//
+# FRPR-18-2 Length: 432
+# FRPR-18-2 Number of predicted TMRs: 7
+FRPR-18-2	outside	1	5				
+FRPR-18-2	TMhelix	6	29				
+FRPR-18-2	inside	30	40				
+FRPR-18-2	TMhelix	41	63				
+FRPR-18-2	outside	64	84				
+FRPR-18-2	TMhelix	85	106				
+FRPR-18-2	inside	107	129				
+FRPR-18-2	TMhelix	130	147				
+FRPR-18-2	outside	148	178				
+FRPR-18-2	TMhelix	179	199				
+FRPR-18-2	inside	200	226				
+FRPR-18-2	TMhelix	227	248				
+FRPR-18-2	outside	249	264				
+FRPR-18-2	TMhelix	265	290				
+FRPR-18-2	inside	291	432				
+//
+# FRPR-19-1 Length: 387
+# FRPR-19-1 Number of predicted TMRs: 7
+FRPR-19-1	outside	1	63				
+FRPR-19-1	TMhelix	64	87				
+FRPR-19-1	inside	88	99				
+FRPR-19-1	TMhelix	100	122				
+FRPR-19-1	outside	123	144				
+FRPR-19-1	TMhelix	145	165				
+FRPR-19-1	inside	166	185				
+FRPR-19-1	TMhelix	186	206				
+FRPR-19-1	outside	207	239				
+FRPR-19-1	TMhelix	240	263				
+FRPR-19-1	inside	264	301				
+FRPR-19-1	TMhelix	302	323				
+FRPR-19-1	outside	324	334				
+FRPR-19-1	TMhelix	335	357				
+FRPR-19-1	inside	358	387				
+//
+# FRPR-19-2 Length: 390
+# FRPR-19-2 Number of predicted TMRs: 7
+FRPR-19-2	outside	1	63				
+FRPR-19-2	TMhelix	64	87				
+FRPR-19-2	inside	88	99				
+FRPR-19-2	TMhelix	100	122				
+FRPR-19-2	outside	123	144				
+FRPR-19-2	TMhelix	145	165				
+FRPR-19-2	inside	166	185				
+FRPR-19-2	TMhelix	186	206				
+FRPR-19-2	outside	207	239				
+FRPR-19-2	TMhelix	240	263				
+FRPR-19-2	inside	264	301				
+FRPR-19-2	TMhelix	302	323				
+FRPR-19-2	outside	324	334				
+FRPR-19-2	TMhelix	335	357				
+FRPR-19-2	inside	358	390				
+//
+# FRPR-3-1 Length: 360
+# FRPR-3-1 Number of predicted TMRs: 7
+FRPR-3-1	outside	1	7				
+FRPR-3-1	TMhelix	8	30				
+FRPR-3-1	inside	31	43				
+FRPR-3-1	TMhelix	44	65				
+FRPR-3-1	outside	66	79				
+FRPR-3-1	TMhelix	80	104				
+FRPR-3-1	inside	105	125				
+FRPR-3-1	TMhelix	126	145				
+FRPR-3-1	outside	146	174				
+FRPR-3-1	TMhelix	175	200				
+FRPR-3-1	inside	201	228				
+FRPR-3-1	TMhelix	229	249				
+FRPR-3-1	outside	250	264				
+FRPR-3-1	TMhelix	265	285				
+FRPR-3-1	inside	286	360				
+//
+# FRPR-4-1 Length: 328
+# FRPR-4-1 Number of predicted TMRs: 7
+FRPR-4-1	outside	1	9				
+FRPR-4-1	TMhelix	10	32				
+FRPR-4-1	inside	33	43				
+FRPR-4-1	TMhelix	44	66				
+FRPR-4-1	outside	67	87				
+FRPR-4-1	TMhelix	88	108				
+FRPR-4-1	inside	109	130				
+FRPR-4-1	TMhelix	131	149				
+FRPR-4-1	outside	150	176				
+FRPR-4-1	TMhelix	177	204				
+FRPR-4-1	inside	205	229				
+FRPR-4-1	TMhelix	230	251				
+FRPR-4-1	outside	252	267				
+FRPR-4-1	TMhelix	268	290				
+FRPR-4-1	inside	291	328				
+//
+# FRPR-6-1 Length: 349
+# FRPR-6-1 Number of predicted TMRs: 7
+FRPR-6-1	outside	1	8				
+FRPR-6-1	TMhelix	9	31				
+FRPR-6-1	inside	32	43				
+FRPR-6-1	TMhelix	44	66				
+FRPR-6-1	outside	67	91				
+FRPR-6-1	TMhelix	92	113				
+FRPR-6-1	inside	114	136				
+FRPR-6-1	TMhelix	137	154				
+FRPR-6-1	outside	155	182				
+FRPR-6-1	TMhelix	183	207				
+FRPR-6-1	inside	208	234				
+FRPR-6-1	TMhelix	235	257				
+FRPR-6-1	outside	258	273				
+FRPR-6-1	TMhelix	274	296				
+FRPR-6-1	inside	297	349				
+//
+# FRPR-7-1 Length: 417
+# FRPR-7-1 Number of predicted TMRs: 7
+FRPR-7-1	outside	1	30				
+FRPR-7-1	TMhelix	31	56				
+FRPR-7-1	inside	57	68				
+FRPR-7-1	TMhelix	69	90				
+FRPR-7-1	outside	91	110				
+FRPR-7-1	TMhelix	111	131				
+FRPR-7-1	inside	132	154				
+FRPR-7-1	TMhelix	155	172				
+FRPR-7-1	outside	173	207				
+FRPR-7-1	TMhelix	208	228				
+FRPR-7-1	inside	229	276				
+FRPR-7-1	TMhelix	277	299				
+FRPR-7-1	outside	300	315				
+FRPR-7-1	TMhelix	316	338				
+FRPR-7-1	inside	339	417				
+//
+# FRPR-7-2 Length: 414
+# FRPR-7-2 Number of predicted TMRs: 7
+FRPR-7-2	outside	1	30				
+FRPR-7-2	TMhelix	31	56				
+FRPR-7-2	inside	57	68				
+FRPR-7-2	TMhelix	69	90				
+FRPR-7-2	outside	91	110				
+FRPR-7-2	TMhelix	111	131				
+FRPR-7-2	inside	132	154				
+FRPR-7-2	TMhelix	155	172				
+FRPR-7-2	outside	173	207				
+FRPR-7-2	TMhelix	208	228				
+FRPR-7-2	inside	229	273				
+FRPR-7-2	TMhelix	274	296				
+FRPR-7-2	outside	297	312				
+FRPR-7-2	TMhelix	313	335				
+FRPR-7-2	inside	336	414				
+//
+# FRPR-8-1 Length: 422
+# FRPR-8-1 Number of predicted TMRs: 7
+FRPR-8-1	outside	1	45				
+FRPR-8-1	TMhelix	46	68				
+FRPR-8-1	inside	69	80				
+FRPR-8-1	TMhelix	81	102				
+FRPR-8-1	outside	103	126				
+FRPR-8-1	TMhelix	127	147				
+FRPR-8-1	inside	148	168				
+FRPR-8-1	TMhelix	169	188				
+FRPR-8-1	outside	189	211				
+FRPR-8-1	TMhelix	212	235				
+FRPR-8-1	inside	236	270				
+FRPR-8-1	TMhelix	271	293				
+FRPR-8-1	outside	294	302				
+FRPR-8-1	TMhelix	303	325				
+FRPR-8-1	inside	326	422				
+//
+# FRPR-9-1 Length: 532
+# FRPR-9-1 Number of predicted TMRs: 7
+FRPR-9-1	outside	1	31				
+FRPR-9-1	TMhelix	32	52				
+FRPR-9-1	inside	53	64				
+FRPR-9-1	TMhelix	65	86				
+FRPR-9-1	outside	87	103				
+FRPR-9-1	TMhelix	104	129				
+FRPR-9-1	inside	130	151				
+FRPR-9-1	TMhelix	152	170				
+FRPR-9-1	outside	171	201				
+FRPR-9-1	TMhelix	202	226				
+FRPR-9-1	inside	227	308				
+FRPR-9-1	TMhelix	309	329				
+FRPR-9-1	outside	330	379				
+FRPR-9-1	TMhelix	380	399				
+FRPR-9-1	inside	400	532				
+//
+# FRPR-9-2 Length: 523
+# FRPR-9-2 Number of predicted TMRs: 7
+FRPR-9-2	outside	1	31				
+FRPR-9-2	TMhelix	32	52				
+FRPR-9-2	inside	53	64				
+FRPR-9-2	TMhelix	65	86				
+FRPR-9-2	outside	87	103				
+FRPR-9-2	TMhelix	104	129				
+FRPR-9-2	inside	130	151				
+FRPR-9-2	TMhelix	152	170				
+FRPR-9-2	outside	171	201				
+FRPR-9-2	TMhelix	202	226				
+FRPR-9-2	inside	227	299				
+FRPR-9-2	TMhelix	300	320				
+FRPR-9-2	outside	321	370				
+FRPR-9-2	TMhelix	371	390				
+FRPR-9-2	inside	391	523				
+//
+# GALR1 Length: 349
+# GALR1 Number of predicted TMRs: 7
+GALR1	outside	1	33				
+GALR1	TMhelix	34	57				
+GALR1	inside	58	71				
+GALR1	TMhelix	72	93				
+GALR1	outside	94	109				
+GALR1	TMhelix	110	131				
+GALR1	inside	132	151				
+GALR1	TMhelix	152	172				
+GALR1	outside	173	198				
+GALR1	TMhelix	199	221				
+GALR1	inside	222	247				
+GALR1	TMhelix	248	268				
+GALR1	outside	269	285				
+GALR1	TMhelix	286	306				
+GALR1	inside	307	349				
+//
+# GALR2 Length: 387
+# GALR2 Number of predicted TMRs: 7
+GALR2	outside	1	25				
+GALR2	TMhelix	26	51				
+GALR2	inside	52	61				
+GALR2	TMhelix	62	85				
+GALR2	outside	86	99				
+GALR2	TMhelix	100	121				
+GALR2	inside	122	141				
+GALR2	TMhelix	142	161				
+GALR2	outside	162	185				
+GALR2	TMhelix	186	208				
+GALR2	inside	209	236				
+GALR2	TMhelix	237	257				
+GALR2	outside	258	274				
+GALR2	TMhelix	275	295				
+GALR2	inside	296	387				
+//
+# GALR3 Length: 368
+# GALR3 Number of predicted TMRs: 7
+GALR3	outside	1	19				
+GALR3	TMhelix	20	41				
+GALR3	inside	42	58				
+GALR3	TMhelix	59	82				
+GALR3	outside	83	96				
+GALR3	TMhelix	97	118				
+GALR3	inside	119	140				
+GALR3	TMhelix	141	161				
+GALR3	outside	162	182				
+GALR3	TMhelix	183	205				
+GALR3	inside	206	235				
+GALR3	TMhelix	236	256				
+GALR3	outside	257	273				
+GALR3	TMhelix	274	294				
+GALR3	inside	295	368				
+//
+# GASR Length: 447
+# GASR Number of predicted TMRs: 7
+GASR	outside	1	54				
+GASR	TMhelix	55	80				
+GASR	inside	81	90				
+GASR	TMhelix	91	117				
+GASR	outside	118	128				
+GASR	TMhelix	129	150				
+GASR	inside	151	170				
+GASR	TMhelix	171	191				
+GASR	outside	192	219				
+GASR	TMhelix	220	242				
+GASR	inside	243	333				
+GASR	TMhelix	334	354				
+GASR	outside	355	369				
+GASR	TMhelix	370	393				
+GASR	inside	394	447				
+//
+# GHRHR Length: 423
+# GHRHR Number of predicted TMRs: 7
+GHRHR	signal	1	22				
+GHRHR	outside	23	128				
+GHRHR	TMhelix	129	153				
+GHRHR	inside	154	162				
+GHRHR	TMhelix	163	185				
+GHRHR	outside	186	201				
+GHRHR	TMhelix	202	225				
+GHRHR	inside	226	240				
+GHRHR	TMhelix	241	266				
+GHRHR	outside	267	281				
+GHRHR	TMhelix	282	302				
+GHRHR	inside	303	326				
+GHRHR	TMhelix	327	347				
+GHRHR	outside	348	355				
+GHRHR	TMhelix	356	379				
+GHRHR	inside	380	423				
+//
+# GHSR Length: 366
+# GHSR Number of predicted TMRs: 7
+GHSR	outside	1	47				
+GHSR	TMhelix	48	67				
+GHSR	inside	68	80				
+GHSR	TMhelix	81	101				
+GHSR	outside	102	117				
+GHSR	TMhelix	118	139				
+GHSR	inside	140	160				
+GHSR	TMhelix	161	181				
+GHSR	outside	182	208				
+GHSR	TMhelix	209	233				
+GHSR	inside	234	263				
+GHSR	TMhelix	264	285				
+GHSR	outside	286	302				
+GHSR	TMhelix	303	323				
+GHSR	inside	324	366				
+//
+# GIPR Length: 466
+# GIPR Number of predicted TMRs: 7
+GIPR	signal	1	25				
+GIPR	outside	26	136				
+GIPR	TMhelix	137	158				
+GIPR	inside	159	170				
+GIPR	TMhelix	171	191				
+GIPR	outside	192	218				
+GIPR	TMhelix	219	239				
+GIPR	inside	240	257				
+GIPR	TMhelix	258	280				
+GIPR	outside	281	293				
+GIPR	TMhelix	294	315				
+GIPR	inside	316	338				
+GIPR	TMhelix	339	361				
+GIPR	outside	362	368				
+GIPR	TMhelix	369	395				
+GIPR	inside	396	466				
+//
+# GLP1R Length: 463
+# GLP1R Number of predicted TMRs: 7
+GLP1R	signal	1	23				
+GLP1R	outside	24	143				
+GLP1R	TMhelix	144	168				
+GLP1R	inside	169	177				
+GLP1R	TMhelix	178	199				
+GLP1R	outside	200	226				
+GLP1R	TMhelix	227	249				
+GLP1R	inside	250	267				
+GLP1R	TMhelix	268	290				
+GLP1R	outside	291	302				
+GLP1R	TMhelix	303	325				
+GLP1R	inside	326	348				
+GLP1R	TMhelix	349	374				
+GLP1R	outside	375	378				
+GLP1R	TMhelix	379	405				
+GLP1R	inside	406	463				
+//
+# GLP2R Length: 553
+# GLP2R Number of predicted TMRs: 7
+GLP2R	outside	1	173				
+GLP2R	TMhelix	174	198				
+GLP2R	inside	199	210				
+GLP2R	TMhelix	211	235				
+GLP2R	outside	236	261				
+GLP2R	TMhelix	262	285				
+GLP2R	inside	286	299				
+GLP2R	TMhelix	300	321				
+GLP2R	outside	322	339				
+GLP2R	TMhelix	340	362				
+GLP2R	inside	363	386				
+GLP2R	TMhelix	387	405				
+GLP2R	outside	406	417				
+GLP2R	TMhelix	418	438				
+GLP2R	inside	439	553				
+//
+# GLR Length: 477
+# GLR Number of predicted TMRs: 7
+GLR	signal	1	25				
+GLR	outside	26	140				
+GLR	TMhelix	141	165				
+GLR	inside	166	174				
+GLR	TMhelix	175	196				
+GLR	outside	197	224				
+GLR	TMhelix	225	247				
+GLR	inside	248	265				
+GLR	TMhelix	266	288				
+GLR	outside	289	300				
+GLR	TMhelix	301	323				
+GLR	inside	324	346				
+GLR	TMhelix	347	372				
+GLR	outside	373	376				
+GLR	TMhelix	377	403				
+GLR	inside	404	477				
+//
+# GNRHR Length: 328
+# GNRHR Number of predicted TMRs: 7
+GNRHR	outside	1	38				
+GNRHR	TMhelix	39	58				
+GNRHR	inside	59	77				
+GNRHR	TMhelix	78	97				
+GNRHR	outside	98	115				
+GNRHR	TMhelix	116	137				
+GNRHR	inside	138	164				
+GNRHR	TMhelix	165	184				
+GNRHR	outside	185	212				
+GNRHR	TMhelix	213	232				
+GNRHR	inside	233	281				
+GNRHR	TMhelix	282	300				
+GNRHR	outside	301	306				
+GNRHR	TMhelix	307	326				
+GNRHR	inside	327	328				
+//
+# GNRR-1-1 Length: 401
+# GNRR-1-1 Number of predicted TMRs: 7
+GNRR-1-1	outside	1	22				
+GNRR-1-1	TMhelix	23	43				
+GNRR-1-1	inside	44	58				
+GNRR-1-1	TMhelix	59	80				
+GNRR-1-1	outside	81	95				
+GNRR-1-1	TMhelix	96	117				
+GNRR-1-1	inside	118	140				
+GNRR-1-1	TMhelix	141	158				
+GNRR-1-1	outside	159	184				
+GNRR-1-1	TMhelix	185	210				
+GNRR-1-1	inside	211	253				
+GNRR-1-1	TMhelix	254	275				
+GNRR-1-1	outside	276	290				
+GNRR-1-1	TMhelix	291	310				
+GNRR-1-1	inside	311	401				
+//
+# GNRR-3-1 Length: 395
+# GNRR-3-1 Number of predicted TMRs: 7
+GNRR-3-1	outside	1	17				
+GNRR-3-1	TMhelix	18	40				
+GNRR-3-1	inside	41	57				
+GNRR-3-1	TMhelix	58	76				
+GNRR-3-1	outside	77	94				
+GNRR-3-1	TMhelix	95	116				
+GNRR-3-1	inside	117	137				
+GNRR-3-1	TMhelix	138	157				
+GNRR-3-1	outside	158	183				
+GNRR-3-1	TMhelix	184	211				
+GNRR-3-1	inside	212	243				
+GNRR-3-1	TMhelix	244	264				
+GNRR-3-1	outside	265	279				
+GNRR-3-1	TMhelix	280	300				
+GNRR-3-1	inside	301	395				
+//
+# GNRR-6-1 Length: 400
+# GNRR-6-1 Number of predicted TMRs: 7
+GNRR-6-1	outside	1	26				
+GNRR-6-1	TMhelix	27	47				
+GNRR-6-1	inside	48	67				
+GNRR-6-1	TMhelix	68	90				
+GNRR-6-1	outside	91	104				
+GNRR-6-1	TMhelix	105	126				
+GNRR-6-1	inside	127	149				
+GNRR-6-1	TMhelix	150	170				
+GNRR-6-1	outside	171	215				
+GNRR-6-1	TMhelix	216	236				
+GNRR-6-1	inside	237	339				
+GNRR-6-1	TMhelix	340	360				
+GNRR-6-1	outside	361	375				
+GNRR-6-1	TMhelix	376	396				
+GNRR-6-1	inside	397	400				
+//
+# GPR37 Length: 613
+# GPR37 Number of predicted TMRs: 7
+GPR37	signal	1	24				
+GPR37	outside	25	259				
+GPR37	TMhelix	260	285				
+GPR37	inside	286	297				
+GPR37	TMhelix	298	320				
+GPR37	outside	321	335				
+GPR37	TMhelix	336	357				
+GPR37	inside	358	379				
+GPR37	TMhelix	380	400				
+GPR37	outside	401	442				
+GPR37	TMhelix	443	463				
+GPR37	inside	464	493				
+GPR37	TMhelix	494	514				
+GPR37	outside	515	528				
+GPR37	TMhelix	529	551				
+GPR37	inside	552	613				
+//
+# GRPR Length: 384
+# GRPR Number of predicted TMRs: 7
+GRPR	outside	1	40				
+GRPR	TMhelix	41	62				
+GRPR	inside	63	77				
+GRPR	TMhelix	78	99				
+GRPR	outside	100	114				
+GRPR	TMhelix	115	136				
+GRPR	inside	137	156				
+GRPR	TMhelix	157	178				
+GRPR	outside	179	208				
+GRPR	TMhelix	209	231				
+GRPR	inside	232	265				
+GRPR	TMhelix	266	286				
+GRPR	outside	287	301				
+GRPR	TMhelix	302	324				
+GRPR	inside	325	384				
+//
+# KISSR Length: 398
+# KISSR Number of predicted TMRs: 7
+KISSR	outside	1	42				
+KISSR	TMhelix	43	67				
+KISSR	inside	68	78				
+KISSR	TMhelix	79	101				
+KISSR	outside	102	116				
+KISSR	TMhelix	117	138				
+KISSR	inside	139	157				
+KISSR	TMhelix	158	180				
+KISSR	outside	181	202				
+KISSR	TMhelix	203	226				
+KISSR	inside	227	263				
+KISSR	TMhelix	264	285				
+KISSR	outside	286	303				
+KISSR	TMhelix	304	326				
+KISSR	inside	327	398				
+//
+# Luqin_receptor_1 Length: 413
+# Luqin_receptor_1 Number of predicted TMRs: 7
+Luqin_receptor_1	outside	1	26				
+Luqin_receptor_1	TMhelix	27	52				
+Luqin_receptor_1	inside	53	62				
+Luqin_receptor_1	TMhelix	63	85				
+Luqin_receptor_1	outside	86	101				
+Luqin_receptor_1	TMhelix	102	123				
+Luqin_receptor_1	inside	124	142				
+Luqin_receptor_1	TMhelix	143	163				
+Luqin_receptor_1	outside	164	190				
+Luqin_receptor_1	TMhelix	191	218				
+Luqin_receptor_1	inside	219	246				
+Luqin_receptor_1	TMhelix	247	267				
+Luqin_receptor_1	outside	268	282				
+Luqin_receptor_1	TMhelix	283	306				
+Luqin_receptor_1	inside	307	413				
+//
+# MAS Length: 325
+# MAS Number of predicted TMRs: 7
+MAS	outside	1	36				
+MAS	TMhelix	37	57				
+MAS	inside	58	67				
+MAS	TMhelix	68	89				
+MAS	outside	90	105				
+MAS	TMhelix	106	128				
+MAS	inside	129	149				
+MAS	TMhelix	150	170				
+MAS	outside	171	185				
+MAS	TMhelix	186	212				
+MAS	inside	213	225				
+MAS	TMhelix	226	250				
+MAS	outside	251	262				
+MAS	TMhelix	263	283				
+MAS	inside	284	325				
+//
+# MC3R Length: 323
+# MC3R Number of predicted TMRs: 7
+MC3R	outside	1	43				
+MC3R	TMhelix	44	64				
+MC3R	inside	65	75				
+MC3R	TMhelix	76	100				
+MC3R	outside	101	118				
+MC3R	TMhelix	119	140				
+MC3R	inside	141	160				
+MC3R	TMhelix	161	181				
+MC3R	outside	182	186				
+MC3R	TMhelix	187	210				
+MC3R	inside	211	245				
+MC3R	TMhelix	246	268				
+MC3R	outside	269	278				
+MC3R	TMhelix	279	301				
+MC3R	inside	302	323				
+//
+# MC4R Length: 332
+# MC4R Number of predicted TMRs: 7
+MC4R	outside	1	43				
+MC4R	TMhelix	44	69				
+MC4R	inside	70	81				
+MC4R	TMhelix	82	106				
+MC4R	outside	107	123				
+MC4R	TMhelix	124	145				
+MC4R	inside	146	165				
+MC4R	TMhelix	166	186				
+MC4R	outside	187	191				
+MC4R	TMhelix	192	215				
+MC4R	inside	216	248				
+MC4R	TMhelix	249	271				
+MC4R	outside	272	280				
+MC4R	TMhelix	281	304				
+MC4R	inside	305	332				
+//
+# MC5R Length: 325
+# MC5R Number of predicted TMRs: 7
+MC5R	outside	1	37				
+MC5R	TMhelix	38	61				
+MC5R	inside	62	73				
+MC5R	TMhelix	74	94				
+MC5R	outside	95	116				
+MC5R	TMhelix	117	138				
+MC5R	inside	139	158				
+MC5R	TMhelix	159	179				
+MC5R	outside	180	184				
+MC5R	TMhelix	185	208				
+MC5R	inside	209	241				
+MC5R	TMhelix	242	264				
+MC5R	outside	265	273				
+MC5R	TMhelix	274	297				
+MC5R	inside	298	325				
+//
+# MCHR1 Length: 422
+# MCHR1 Number of predicted TMRs: 7
+MCHR1	outside	1	109				
+MCHR1	TMhelix	110	135				
+MCHR1	inside	136	148				
+MCHR1	TMhelix	149	169				
+MCHR1	outside	170	186				
+MCHR1	TMhelix	187	208				
+MCHR1	inside	209	228				
+MCHR1	TMhelix	229	249				
+MCHR1	outside	250	274				
+MCHR1	TMhelix	275	298				
+MCHR1	inside	299	325				
+MCHR1	TMhelix	326	346				
+MCHR1	outside	347	363				
+MCHR1	TMhelix	364	383				
+MCHR1	inside	384	422				
+//
+# MCHR2 Length: 340
+# MCHR2 Number of predicted TMRs: 7
+MCHR2	outside	1	34				
+MCHR2	TMhelix	35	60				
+MCHR2	inside	61	69				
+MCHR2	TMhelix	70	90				
+MCHR2	outside	91	107				
+MCHR2	TMhelix	108	129				
+MCHR2	inside	130	149				
+MCHR2	TMhelix	150	171				
+MCHR2	outside	172	195				
+MCHR2	TMhelix	196	218				
+MCHR2	inside	219	251				
+MCHR2	TMhelix	252	273				
+MCHR2	outside	274	285				
+MCHR2	TMhelix	286	309				
+MCHR2	inside	310	340				
+//
+# MRGX1 Length: 322
+# MRGX1 Number of predicted TMRs: 7
+MRGX1	outside	1	29				
+MRGX1	TMhelix	30	53				
+MRGX1	inside	54	62				
+MRGX1	TMhelix	63	85				
+MRGX1	outside	86	96				
+MRGX1	TMhelix	97	118				
+MRGX1	inside	119	137				
+MRGX1	TMhelix	138	163				
+MRGX1	outside	164	177				
+MRGX1	TMhelix	178	200				
+MRGX1	inside	201	213				
+MRGX1	TMhelix	214	242				
+MRGX1	outside	243	254				
+MRGX1	TMhelix	255	275				
+MRGX1	inside	276	322				
+//
+# MRGX2 Length: 330
+# MRGX2 Number of predicted TMRs: 7
+MRGX2	outside	1	31				
+MRGX2	TMhelix	32	56				
+MRGX2	inside	57	65				
+MRGX2	TMhelix	66	88				
+MRGX2	outside	89	103				
+MRGX2	TMhelix	104	125				
+MRGX2	inside	126	146				
+MRGX2	TMhelix	147	167				
+MRGX2	outside	168	184				
+MRGX2	TMhelix	185	207				
+MRGX2	inside	208	220				
+MRGX2	TMhelix	221	249				
+MRGX2	outside	250	262				
+MRGX2	TMhelix	263	283				
+MRGX2	inside	284	330				
+//
+# MRGX3 Length: 322
+# MRGX3 Number of predicted TMRs: 7
+MRGX3	outside	1	29				
+MRGX3	TMhelix	30	52				
+MRGX3	inside	53	62				
+MRGX3	TMhelix	63	85				
+MRGX3	outside	86	96				
+MRGX3	TMhelix	97	118				
+MRGX3	inside	119	139				
+MRGX3	TMhelix	140	160				
+MRGX3	outside	161	177				
+MRGX3	TMhelix	178	200				
+MRGX3	inside	201	213				
+MRGX3	TMhelix	214	240				
+MRGX3	outside	241	254				
+MRGX3	TMhelix	255	275				
+MRGX3	inside	276	322				
+//
+# MTLR Length: 412
+# MTLR Number of predicted TMRs: 7
+MTLR	outside	1	37				
+MTLR	TMhelix	38	63				
+MTLR	inside	64	74				
+MTLR	TMhelix	75	96				
+MTLR	outside	97	112				
+MTLR	TMhelix	113	134				
+MTLR	inside	135	154				
+MTLR	TMhelix	155	177				
+MTLR	outside	178	246				
+MTLR	TMhelix	247	270				
+MTLR	inside	271	298				
+MTLR	TMhelix	299	320				
+MTLR	outside	321	337				
+MTLR	TMhelix	338	358				
+MTLR	inside	359	412				
+//
+# Myomodulin_receptor_1 Length: 379
+# Myomodulin_receptor_1 Number of predicted TMRs: 7
+Myomodulin_receptor_1	outside	1	54				
+Myomodulin_receptor_1	TMhelix	55	77				
+Myomodulin_receptor_1	inside	78	89				
+Myomodulin_receptor_1	TMhelix	90	110				
+Myomodulin_receptor_1	outside	111	129				
+Myomodulin_receptor_1	TMhelix	130	156				
+Myomodulin_receptor_1	inside	157	177				
+Myomodulin_receptor_1	TMhelix	178	196				
+Myomodulin_receptor_1	outside	197	224				
+Myomodulin_receptor_1	TMhelix	225	245				
+Myomodulin_receptor_1	inside	246	281				
+Myomodulin_receptor_1	TMhelix	282	303				
+Myomodulin_receptor_1	outside	304	317				
+Myomodulin_receptor_1	TMhelix	318	339				
+Myomodulin_receptor_1	inside	340	379				
+//
+# NK1R Length: 407
+# NK1R Number of predicted TMRs: 7
+NK1R	outside	1	33				
+NK1R	TMhelix	34	55				
+NK1R	inside	56	71				
+NK1R	TMhelix	72	93				
+NK1R	outside	94	106				
+NK1R	TMhelix	107	128				
+NK1R	inside	129	148				
+NK1R	TMhelix	149	170				
+NK1R	outside	171	193				
+NK1R	TMhelix	194	215				
+NK1R	inside	216	250				
+NK1R	TMhelix	251	272				
+NK1R	outside	273	285				
+NK1R	TMhelix	286	307				
+NK1R	inside	308	407				
+//
+# NK2R Length: 398
+# NK2R Number of predicted TMRs: 7
+NK2R	outside	1	32				
+NK2R	TMhelix	33	59				
+NK2R	inside	60	69				
+NK2R	TMhelix	70	92				
+NK2R	outside	93	107				
+NK2R	TMhelix	108	129				
+NK2R	inside	130	149				
+NK2R	TMhelix	150	168				
+NK2R	outside	169	198				
+NK2R	TMhelix	199	222				
+NK2R	inside	223	251				
+NK2R	TMhelix	252	272				
+NK2R	outside	273	287				
+NK2R	TMhelix	288	308				
+NK2R	inside	309	398				
+//
+# NK3R Length: 465
+# NK3R Number of predicted TMRs: 7
+NK3R	outside	1	86				
+NK3R	TMhelix	87	108				
+NK3R	inside	109	124				
+NK3R	TMhelix	125	146				
+NK3R	outside	147	159				
+NK3R	TMhelix	160	181				
+NK3R	inside	182	201				
+NK3R	TMhelix	202	221				
+NK3R	outside	222	247				
+NK3R	TMhelix	248	268				
+NK3R	inside	269	301				
+NK3R	TMhelix	302	322				
+NK3R	outside	323	336				
+NK3R	TMhelix	337	358				
+NK3R	inside	359	465				
+//
+# NKY_receptor_1 Length: 418
+# NKY_receptor_1 Number of predicted TMRs: 7
+NKY_receptor_1	outside	1	52				
+NKY_receptor_1	TMhelix	53	78				
+NKY_receptor_1	inside	79	88				
+NKY_receptor_1	TMhelix	89	115				
+NKY_receptor_1	outside	116	126				
+NKY_receptor_1	TMhelix	127	148				
+NKY_receptor_1	inside	149	167				
+NKY_receptor_1	TMhelix	168	188				
+NKY_receptor_1	outside	189	213				
+NKY_receptor_1	TMhelix	214	236				
+NKY_receptor_1	inside	237	271				
+NKY_receptor_1	TMhelix	272	293				
+NKY_receptor_1	outside	294	306				
+NKY_receptor_1	TMhelix	307	331				
+NKY_receptor_1	inside	332	418				
+//
+# NMBR Length: 390
+# NMBR Number of predicted TMRs: 7
+NMBR	outside	1	44				
+NMBR	TMhelix	45	69				
+NMBR	inside	70	79				
+NMBR	TMhelix	80	101				
+NMBR	outside	102	118				
+NMBR	TMhelix	119	139				
+NMBR	inside	140	160				
+NMBR	TMhelix	161	181				
+NMBR	outside	182	210				
+NMBR	TMhelix	211	233				
+NMBR	inside	234	266				
+NMBR	TMhelix	267	287				
+NMBR	outside	288	303				
+NMBR	TMhelix	304	327				
+NMBR	inside	328	390				
+//
+# NMUR-1-1 Length: 400
+# NMUR-1-1 Number of predicted TMRs: 7
+NMUR-1-1	outside	1	53				
+NMUR-1-1	TMhelix	54	74				
+NMUR-1-1	inside	75	87				
+NMUR-1-1	TMhelix	88	108				
+NMUR-1-1	outside	109	126				
+NMUR-1-1	TMhelix	127	148				
+NMUR-1-1	inside	149	169				
+NMUR-1-1	TMhelix	170	190				
+NMUR-1-1	outside	191	231				
+NMUR-1-1	TMhelix	232	254				
+NMUR-1-1	inside	255	283				
+NMUR-1-1	TMhelix	284	305				
+NMUR-1-1	outside	306	320				
+NMUR-1-1	TMhelix	321	341				
+NMUR-1-1	inside	342	400				
+//
+# NMUR-2-1 Length: 403
+# NMUR-2-1 Number of predicted TMRs: 7
+NMUR-2-1	outside	1	30				
+NMUR-2-1	TMhelix	31	56				
+NMUR-2-1	inside	57	67				
+NMUR-2-1	TMhelix	68	90				
+NMUR-2-1	outside	91	107				
+NMUR-2-1	TMhelix	108	129				
+NMUR-2-1	inside	130	149				
+NMUR-2-1	TMhelix	150	172				
+NMUR-2-1	outside	173	216				
+NMUR-2-1	TMhelix	217	239				
+NMUR-2-1	inside	240	271				
+NMUR-2-1	TMhelix	272	293				
+NMUR-2-1	outside	294	311				
+NMUR-2-1	TMhelix	312	330				
+NMUR-2-1	inside	331	403				
+//
+# NMUR1 Length: 426
+# NMUR1 Number of predicted TMRs: 7
+NMUR1	outside	1	59				
+NMUR1	TMhelix	60	85				
+NMUR1	inside	86	96				
+NMUR1	TMhelix	97	118				
+NMUR1	outside	119	135				
+NMUR1	TMhelix	136	157				
+NMUR1	inside	158	177				
+NMUR1	TMhelix	178	199				
+NMUR1	outside	200	229				
+NMUR1	TMhelix	230	256				
+NMUR1	inside	257	297				
+NMUR1	TMhelix	298	323				
+NMUR1	outside	324	336				
+NMUR1	TMhelix	337	359				
+NMUR1	inside	360	426				
+//
+# NMUR2 Length: 415
+# NMUR2 Number of predicted TMRs: 7
+NMUR2	outside	1	45				
+NMUR2	TMhelix	46	70				
+NMUR2	inside	71	83				
+NMUR2	TMhelix	84	104				
+NMUR2	outside	105	120				
+NMUR2	TMhelix	121	142				
+NMUR2	inside	143	163				
+NMUR2	TMhelix	164	184				
+NMUR2	outside	185	214				
+NMUR2	TMhelix	215	237				
+NMUR2	inside	238	268				
+NMUR2	TMhelix	269	290				
+NMUR2	outside	291	303				
+NMUR2	TMhelix	304	327				
+NMUR2	inside	328	415				
+//
+# NPBW1 Length: 328
+# NPBW1 Number of predicted TMRs: 7
+NPBW1	outside	1	37				
+NPBW1	TMhelix	38	63				
+NPBW1	inside	64	73				
+NPBW1	TMhelix	74	95				
+NPBW1	outside	96	110				
+NPBW1	TMhelix	111	132				
+NPBW1	inside	133	156				
+NPBW1	TMhelix	157	177				
+NPBW1	outside	178	201				
+NPBW1	TMhelix	202	224				
+NPBW1	inside	225	250				
+NPBW1	TMhelix	251	273				
+NPBW1	outside	274	286				
+NPBW1	TMhelix	287	310				
+NPBW1	inside	311	328				
+//
+# NPR-1-1 Length: 457
+# NPR-1-1 Number of predicted TMRs: 7
+NPR-1-1	outside	1	28				
+NPR-1-1	TMhelix	29	49				
+NPR-1-1	inside	50	62				
+NPR-1-1	TMhelix	63	83				
+NPR-1-1	outside	84	100				
+NPR-1-1	TMhelix	101	122				
+NPR-1-1	inside	123	140				
+NPR-1-1	TMhelix	141	161				
+NPR-1-1	outside	162	191				
+NPR-1-1	TMhelix	192	212				
+NPR-1-1	inside	213	277				
+NPR-1-1	TMhelix	278	300				
+NPR-1-1	outside	301	321				
+NPR-1-1	TMhelix	322	345				
+NPR-1-1	inside	346	457				
+//
+# NPR-10-1 Length: 362
+# NPR-10-1 Number of predicted TMRs: 7
+NPR-10-1	outside	1	25				
+NPR-10-1	TMhelix	26	51				
+NPR-10-1	inside	52	64				
+NPR-10-1	TMhelix	65	90				
+NPR-10-1	outside	91	102				
+NPR-10-1	TMhelix	103	124				
+NPR-10-1	inside	125	142				
+NPR-10-1	TMhelix	143	163				
+NPR-10-1	outside	164	192				
+NPR-10-1	TMhelix	193	213				
+NPR-10-1	inside	214	249				
+NPR-10-1	TMhelix	250	270				
+NPR-10-1	outside	271	286				
+NPR-10-1	TMhelix	287	307				
+NPR-10-1	inside	308	362				
+//
+# NPR-11-1 Length: 402
+# NPR-11-1 Number of predicted TMRs: 7
+NPR-11-1	outside	1	39				
+NPR-11-1	TMhelix	40	65				
+NPR-11-1	inside	66	75				
+NPR-11-1	TMhelix	76	98				
+NPR-11-1	outside	99	113				
+NPR-11-1	TMhelix	114	135				
+NPR-11-1	inside	136	154				
+NPR-11-1	TMhelix	155	175				
+NPR-11-1	outside	176	209				
+NPR-11-1	TMhelix	210	230				
+NPR-11-1	inside	231	271				
+NPR-11-1	TMhelix	272	292				
+NPR-11-1	outside	293	306				
+NPR-11-1	TMhelix	307	327				
+NPR-11-1	inside	328	402				
+//
+# NPR-12-1 Length: 391
+# NPR-12-1 Number of predicted TMRs: 7
+NPR-12-1	outside	1	36				
+NPR-12-1	TMhelix	37	59				
+NPR-12-1	inside	60	71				
+NPR-12-1	TMhelix	72	94				
+NPR-12-1	outside	95	110				
+NPR-12-1	TMhelix	111	131				
+NPR-12-1	inside	132	151				
+NPR-12-1	TMhelix	152	172				
+NPR-12-1	outside	173	217				
+NPR-12-1	TMhelix	218	240				
+NPR-12-1	inside	241	272				
+NPR-12-1	TMhelix	273	295				
+NPR-12-1	outside	296	306				
+NPR-12-1	TMhelix	307	329				
+NPR-12-1	inside	330	391				
+//
+# NPR-13-1 Length: 450
+# NPR-13-1 Number of predicted TMRs: 7
+NPR-13-1	outside	1	29				
+NPR-13-1	TMhelix	30	51				
+NPR-13-1	inside	52	64				
+NPR-13-1	TMhelix	65	90				
+NPR-13-1	outside	91	103				
+NPR-13-1	TMhelix	104	124				
+NPR-13-1	inside	125	144				
+NPR-13-1	TMhelix	145	163				
+NPR-13-1	outside	164	197				
+NPR-13-1	TMhelix	198	218				
+NPR-13-1	inside	219	253				
+NPR-13-1	TMhelix	254	274				
+NPR-13-1	outside	275	297				
+NPR-13-1	TMhelix	298	321				
+NPR-13-1	inside	322	450				
+//
+# NPR-2-1 Length: 430
+# NPR-2-1 Number of predicted TMRs: 7
+NPR-2-1	outside	1	71				
+NPR-2-1	TMhelix	72	92				
+NPR-2-1	inside	93	105				
+NPR-2-1	TMhelix	106	128				
+NPR-2-1	outside	129	143				
+NPR-2-1	TMhelix	144	165				
+NPR-2-1	inside	166	183				
+NPR-2-1	TMhelix	184	205				
+NPR-2-1	outside	206	232				
+NPR-2-1	TMhelix	233	253				
+NPR-2-1	inside	254	318				
+NPR-2-1	TMhelix	319	341				
+NPR-2-1	outside	342	362				
+NPR-2-1	TMhelix	363	383				
+NPR-2-1	inside	384	430				
+//
+# NPR-2-2 Length: 387
+# NPR-2-2 Number of predicted TMRs: 7
+NPR-2-2	outside	1	28				
+NPR-2-2	TMhelix	29	49				
+NPR-2-2	inside	50	62				
+NPR-2-2	TMhelix	63	85				
+NPR-2-2	outside	86	100				
+NPR-2-2	TMhelix	101	122				
+NPR-2-2	inside	123	140				
+NPR-2-2	TMhelix	141	162				
+NPR-2-2	outside	163	189				
+NPR-2-2	TMhelix	190	210				
+NPR-2-2	inside	211	275				
+NPR-2-2	TMhelix	276	298				
+NPR-2-2	outside	299	319				
+NPR-2-2	TMhelix	320	340				
+NPR-2-2	inside	341	387				
+//
+# NPR-22-1 Length: 427
+# NPR-22-1 Number of predicted TMRs: 7
+NPR-22-1	outside	1	50				
+NPR-22-1	TMhelix	51	76				
+NPR-22-1	inside	77	86				
+NPR-22-1	TMhelix	87	109				
+NPR-22-1	outside	110	127				
+NPR-22-1	TMhelix	128	149				
+NPR-22-1	inside	150	169				
+NPR-22-1	TMhelix	170	190				
+NPR-22-1	outside	191	220				
+NPR-22-1	TMhelix	221	247				
+NPR-22-1	inside	248	278				
+NPR-22-1	TMhelix	279	299				
+NPR-22-1	outside	300	316				
+NPR-22-1	TMhelix	317	338				
+NPR-22-1	inside	339	427				
+//
+# NPR-24-1 Length: 373
+# NPR-24-1 Number of predicted TMRs: 7
+NPR-24-1	outside	1	19				
+NPR-24-1	TMhelix	20	44				
+NPR-24-1	inside	45	54				
+NPR-24-1	TMhelix	55	76				
+NPR-24-1	outside	77	92				
+NPR-24-1	TMhelix	93	114				
+NPR-24-1	inside	115	133				
+NPR-24-1	TMhelix	134	157				
+NPR-24-1	outside	158	206				
+NPR-24-1	TMhelix	207	229				
+NPR-24-1	inside	230	257				
+NPR-24-1	TMhelix	258	279				
+NPR-24-1	outside	280	294				
+NPR-24-1	TMhelix	295	318				
+NPR-24-1	inside	319	373				
+//
+# NPR-3-1 Length: 376
+# NPR-3-1 Number of predicted TMRs: 7
+NPR-3-1	outside	1	25				
+NPR-3-1	TMhelix	26	49				
+NPR-3-1	inside	50	61				
+NPR-3-1	TMhelix	62	84				
+NPR-3-1	outside	85	100				
+NPR-3-1	TMhelix	101	121				
+NPR-3-1	inside	122	139				
+NPR-3-1	TMhelix	140	160				
+NPR-3-1	outside	161	193				
+NPR-3-1	TMhelix	194	216				
+NPR-3-1	inside	217	251				
+NPR-3-1	TMhelix	252	272				
+NPR-3-1	outside	273	284				
+NPR-3-1	TMhelix	285	305				
+NPR-3-1	inside	306	376				
+//
+# NPR-32-2 Length: 440
+# NPR-32-2 Number of predicted TMRs: 7
+NPR-32-2	outside	1	29				
+NPR-32-2	TMhelix	30	54				
+NPR-32-2	inside	55	76				
+NPR-32-2	TMhelix	77	100				
+NPR-32-2	outside	101	115				
+NPR-32-2	TMhelix	116	137				
+NPR-32-2	inside	138	157				
+NPR-32-2	TMhelix	158	178				
+NPR-32-2	outside	179	221				
+NPR-32-2	TMhelix	222	242				
+NPR-32-2	inside	243	276				
+NPR-32-2	TMhelix	277	297				
+NPR-32-2	outside	298	314				
+NPR-32-2	TMhelix	315	335				
+NPR-32-2	inside	336	440				
+//
+# NPR-35-1 Length: 381
+# NPR-35-1 Number of predicted TMRs: 7
+NPR-35-1	outside	1	29				
+NPR-35-1	TMhelix	30	52				
+NPR-35-1	inside	53	66				
+NPR-35-1	TMhelix	67	91				
+NPR-35-1	outside	92	103				
+NPR-35-1	TMhelix	104	125				
+NPR-35-1	inside	126	146				
+NPR-35-1	TMhelix	147	167				
+NPR-35-1	outside	168	190				
+NPR-35-1	TMhelix	191	214				
+NPR-35-1	inside	215	243				
+NPR-35-1	TMhelix	244	264				
+NPR-35-1	outside	265	283				
+NPR-35-1	TMhelix	284	306				
+NPR-35-1	inside	307	381				
+//
+# NPR-37-1 Length: 479
+# NPR-37-1 Number of predicted TMRs: 7
+NPR-37-1	outside	1	73				
+NPR-37-1	TMhelix	74	94				
+NPR-37-1	inside	95	107				
+NPR-37-1	TMhelix	108	130				
+NPR-37-1	outside	131	154				
+NPR-37-1	TMhelix	155	173				
+NPR-37-1	inside	174	241				
+NPR-37-1	TMhelix	242	260				
+NPR-37-1	outside	261	293				
+NPR-37-1	TMhelix	294	314				
+NPR-37-1	inside	315	352				
+NPR-37-1	TMhelix	353	373				
+NPR-37-1	outside	374	388				
+NPR-37-1	TMhelix	389	409				
+NPR-37-1	inside	410	479				
+//
+# NPR-37-2 Length: 437
+# NPR-37-2 Number of predicted TMRs: 7
+NPR-37-2	outside	1	31				
+NPR-37-2	TMhelix	32	52				
+NPR-37-2	inside	53	65				
+NPR-37-2	TMhelix	66	88				
+NPR-37-2	outside	89	113				
+NPR-37-2	TMhelix	114	131				
+NPR-37-2	inside	132	199				
+NPR-37-2	TMhelix	200	218				
+NPR-37-2	outside	219	251				
+NPR-37-2	TMhelix	252	272				
+NPR-37-2	inside	273	310				
+NPR-37-2	TMhelix	311	331				
+NPR-37-2	outside	332	350				
+NPR-37-2	TMhelix	351	369				
+NPR-37-2	inside	370	437				
+//
+# NPR-39-1 Length: 396
+# NPR-39-1 Number of predicted TMRs: 7
+NPR-39-1	outside	1	31				
+NPR-39-1	TMhelix	32	52				
+NPR-39-1	inside	53	65				
+NPR-39-1	TMhelix	66	88				
+NPR-39-1	outside	89	109				
+NPR-39-1	TMhelix	110	131				
+NPR-39-1	inside	132	153				
+NPR-39-1	TMhelix	154	172				
+NPR-39-1	outside	173	204				
+NPR-39-1	TMhelix	205	225				
+NPR-39-1	inside	226	275				
+NPR-39-1	TMhelix	276	296				
+NPR-39-1	outside	297	316				
+NPR-39-1	TMhelix	317	342				
+NPR-39-1	inside	343	396				
+//
+# NPR-4-1 Length: 468
+# NPR-4-1 Number of predicted TMRs: 7
+NPR-4-1	outside	1	24				
+NPR-4-1	TMhelix	25	50				
+NPR-4-1	inside	51	63				
+NPR-4-1	TMhelix	64	86				
+NPR-4-1	outside	87	101				
+NPR-4-1	TMhelix	102	123				
+NPR-4-1	inside	124	141				
+NPR-4-1	TMhelix	142	162				
+NPR-4-1	outside	163	191				
+NPR-4-1	TMhelix	192	212				
+NPR-4-1	inside	213	255				
+NPR-4-1	TMhelix	256	277				
+NPR-4-1	outside	278	292				
+NPR-4-1	TMhelix	293	313				
+NPR-4-1	inside	314	468				
+//
+# NPR-40-1 Length: 365
+# NPR-40-1 Number of predicted TMRs: 7
+NPR-40-1	outside	1	39				
+NPR-40-1	TMhelix	40	60				
+NPR-40-1	inside	61	74				
+NPR-40-1	TMhelix	75	95				
+NPR-40-1	outside	96	114				
+NPR-40-1	TMhelix	115	136				
+NPR-40-1	inside	137	155				
+NPR-40-1	TMhelix	156	176				
+NPR-40-1	outside	177	208				
+NPR-40-1	TMhelix	209	233				
+NPR-40-1	inside	234	273				
+NPR-40-1	TMhelix	274	294				
+NPR-40-1	outside	295	305				
+NPR-40-1	TMhelix	306	328				
+NPR-40-1	inside	329	365				
+//
+# NPR-41-1 Length: 394
+# NPR-41-1 Number of predicted TMRs: 7
+NPR-41-1	outside	1	43				
+NPR-41-1	TMhelix	44	67				
+NPR-41-1	inside	68	80				
+NPR-41-1	TMhelix	81	101				
+NPR-41-1	outside	102	120				
+NPR-41-1	TMhelix	121	145				
+NPR-41-1	inside	146	168				
+NPR-41-1	TMhelix	169	186				
+NPR-41-1	outside	187	218				
+NPR-41-1	TMhelix	219	239				
+NPR-41-1	inside	240	282				
+NPR-41-1	TMhelix	283	303				
+NPR-41-1	outside	304	314				
+NPR-41-1	TMhelix	315	339				
+NPR-41-1	inside	340	394				
+//
+# NPR-42-1 Length: 333
+# NPR-42-1 Number of predicted TMRs: 7
+NPR-42-1	outside	1	11				
+NPR-42-1	TMhelix	12	34				
+NPR-42-1	inside	35	46				
+NPR-42-1	TMhelix	47	68				
+NPR-42-1	outside	69	86				
+NPR-42-1	TMhelix	87	109				
+NPR-42-1	inside	110	129				
+NPR-42-1	TMhelix	130	151				
+NPR-42-1	outside	152	172				
+NPR-42-1	TMhelix	173	193				
+NPR-42-1	inside	194	225				
+NPR-42-1	TMhelix	226	246				
+NPR-42-1	outside	247	262				
+NPR-42-1	TMhelix	263	285				
+NPR-42-1	inside	286	333				
+//
+# NPR-43-1 Length: 413
+# NPR-43-1 Number of predicted TMRs: 7
+NPR-43-1	outside	1	31				
+NPR-43-1	TMhelix	32	53				
+NPR-43-1	inside	54	66				
+NPR-43-1	TMhelix	67	88				
+NPR-43-1	outside	89	106				
+NPR-43-1	TMhelix	107	132				
+NPR-43-1	inside	133	205				
+NPR-43-1	TMhelix	206	224				
+NPR-43-1	outside	225	259				
+NPR-43-1	TMhelix	260	280				
+NPR-43-1	inside	281	320				
+NPR-43-1	TMhelix	321	341				
+NPR-43-1	outside	342	357				
+NPR-43-1	TMhelix	358	378				
+NPR-43-1	inside	379	413				
+//
+# NPR-5-1 Length: 397
+# NPR-5-1 Number of predicted TMRs: 7
+NPR-5-1	outside	1	55				
+NPR-5-1	TMhelix	56	79				
+NPR-5-1	inside	80	91				
+NPR-5-1	TMhelix	92	114				
+NPR-5-1	outside	115	130				
+NPR-5-1	TMhelix	131	151				
+NPR-5-1	inside	152	169				
+NPR-5-1	TMhelix	170	190				
+NPR-5-1	outside	191	225				
+NPR-5-1	TMhelix	226	248				
+NPR-5-1	inside	249	286				
+NPR-5-1	TMhelix	287	308				
+NPR-5-1	outside	309	323				
+NPR-5-1	TMhelix	324	347				
+NPR-5-1	inside	348	397				
+//
+# NPR-5-3 Length: 433
+# NPR-5-3 Number of predicted TMRs: 7
+NPR-5-3	outside	1	55				
+NPR-5-3	TMhelix	56	79				
+NPR-5-3	inside	80	91				
+NPR-5-3	TMhelix	92	114				
+NPR-5-3	outside	115	130				
+NPR-5-3	TMhelix	131	151				
+NPR-5-3	inside	152	169				
+NPR-5-3	TMhelix	170	190				
+NPR-5-3	outside	191	225				
+NPR-5-3	TMhelix	226	248				
+NPR-5-3	inside	249	286				
+NPR-5-3	TMhelix	287	308				
+NPR-5-3	outside	309	323				
+NPR-5-3	TMhelix	324	347				
+NPR-5-3	inside	348	433				
+//
+# NPR-6-1 Length: 406
+# NPR-6-1 Number of predicted TMRs: 7
+NPR-6-1	outside	1	38				
+NPR-6-1	TMhelix	39	60				
+NPR-6-1	inside	61	73				
+NPR-6-1	TMhelix	74	94				
+NPR-6-1	outside	95	111				
+NPR-6-1	TMhelix	112	133				
+NPR-6-1	inside	134	156				
+NPR-6-1	TMhelix	157	177				
+NPR-6-1	outside	178	203				
+NPR-6-1	TMhelix	204	227				
+NPR-6-1	inside	228	254				
+NPR-6-1	TMhelix	255	275				
+NPR-6-1	outside	276	290				
+NPR-6-1	TMhelix	291	311				
+NPR-6-1	inside	312	406				
+//
+# NPR-8-1 Length: 490
+# NPR-8-1 Number of predicted TMRs: 7
+NPR-8-1	outside	1	50				
+NPR-8-1	TMhelix	51	76				
+NPR-8-1	inside	77	86				
+NPR-8-1	TMhelix	87	109				
+NPR-8-1	outside	110	124				
+NPR-8-1	TMhelix	125	146				
+NPR-8-1	inside	147	167				
+NPR-8-1	TMhelix	168	188				
+NPR-8-1	outside	189	235				
+NPR-8-1	TMhelix	236	259				
+NPR-8-1	inside	260	329				
+NPR-8-1	TMhelix	330	350				
+NPR-8-1	outside	351	368				
+NPR-8-1	TMhelix	369	391				
+NPR-8-1	inside	392	490				
+//
+# NPR-8-2 Length: 510
+# NPR-8-2 Number of predicted TMRs: 7
+NPR-8-2	outside	1	70				
+NPR-8-2	TMhelix	71	96				
+NPR-8-2	inside	97	106				
+NPR-8-2	TMhelix	107	129				
+NPR-8-2	outside	130	144				
+NPR-8-2	TMhelix	145	166				
+NPR-8-2	inside	167	187				
+NPR-8-2	TMhelix	188	208				
+NPR-8-2	outside	209	255				
+NPR-8-2	TMhelix	256	279				
+NPR-8-2	inside	280	349				
+NPR-8-2	TMhelix	350	370				
+NPR-8-2	outside	371	388				
+NPR-8-2	TMhelix	389	411				
+NPR-8-2	inside	412	510				
+//
+# NPSR1 Length: 371
+# NPSR1 Number of predicted TMRs: 7
+NPSR1	outside	1	52				
+NPSR1	TMhelix	53	73				
+NPSR1	inside	74	84				
+NPSR1	TMhelix	85	106				
+NPSR1	outside	107	122				
+NPSR1	TMhelix	123	144				
+NPSR1	inside	145	164				
+NPSR1	TMhelix	165	185				
+NPSR1	outside	186	208				
+NPSR1	TMhelix	209	233				
+NPSR1	inside	234	275				
+NPSR1	TMhelix	276	296				
+NPSR1	outside	297	310				
+NPSR1	TMhelix	311	332				
+NPSR1	inside	333	371				
+//
+# NPY-4_receptor_1 Length: 477
+# NPY-4_receptor_1 Number of predicted TMRs: 7
+NPY-4_receptor_1	outside	1	51				
+NPY-4_receptor_1	TMhelix	52	74				
+NPY-4_receptor_1	inside	75	86				
+NPY-4_receptor_1	TMhelix	87	107				
+NPY-4_receptor_1	outside	108	129				
+NPY-4_receptor_1	TMhelix	130	154				
+NPY-4_receptor_1	inside	155	177				
+NPY-4_receptor_1	TMhelix	178	195				
+NPY-4_receptor_1	outside	196	226				
+NPY-4_receptor_1	TMhelix	227	250				
+NPY-4_receptor_1	inside	251	277				
+NPY-4_receptor_1	TMhelix	278	300				
+NPY-4_receptor_1	outside	301	316				
+NPY-4_receptor_1	TMhelix	317	339				
+NPY-4_receptor_1	inside	340	477				
+//
+# NPY1R Length: 384
+# NPY1R Number of predicted TMRs: 7
+NPY1R	outside	1	44				
+NPY1R	TMhelix	45	65				
+NPY1R	inside	66	76				
+NPY1R	TMhelix	77	97				
+NPY1R	outside	98	116				
+NPY1R	TMhelix	117	137				
+NPY1R	inside	138	154				
+NPY1R	TMhelix	155	175				
+NPY1R	outside	176	211				
+NPY1R	TMhelix	212	232				
+NPY1R	inside	233	260				
+NPY1R	TMhelix	261	281				
+NPY1R	outside	282	299				
+NPY1R	TMhelix	300	320				
+NPY1R	inside	321	384				
+//
+# NPY2R Length: 381
+# NPY2R Number of predicted TMRs: 7
+NPY2R	outside	1	51				
+NPY2R	TMhelix	52	72				
+NPY2R	inside	73	86				
+NPY2R	TMhelix	87	107				
+NPY2R	outside	108	124				
+NPY2R	TMhelix	125	145				
+NPY2R	inside	146	165				
+NPY2R	TMhelix	166	186				
+NPY2R	outside	187	216				
+NPY2R	TMhelix	217	237				
+NPY2R	inside	238	268				
+NPY2R	TMhelix	269	289				
+NPY2R	outside	290	304				
+NPY2R	TMhelix	305	325				
+NPY2R	inside	326	381				
+//
+# NPY4R Length: 375
+# NPY4R Number of predicted TMRs: 7
+NPY4R	outside	1	40				
+NPY4R	TMhelix	41	65				
+NPY4R	inside	66	77				
+NPY4R	TMhelix	78	100				
+NPY4R	outside	101	115				
+NPY4R	TMhelix	116	137				
+NPY4R	inside	138	156				
+NPY4R	TMhelix	157	176				
+NPY4R	outside	177	212				
+NPY4R	TMhelix	213	235				
+NPY4R	inside	236	265				
+NPY4R	TMhelix	266	286				
+NPY4R	outside	287	301				
+NPY4R	TMhelix	302	325				
+NPY4R	inside	326	375				
+//
+# NPY5R Length: 445
+# NPY5R Number of predicted TMRs: 7
+NPY5R	outside	1	41				
+NPY5R	TMhelix	42	65				
+NPY5R	inside	66	77				
+NPY5R	TMhelix	78	99				
+NPY5R	outside	100	115				
+NPY5R	TMhelix	116	137				
+NPY5R	inside	138	155				
+NPY5R	TMhelix	156	176				
+NPY5R	outside	177	208				
+NPY5R	TMhelix	209	232				
+NPY5R	inside	233	369				
+NPY5R	TMhelix	370	390				
+NPY5R	outside	391	404				
+NPY5R	TMhelix	405	428				
+NPY5R	inside	429	445				
+//
+# NTR-1-1 Length: 379
+# NTR-1-1 Number of predicted TMRs: 7
+NTR-1-1	outside	1	43				
+NTR-1-1	TMhelix	44	69				
+NTR-1-1	inside	70	85				
+NTR-1-1	TMhelix	86	108				
+NTR-1-1	outside	109	125				
+NTR-1-1	TMhelix	126	146				
+NTR-1-1	inside	147	168				
+NTR-1-1	TMhelix	169	189				
+NTR-1-1	outside	190	207				
+NTR-1-1	TMhelix	208	230				
+NTR-1-1	inside	231	288				
+NTR-1-1	TMhelix	289	310				
+NTR-1-1	outside	311	321				
+NTR-1-1	TMhelix	322	344				
+NTR-1-1	inside	345	379				
+//
+# NTR1 Length: 418
+# NTR1 Number of predicted TMRs: 7
+NTR1	outside	1	67				
+NTR1	TMhelix	68	87				
+NTR1	inside	88	103				
+NTR1	TMhelix	104	123				
+NTR1	outside	124	142				
+NTR1	TMhelix	143	163				
+NTR1	inside	164	185				
+NTR1	TMhelix	186	206				
+NTR1	outside	207	232				
+NTR1	TMhelix	233	257				
+NTR1	inside	258	304				
+NTR1	TMhelix	305	325				
+NTR1	outside	326	343				
+NTR1	TMhelix	344	364				
+NTR1	inside	365	418				
+//
+# NTR2 Length: 410
+# NTR2 Number of predicted TMRs: 7
+NTR2	outside	1	32				
+NTR2	TMhelix	33	56				
+NTR2	inside	57	71				
+NTR2	TMhelix	72	92				
+NTR2	outside	93	109				
+NTR2	TMhelix	110	131				
+NTR2	inside	132	153				
+NTR2	TMhelix	154	174				
+NTR2	outside	175	204				
+NTR2	TMhelix	205	228				
+NTR2	inside	229	297				
+NTR2	TMhelix	298	318				
+NTR2	outside	319	337				
+NTR2	TMhelix	338	358				
+NTR2	inside	359	410				
+//
+# OPRD Length: 372
+# OPRD Number of predicted TMRs: 7
+OPRD	outside	1	48				
+OPRD	TMhelix	49	75				
+OPRD	inside	76	85				
+OPRD	TMhelix	86	107				
+OPRD	outside	108	122				
+OPRD	TMhelix	123	144				
+OPRD	inside	145	163				
+OPRD	TMhelix	164	188				
+OPRD	outside	189	211				
+OPRD	TMhelix	212	234				
+OPRD	inside	235	261				
+OPRD	TMhelix	262	283				
+OPRD	outside	284	297				
+OPRD	TMhelix	298	321				
+OPRD	inside	322	372				
+//
+# OPRK Length: 380
+# OPRK Number of predicted TMRs: 7
+OPRK	outside	1	57				
+OPRK	TMhelix	58	85				
+OPRK	inside	86	95				
+OPRK	TMhelix	96	119				
+OPRK	outside	120	132				
+OPRK	TMhelix	133	154				
+OPRK	inside	155	173				
+OPRK	TMhelix	174	196				
+OPRK	outside	197	222				
+OPRK	TMhelix	223	247				
+OPRK	inside	248	274				
+OPRK	TMhelix	275	296				
+OPRK	outside	297	311				
+OPRK	TMhelix	312	333				
+OPRK	inside	334	380				
+//
+# OPRM Length: 400
+# OPRM Number of predicted TMRs: 7
+OPRM	outside	1	69				
+OPRM	TMhelix	70	96				
+OPRM	inside	97	106				
+OPRM	TMhelix	107	128				
+OPRM	outside	129	143				
+OPRM	TMhelix	144	165				
+OPRM	inside	166	185				
+OPRM	TMhelix	186	208				
+OPRM	outside	209	232				
+OPRM	TMhelix	233	255				
+OPRM	inside	256	282				
+OPRM	TMhelix	283	304				
+OPRM	outside	305	317				
+OPRM	TMhelix	318	341				
+OPRM	inside	342	400				
+//
+# OPRX Length: 370
+# OPRX Number of predicted TMRs: 7
+OPRX	outside	1	51				
+OPRX	TMhelix	52	77				
+OPRX	inside	78	87				
+OPRX	TMhelix	88	109				
+OPRX	outside	110	124				
+OPRX	TMhelix	125	146				
+OPRX	inside	147	166				
+OPRX	TMhelix	167	189				
+OPRX	outside	190	212				
+OPRX	TMhelix	213	236				
+OPRX	inside	237	263				
+OPRX	TMhelix	264	285				
+OPRX	outside	286	298				
+OPRX	TMhelix	299	322				
+OPRX	inside	323	370				
+//
+# OX1R Length: 425
+# OX1R Number of predicted TMRs: 7
+OX1R	outside	1	44				
+OX1R	TMhelix	45	69				
+OX1R	inside	70	82				
+OX1R	TMhelix	83	108				
+OX1R	outside	109	116				
+OX1R	TMhelix	117	142				
+OX1R	inside	143	160				
+OX1R	TMhelix	161	182				
+OX1R	outside	183	213				
+OX1R	TMhelix	214	236				
+OX1R	inside	237	298				
+OX1R	TMhelix	299	324				
+OX1R	outside	325	337				
+OX1R	TMhelix	338	361				
+OX1R	inside	362	425				
+//
+# OX2R Length: 444
+# OX2R Number of predicted TMRs: 7
+OX2R	outside	1	51				
+OX2R	TMhelix	52	77				
+OX2R	inside	78	90				
+OX2R	TMhelix	91	116				
+OX2R	outside	117	124				
+OX2R	TMhelix	125	146				
+OX2R	inside	147	168				
+OX2R	TMhelix	169	191				
+OX2R	outside	192	217				
+OX2R	TMhelix	218	244				
+OX2R	inside	245	304				
+OX2R	TMhelix	305	330				
+OX2R	outside	331	343				
+OX2R	TMhelix	344	367				
+OX2R	inside	368	444				
+//
+# OXYR Length: 389
+# OXYR Number of predicted TMRs: 7
+OXYR	outside	1	38				
+OXYR	TMhelix	39	63				
+OXYR	inside	64	74				
+OXYR	TMhelix	75	97				
+OXYR	outside	98	113				
+OXYR	TMhelix	114	135				
+OXYR	inside	136	154				
+OXYR	TMhelix	155	175				
+OXYR	outside	176	202				
+OXYR	TMhelix	203	225				
+OXYR	inside	226	275				
+OXYR	TMhelix	276	294				
+OXYR	outside	295	309				
+OXYR	TMhelix	310	332				
+OXYR	inside	333	389				
+//
+# PACR Length: 468
+# PACR Number of predicted TMRs: 7
+PACR	signal	1	20				
+PACR	outside	21	148				
+PACR	TMhelix	149	176				
+PACR	inside	177	185				
+PACR	TMhelix	186	210				
+PACR	outside	211	227				
+PACR	TMhelix	228	252				
+PACR	inside	253	264				
+PACR	TMhelix	265	290				
+PACR	outside	291	302				
+PACR	TMhelix	303	329				
+PACR	inside	330	350				
+PACR	TMhelix	351	371				
+PACR	outside	372	381				
+PACR	TMhelix	382	403				
+PACR	inside	404	468				
+//
+# PAR1 Length: 425
+# PAR1 Number of predicted TMRs: 7
+PAR1	signal	1	21				
+PAR1	outside	22	102				
+PAR1	TMhelix	103	128				
+PAR1	inside	129	136				
+PAR1	TMhelix	137	160				
+PAR1	outside	161	172				
+PAR1	TMhelix	173	198				
+PAR1	inside	199	216				
+PAR1	TMhelix	217	239				
+PAR1	outside	240	265				
+PAR1	TMhelix	266	291				
+PAR1	inside	292	311				
+PAR1	TMhelix	312	339				
+PAR1	outside	340	351				
+PAR1	TMhelix	352	374				
+PAR1	inside	375	425				
+//
+# PAR2 Length: 397
+# PAR2 Number of predicted TMRs: 7
+PAR2	signal	1	23				
+PAR2	outside	24	75				
+PAR2	TMhelix	76	102				
+PAR2	inside	103	109				
+PAR2	TMhelix	110	133				
+PAR2	outside	134	145				
+PAR2	TMhelix	146	171				
+PAR2	inside	172	189				
+PAR2	TMhelix	190	212				
+PAR2	outside	213	238				
+PAR2	TMhelix	239	264				
+PAR2	inside	265	285				
+PAR2	TMhelix	286	313				
+PAR2	outside	314	324				
+PAR2	TMhelix	325	347				
+PAR2	inside	348	397				
+//
+# PAR3 Length: 374
+# PAR3 Number of predicted TMRs: 7
+PAR3	signal	1	21				
+PAR3	outside	22	95				
+PAR3	TMhelix	96	120				
+PAR3	inside	121	128				
+PAR3	TMhelix	129	151				
+PAR3	outside	152	163				
+PAR3	TMhelix	164	189				
+PAR3	inside	190	208				
+PAR3	TMhelix	209	231				
+PAR3	outside	232	257				
+PAR3	TMhelix	258	286				
+PAR3	inside	287	301				
+PAR3	TMhelix	302	323				
+PAR3	outside	324	338				
+PAR3	TMhelix	339	361				
+PAR3	inside	362	374				
+//
+# PAR4 Length: 385
+# PAR4 Number of predicted TMRs: 7
+PAR4	signal	1	19				
+PAR4	outside	20	78				
+PAR4	TMhelix	79	101				
+PAR4	inside	102	112				
+PAR4	TMhelix	113	134				
+PAR4	outside	135	151				
+PAR4	TMhelix	152	172				
+PAR4	inside	173	191				
+PAR4	TMhelix	192	213				
+PAR4	outside	214	243				
+PAR4	TMhelix	244	266				
+PAR4	inside	267	283				
+PAR4	TMhelix	284	305				
+PAR4	outside	306	320				
+PAR4	TMhelix	321	343				
+PAR4	inside	344	385				
+//
+# PDFR-1-1 Length: 536
+# PDFR-1-1 Number of predicted TMRs: 7
+PDFR-1-1	outside	1	156				
+PDFR-1-1	TMhelix	157	178				
+PDFR-1-1	inside	179	191				
+PDFR-1-1	TMhelix	192	212				
+PDFR-1-1	outside	213	237				
+PDFR-1-1	TMhelix	238	262				
+PDFR-1-1	inside	263	279				
+PDFR-1-1	TMhelix	280	303				
+PDFR-1-1	outside	304	321				
+PDFR-1-1	TMhelix	322	342				
+PDFR-1-1	inside	343	367				
+PDFR-1-1	TMhelix	368	388				
+PDFR-1-1	outside	389	395				
+PDFR-1-1	TMhelix	396	422				
+PDFR-1-1	inside	423	536				
+//
+# PRLHR Length: 370
+# PRLHR Number of predicted TMRs: 7
+PRLHR	outside	1	60				
+PRLHR	TMhelix	61	85				
+PRLHR	inside	86	96				
+PRLHR	TMhelix	97	119				
+PRLHR	outside	120	135				
+PRLHR	TMhelix	136	157				
+PRLHR	inside	158	175				
+PRLHR	TMhelix	176	196				
+PRLHR	outside	197	223				
+PRLHR	TMhelix	224	246				
+PRLHR	inside	247	278				
+PRLHR	TMhelix	279	299				
+PRLHR	outside	300	314				
+PRLHR	TMhelix	315	338				
+PRLHR	inside	339	370				
+//
+# PTH2R Length: 550
+# PTH2R Number of predicted TMRs: 7
+PTH2R	signal	1	24				
+PTH2R	outside	25	143				
+PTH2R	TMhelix	144	168				
+PTH2R	inside	169	176				
+PTH2R	TMhelix	177	198				
+PTH2R	outside	199	237				
+PTH2R	TMhelix	238	262				
+PTH2R	inside	263	274				
+PTH2R	TMhelix	275	297				
+PTH2R	outside	298	315				
+PTH2R	TMhelix	316	337				
+PTH2R	inside	338	364				
+PTH2R	TMhelix	365	381				
+PTH2R	outside	382	392				
+PTH2R	TMhelix	393	416				
+PTH2R	inside	417	550				
+//
+# QRFPR Length: 431
+# QRFPR Number of predicted TMRs: 7
+QRFPR	outside	1	45				
+QRFPR	TMhelix	46	69				
+QRFPR	inside	70	81				
+QRFPR	TMhelix	82	104				
+QRFPR	outside	105	119				
+QRFPR	TMhelix	120	141				
+QRFPR	inside	142	161				
+QRFPR	TMhelix	162	183				
+QRFPR	outside	184	212				
+QRFPR	TMhelix	213	235				
+QRFPR	inside	236	273				
+QRFPR	TMhelix	274	294				
+QRFPR	outside	295	312				
+QRFPR	TMhelix	313	335				
+QRFPR	inside	336	431				
+//
+# RGWamide_receptor_1 Length: 365
+# RGWamide_receptor_1 Number of predicted TMRs: 7
+RGWamide_receptor_1	outside	1	29				
+RGWamide_receptor_1	TMhelix	30	52				
+RGWamide_receptor_1	inside	53	63				
+RGWamide_receptor_1	TMhelix	64	85				
+RGWamide_receptor_1	outside	86	103				
+RGWamide_receptor_1	TMhelix	104	124				
+RGWamide_receptor_1	inside	125	150				
+RGWamide_receptor_1	TMhelix	151	169				
+RGWamide_receptor_1	outside	170	201				
+RGWamide_receptor_1	TMhelix	202	222				
+RGWamide_receptor_1	inside	223	248				
+RGWamide_receptor_1	TMhelix	249	270				
+RGWamide_receptor_1	outside	271	283				
+RGWamide_receptor_1	TMhelix	284	304				
+RGWamide_receptor_1	inside	305	365				
+//
+# SCTR Length: 440
+# SCTR Number of predicted TMRs: 7
+SCTR	signal	1	27				
+SCTR	outside	28	141				
+SCTR	TMhelix	142	166				
+SCTR	inside	167	174				
+SCTR	TMhelix	175	199				
+SCTR	outside	200	216				
+SCTR	TMhelix	217	240				
+SCTR	inside	241	253				
+SCTR	TMhelix	254	276				
+SCTR	outside	277	291				
+SCTR	TMhelix	292	317				
+SCTR	inside	318	339				
+SCTR	TMhelix	340	360				
+SCTR	outside	361	367				
+SCTR	TMhelix	368	391				
+SCTR	inside	392	440				
+//
+# SEB-3-1 Length: 454
+# SEB-3-1 Number of predicted TMRs: 7
+SEB-3-1	outside	1	113				
+SEB-3-1	TMhelix	114	136				
+SEB-3-1	inside	137	149				
+SEB-3-1	TMhelix	150	170				
+SEB-3-1	outside	171	195				
+SEB-3-1	TMhelix	196	218				
+SEB-3-1	inside	219	237				
+SEB-3-1	TMhelix	238	260				
+SEB-3-1	outside	261	279				
+SEB-3-1	TMhelix	280	300				
+SEB-3-1	inside	301	322				
+SEB-3-1	TMhelix	323	343				
+SEB-3-1	outside	344	350				
+SEB-3-1	TMhelix	351	374				
+SEB-3-1	inside	375	454				
+//
+# SPRR-1-1 Length: 527
+# SPRR-1-1 Number of predicted TMRs: 7
+SPRR-1-1	outside	1	30				
+SPRR-1-1	TMhelix	31	52				
+SPRR-1-1	inside	53	65				
+SPRR-1-1	TMhelix	66	88				
+SPRR-1-1	outside	89	112				
+SPRR-1-1	TMhelix	113	134				
+SPRR-1-1	inside	135	157				
+SPRR-1-1	TMhelix	158	176				
+SPRR-1-1	outside	177	214				
+SPRR-1-1	TMhelix	215	237				
+SPRR-1-1	inside	238	309				
+SPRR-1-1	TMhelix	310	330				
+SPRR-1-1	outside	331	348				
+SPRR-1-1	TMhelix	349	369				
+SPRR-1-1	inside	370	527				
+//
+# SPRR-2-1 Length: 451
+# SPRR-2-1 Number of predicted TMRs: 7
+SPRR-2-1	outside	1	58				
+SPRR-2-1	TMhelix	59	83				
+SPRR-2-1	inside	84	93				
+SPRR-2-1	TMhelix	94	116				
+SPRR-2-1	outside	117	139				
+SPRR-2-1	TMhelix	140	161				
+SPRR-2-1	inside	162	183				
+SPRR-2-1	TMhelix	184	202				
+SPRR-2-1	outside	203	243				
+SPRR-2-1	TMhelix	244	269				
+SPRR-2-1	inside	270	302				
+SPRR-2-1	TMhelix	303	324				
+SPRR-2-1	outside	325	344				
+SPRR-2-1	TMhelix	345	367				
+SPRR-2-1	inside	368	451				
+//
+# SSR1 Length: 391
+# SSR1 Number of predicted TMRs: 7
+SSR1	outside	1	57				
+SSR1	TMhelix	58	84				
+SSR1	inside	85	94				
+SSR1	TMhelix	95	116				
+SSR1	outside	117	131				
+SSR1	TMhelix	132	153				
+SSR1	inside	154	172				
+SSR1	TMhelix	173	195				
+SSR1	outside	196	219				
+SSR1	TMhelix	220	248				
+SSR1	inside	249	271				
+SSR1	TMhelix	272	293				
+SSR1	outside	294	303				
+SSR1	TMhelix	304	326				
+SSR1	inside	327	391				
+//
+# SSR2 Length: 369
+# SSR2 Number of predicted TMRs: 7
+SSR2	outside	1	43				
+SSR2	TMhelix	44	69				
+SSR2	inside	70	79				
+SSR2	TMhelix	80	101				
+SSR2	outside	102	116				
+SSR2	TMhelix	117	138				
+SSR2	inside	139	160				
+SSR2	TMhelix	161	181				
+SSR2	outside	182	206				
+SSR2	TMhelix	207	233				
+SSR2	inside	234	256				
+SSR2	TMhelix	257	277				
+SSR2	outside	278	292				
+SSR2	TMhelix	293	315				
+SSR2	inside	316	369				
+//
+# SSR3 Length: 418
+# SSR3 Number of predicted TMRs: 7
+SSR3	outside	1	44				
+SSR3	TMhelix	45	70				
+SSR3	inside	71	80				
+SSR3	TMhelix	81	102				
+SSR3	outside	103	117				
+SSR3	TMhelix	118	139				
+SSR3	inside	140	158				
+SSR3	TMhelix	159	181				
+SSR3	outside	182	204				
+SSR3	TMhelix	205	231				
+SSR3	inside	232	257				
+SSR3	TMhelix	258	279				
+SSR3	outside	280	293				
+SSR3	TMhelix	294	316				
+SSR3	inside	317	418				
+//
+# SSR4 Length: 388
+# SSR4 Number of predicted TMRs: 7
+SSR4	outside	1	47				
+SSR4	TMhelix	48	73				
+SSR4	inside	74	83				
+SSR4	TMhelix	84	105				
+SSR4	outside	106	120				
+SSR4	TMhelix	121	142				
+SSR4	inside	143	161				
+SSR4	TMhelix	162	185				
+SSR4	outside	186	208				
+SSR4	TMhelix	209	236				
+SSR4	inside	237	259				
+SSR4	TMhelix	260	281				
+SSR4	outside	282	291				
+SSR4	TMhelix	292	314				
+SSR4	inside	315	388				
+//
+# SSR5 Length: 364
+# SSR5 Number of predicted TMRs: 7
+SSR5	outside	1	40				
+SSR5	TMhelix	41	66				
+SSR5	inside	67	76				
+SSR5	TMhelix	77	98				
+SSR5	outside	99	113				
+SSR5	TMhelix	114	135				
+SSR5	inside	136	154				
+SSR5	TMhelix	155	177				
+SSR5	outside	178	198				
+SSR5	TMhelix	199	222				
+SSR5	inside	223	248				
+SSR5	TMhelix	249	270				
+SSR5	outside	271	284				
+SSR5	TMhelix	285	307				
+SSR5	inside	308	364				
+//
+# TKR-1-1 Length: 406
+# TKR-1-1 Number of predicted TMRs: 7
+TKR-1-1	outside	1	43				
+TKR-1-1	TMhelix	44	68				
+TKR-1-1	inside	69	80				
+TKR-1-1	TMhelix	81	101				
+TKR-1-1	outside	102	116				
+TKR-1-1	TMhelix	117	138				
+TKR-1-1	inside	139	158				
+TKR-1-1	TMhelix	159	179				
+TKR-1-1	outside	180	207				
+TKR-1-1	TMhelix	208	230				
+TKR-1-1	inside	231	260				
+TKR-1-1	TMhelix	261	281				
+TKR-1-1	outside	282	296				
+TKR-1-1	TMhelix	297	317				
+TKR-1-1	inside	318	406				
+//
+# TKR-2-1 Length: 391
+# TKR-2-1 Number of predicted TMRs: 7
+TKR-2-1	outside	1	61				
+TKR-2-1	TMhelix	62	87				
+TKR-2-1	inside	88	97				
+TKR-2-1	TMhelix	98	119				
+TKR-2-1	outside	120	135				
+TKR-2-1	TMhelix	136	157				
+TKR-2-1	inside	158	176				
+TKR-2-1	TMhelix	177	197				
+TKR-2-1	outside	198	232				
+TKR-2-1	TMhelix	233	253				
+TKR-2-1	inside	254	284				
+TKR-2-1	TMhelix	285	305				
+TKR-2-1	outside	306	321				
+TKR-2-1	TMhelix	322	344				
+TKR-2-1	inside	345	391				
+//
+# TRHR-1-1 Length: 395
+# TRHR-1-1 Number of predicted TMRs: 7
+TRHR-1-1	outside	1	32				
+TRHR-1-1	TMhelix	33	58				
+TRHR-1-1	inside	59	68				
+TRHR-1-1	TMhelix	69	87				
+TRHR-1-1	outside	88	108				
+TRHR-1-1	TMhelix	109	130				
+TRHR-1-1	inside	131	151				
+TRHR-1-1	TMhelix	152	173				
+TRHR-1-1	outside	174	196				
+TRHR-1-1	TMhelix	197	219				
+TRHR-1-1	inside	220	281				
+TRHR-1-1	TMhelix	282	302				
+TRHR-1-1	outside	303	317				
+TRHR-1-1	TMhelix	318	341				
+TRHR-1-1	inside	342	395				
+//
+# UR2R Length: 389
+# UR2R Number of predicted TMRs: 7
+UR2R	outside	1	51				
+UR2R	TMhelix	52	75				
+UR2R	inside	76	85				
+UR2R	TMhelix	86	109				
+UR2R	outside	110	124				
+UR2R	TMhelix	125	146				
+UR2R	inside	147	167				
+UR2R	TMhelix	168	188				
+UR2R	outside	189	209				
+UR2R	TMhelix	210	232				
+UR2R	inside	233	258				
+UR2R	TMhelix	259	279				
+UR2R	outside	280	294				
+UR2R	TMhelix	295	318				
+UR2R	inside	319	389				
+//
+# V1AR Length: 418
+# V1AR Number of predicted TMRs: 7
+V1AR	outside	1	50				
+V1AR	TMhelix	51	75				
+V1AR	inside	76	88				
+V1AR	TMhelix	89	109				
+V1AR	outside	110	125				
+V1AR	TMhelix	126	147				
+V1AR	inside	148	168				
+V1AR	TMhelix	169	189				
+V1AR	outside	190	214				
+V1AR	TMhelix	215	240				
+V1AR	inside	241	291				
+V1AR	TMhelix	292	312				
+V1AR	outside	313	329				
+V1AR	TMhelix	330	351				
+V1AR	inside	352	418				
+//
+# V1BR Length: 424
+# V1BR Number of predicted TMRs: 7
+V1BR	outside	1	33				
+V1BR	TMhelix	34	58				
+V1BR	inside	59	70				
+V1BR	TMhelix	71	92				
+V1BR	outside	93	108				
+V1BR	TMhelix	109	130				
+V1BR	inside	131	151				
+V1BR	TMhelix	152	172				
+V1BR	outside	173	197				
+V1BR	TMhelix	198	222				
+V1BR	inside	223	281				
+V1BR	TMhelix	282	302				
+V1BR	outside	303	318				
+V1BR	TMhelix	319	341				
+V1BR	inside	342	424				
+//
+# V2R Length: 371
+# V2R Number of predicted TMRs: 7
+V2R	outside	1	38				
+V2R	TMhelix	39	61				
+V2R	inside	62	75				
+V2R	TMhelix	76	97				
+V2R	outside	98	113				
+V2R	TMhelix	114	135				
+V2R	inside	136	158				
+V2R	TMhelix	159	179				
+V2R	outside	180	203				
+V2R	TMhelix	204	229				
+V2R	inside	230	271				
+V2R	TMhelix	272	292				
+V2R	outside	293	306				
+V2R	TMhelix	307	328				
+V2R	inside	329	371				
+//
+# VIPR1 Length: 457
+# VIPR1 Number of predicted TMRs: 7
+VIPR1	signal	1	28				
+VIPR1	outside	29	141				
+VIPR1	TMhelix	142	166				
+VIPR1	inside	167	174				
+VIPR1	TMhelix	175	197				
+VIPR1	outside	198	216				
+VIPR1	TMhelix	217	238				
+VIPR1	inside	239	253				
+VIPR1	TMhelix	254	276				
+VIPR1	outside	277	291				
+VIPR1	TMhelix	292	316				
+VIPR1	inside	317	338				
+VIPR1	TMhelix	339	359				
+VIPR1	outside	360	369				
+VIPR1	TMhelix	370	391				
+VIPR1	inside	392	457				
+//
+# VIPR2 Length: 438
+# VIPR2 Number of predicted TMRs: 7
+VIPR2	signal	1	20				
+VIPR2	outside	21	121				
+VIPR2	TMhelix	122	150				
+VIPR2	inside	151	158				
+VIPR2	TMhelix	159	182				
+VIPR2	outside	183	203				
+VIPR2	TMhelix	204	228				
+VIPR2	inside	229	240				
+VIPR2	TMhelix	241	266				
+VIPR2	outside	267	278				
+VIPR2	TMhelix	279	303				
+VIPR2	inside	304	329				
+VIPR2	TMhelix	330	347				
+VIPR2	outside	348	354				
+VIPR2	TMhelix	355	378				
+VIPR2	inside	379	438				
+//
+# Vasotocin_receptor_1 Length: 342
+# Vasotocin_receptor_1 Number of predicted TMRs: 6
+Vasotocin_receptor_1	inside	1	2				
+Vasotocin_receptor_1	TMhelix	3	25				
+Vasotocin_receptor_1	outside	26	40				
+Vasotocin_receptor_1	TMhelix	41	62				
+Vasotocin_receptor_1	inside	63	83				
+Vasotocin_receptor_1	TMhelix	84	104				
+Vasotocin_receptor_1	outside	105	129				
+Vasotocin_receptor_1	TMhelix	130	156				
+Vasotocin_receptor_1	inside	157	209				
+Vasotocin_receptor_1	TMhelix	210	230				
+Vasotocin_receptor_1	outside	231	243				
+Vasotocin_receptor_1	TMhelix	244	266				
+Vasotocin_receptor_1	inside	267	342				
