@@ -15,6 +15,49 @@ python -m src.data.dataset
 
 Use to run data. Once loaded, it is cached, and shouldnt be loaded again.
 
+## ESM-2 embeddings (per chain)
+
+```bash
+python -m src.embed
+```
+
+Writes `embeddings/receptors_650M.npz` and `embeddings/peptides_650M.npz`.
+
+## MINT joint embedding pilot
+
+[MINT](https://github.com/VarunUllanat/mint) embeds receptor and peptide **together**
+(cross-chain attention). Vectors are cached **per pair**, not per protein.
+
+### Setup (GPU machine — e.g. WPI Turing)
+
+1. Clone MINT if `third_party/mint` is missing:
+   `git clone https://github.com/VarunUllanat/mint.git third_party/mint`
+2. Install MINT in editable mode: `pip install -e third_party/mint`  
+   If that clashes with project PyTorch, use MINT’s `conda env create -f third_party/mint/environment.yml`
+   only to run `embed_mint`, then train in the main venv with the resulting `.npz`.
+3. Download the checkpoint (~2.5 GB):
+   ```bash
+   mkdir -p models
+   curl -L -o models/mint.ckpt \
+     https://huggingface.co/varunullanat2012/mint/resolve/main/mint.ckpt
+   ```
+   Or set `MINT_CHECKPOINT` to your path.
+4. Optional env vars: `MINT_ROOT` (default `third_party/mint`), `MINT_CHECKPOINT` (default `models/mint.ckpt`).
+
+### Commands
+
+```bash
+python -m src.mint_pairs      # Data/mint_pilot_pairs.csv (~900 pairs)
+python -m src.embed_mint      # embeddings/mint_pilot_pairs.npz (use --truncation 512 if OOM)
+jupyter notebook MintPilot.ipynb   # or: python -m src.mint_pilot
+```
+
+Training compares fold 0 **pooled ESM** vs **MINT contextualized pooled** and writes
+`checkpoints/mint_pilot/metrics.json`.
+
+On Turing, run embedding and training on a GPU node (`sjupyter` or Open OnDemand), same as
+[`CrossAttentionTraining.ipynb`](CrossAttentionTraining.ipynb).
+
 ## Files
 
 All of this lands in `data/`.
