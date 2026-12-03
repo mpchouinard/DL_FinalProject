@@ -7,7 +7,8 @@ from src.mint_pairs import pair_key
 
 
 def load_mint_pair_embeddings(npz_path):
-    loaded = np.load(npz_path, allow_pickle=False)
+    # allow_pickle: older npz files stored names as object arrays from pandas
+    loaded = np.load(npz_path, allow_pickle=True)
     names_gpcr = [str(x) for x in loaded["gpcr_names"]]
     names_pep = [str(x) for x in loaded["peptide_names"]]
     keys = [str(x) for x in loaded["keys"]]

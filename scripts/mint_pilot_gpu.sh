@@ -42,6 +42,13 @@ if [[ ! -f models/mint.ckpt ]]; then
   exit 1
 fi
 
+for f in embeddings/receptors_650M.npz embeddings/peptides_650M.npz Data/c_elegans_preprocessed.pkl; do
+  if [[ ! -f "$f" ]]; then
+    echo "Missing $f — copy from local (see CrossAttentionTraining.ipynb Turing setup / scp)."
+    exit 1
+  fi
+done
+
 export MINT_ROOT="${PWD}/third_party/mint"
 export MINT_CHECKPOINT="${PWD}/models/mint.ckpt"
 

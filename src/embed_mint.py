@@ -131,11 +131,13 @@ def embed_pilot_pairs(
         [pair_key(g, p) for g, p in zip(df["GPCR name"], df["Peptide"])], dtype="U"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    gpcr_names = np.array(df["GPCR name"].astype(str).tolist(), dtype="U")
+    peptide_names = np.array(df["Peptide"].astype(str).tolist(), dtype="U")
     np.savez_compressed(
         out_path,
         keys=keys,
-        gpcr_names=df["GPCR name"].to_numpy(),
-        peptide_names=df["Peptide"].to_numpy(),
+        gpcr_names=gpcr_names,
+        peptide_names=peptide_names,
         binds=df["binds"].to_numpy(),
         rec_ctx=rec_ctx,
         pep_ctx=pep_ctx,
