@@ -1,20 +1,22 @@
 #!/bin/bash
-# Submit from the Turing *login* node (does not run the heavy work there):
-#   cd ~/DL_FinalProject
-#   mkdir -p logs
-#   sbatch scripts/mint_pilot_gpu.sh
+# Submit on Turing login node:
+#   cd ~/DL_FinalProject && mkdir -p logs && sbatch scripts/mint_pilot_gpu.sh
 #
-# CS 541 class quota: change --partition=short to --partition=academic
-# and use only one GPU: --gres=gpu:1
+# CS 541 on Turing (sacctmgr shows Account=cs541, QOS long/short/quick):
+#   #SBATCH --account=cs541  and  --partition=short  (required together)
+#
+# Other users: sacctmgr show associations user=$USER format=Account,Partition,QOS -p
+# and match --account + --partition to that output.
 
 #SBATCH --job-name=mint_pilot
+#SBATCH --account=cs541
 #SBATCH --partition=short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
+#SBATCH --mem=32G
 #SBATCH --time=0-08:00:00
-#SBATCH --gres=gpu:1,gpumem:40G
+#SBATCH --gres=gpu:1
 #SBATCH --output=logs/mint_pilot_%j.out
 #SBATCH --error=logs/mint_pilot_%j.err
 
@@ -45,9 +47,7 @@ python -c "import torch; assert torch.cuda.is_available(), 'No CUDA — check --
 
 python -m src.mint_pairs
 
-python -m src.embed_mint --batch-size 2
-# If OOM, resubmit after editing this line to:
-# python -m src.embed_mint --batch-size 1 --truncation 512 --force
+python -m src.embed_mint --batch-size 2 || python -m src.embed_mint --batch-size 1 --truncation 512 --force
 
 python -m src.mint_pilot
 

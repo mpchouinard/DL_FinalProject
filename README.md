@@ -66,14 +66,19 @@ cd ~/DL_FinalProject
 git pull
 # one-time: venv, pip install -r requirements.txt, download models/mint.ckpt (see above)
 mkdir -p logs
+
+# CS 541: account cs541 + partition short (see scripts/mint_pilot_gpu.sh)
+sacctmgr show associations user=$USER format=Account,Partition,QOS -p
 sbatch scripts/mint_pilot_gpu.sh
 ```
 
 You can disconnect after `sbatch`. Check progress with `squeue -u $USER` and
 `tail -f logs/mint_pilot_<jobid>.out`.
 
-For a CS class account, edit the script: `#SBATCH --partition=academic` and
-`#SBATCH --gres=gpu:1` only.
+**`Invalid account or account/partition combination`:** You must use **both**
+`--account` and `--partition` that match `sacctmgr` ([Turing FAQ #10](https://docs.turing.wpi.edu/help/faq/)).
+For CS 541 that is usually `--account=cs541` and `--partition=short` — not
+`short` alone and not `academic` unless your row says so.
 
 Interactive alternative: `sjupyter` or Open OnDemand — see
 [`CrossAttentionTraining.ipynb`](CrossAttentionTraining.ipynb).
