@@ -1,21 +1,10 @@
-"""Clean ablation: plain BCE vs weighted BCE vs focal loss.
-
-Focal differs from plain BCE in two ways at once: the focusing term
-(1 - p) ** gamma, and alpha, which upweights positives. Comparing focal
-against plain BCE alone cannot tell those apart, so the middle arm is
-weighted BCE, which is exactly focal_loss with gamma = 0.
-
-    bce           plain, no class weighting
-    weighted_bce  alpha = 0.75, no focusing      (focal_loss gamma=0)
-    focal         alpha = 0.75, gamma = 2        (the current default)
-
-Everything else is held fixed. Each fold runs several seeds and the test
-scores are averaged. The summary prints the smallest difference this setup
-could have detected, which is what makes a null result meaningful.
-
-Run from the repo root:
-    python scripts/compare_losses.py
-"""
+# ablation of the three losses (bce, weighted_bce, focal)
+# Everything else is held fixed. Each fold runs a few seeds and the test
+# scores get averaged. The summary also prints the smallest gap this setup
+# could have found. Without that number a null result means nothing.
+#
+# Run it from the repo root:
+#     python scripts/compare_losses.py
 
 import json
 import os
@@ -29,89 +18,150 @@ from scipy import stats
 sys.path.insert(0, os.getcwd())
 
 NOTEBOOK = "CrossAttentionTraining.ipynb"
+
+# The notebook cells that hold data, model, batching, losses, metrics, training.
 CELLS = [3, 5, 7, 9, 11, 13, 15]
+
 EPOCHS = 20
 SEEDS = [0, 1, 2]
+RANDOM_MAP = 0.0211
+
+# t value for 95 percent confidence with 9 degrees of freedom.
+T_CRITICAL = 2.26
 
 
+# Runs the notebook's own code so this tests the real thing.
 def load_notebook_namespace():
-    nb = json.load(open(NOTEBOOK, encoding="utf-8"))
-    ns = {"__name__": "nbmod"}
-    for i in CELLS:
-        exec(compile("".join(nb["cells"][i]["source"]), "<cell %d>" % i, "exec"), ns)
-    return ns
+    notebook = json.load(open(NOTEBOOK, encoding="utf-8"))
+    namespace = {"__name__": "nbmod"}
+    for index in CELLS:
+        source = "".join(notebook["cells"][index]["source"])
+        exec(compile(source, "<cell %d>" % index, "exec"), namespace)
+    return namespace
 
 
-def main():
-    ns = load_notebook_namespace()
-    folds = ns["folds"]
-    focal = ns["focal_loss"]
+# Builds the three losses. Weighted BCE is focal with the focusing turned off.
+def build_arms(namespace):
+    focal = namespace["focal_loss"]
 
-    arms = [
-        ("bce", ns["bce_loss"]),
-        ("weighted_bce", lambda lg, tg: focal(lg, tg, gamma=0.0, alpha=0.75)),
+    def weighted_bce(logits, targets):
+        return focal(logits, targets, gamma=0.0, alpha=0.75)
+
+    return [
+        ("bce", namespace["bce_loss"]),
+        ("weighted_bce", weighted_bce),
         ("focal", focal),
     ]
 
-    base = {
-        "lr": 3e-4, "weight_decay": 0.1, "negatives_per_agonist": 10,
-        "batch_size": 32, "epochs": EPOCHS, "patience": 5,
-        "select_by": "map", "grad_clip": 1.0,
-        "model_factory": lambda: ns["CrossAttentionModel"](
-            dropout=0.5, use_pocket_mask=True),
+
+# The model is the same in every arm. Only the loss changes.
+def build_base_config(namespace):
+    def model_factory():
+        return namespace["CrossAttentionModel"](dropout=0.5, use_pocket_mask=True)
+
+    return {
+        "lr": 3e-4,
+        "weight_decay": 0.1,
+        "negatives_per_agonist": 10,
+        "batch_size": 32,
+        "epochs": EPOCHS,
+        "patience": 5,
+        "select_by": "map",
+        "grad_clip": 1.0,
+        "model_factory": model_factory,
     }
 
+
+# Trains one fold a few times and averages the test scores.
+def run_fold(namespace, fold, config, arm, fold_id):
+    start = time.time()
+    maps = []
+    aurocs = []
+
+    for seed in SEEDS:
+        model, weights, val = namespace["train_one_fold"](
+            fold, config, namespace["encoder"], seed=seed, train_key="train")
+        test = namespace["evaluate"](model, namespace["encoder"], fold["test"])
+        maps.append(test["map"])
+        aurocs.append(test["auroc"])
+
+    row = {
+        "arm": arm,
+        "fold": fold_id,
+        "test_map": float(np.mean(maps)),
+        "test_map_sd": float(np.std(maps, ddof=1)),
+        "test_auroc": float(np.mean(aurocs)),
+        "seconds": round(time.time() - start, 1),
+    }
+    print("  %-12s fold %d  mAP %.4f (+-%.4f)  auroc %.4f  (%.0fs)"
+          % (arm, fold_id, row["test_map"], row["test_map_sd"],
+             row["test_auroc"], row["seconds"]), flush=True)
+    return row
+
+
+# Paired comparison of two arms across the folds.
+def compare(wide, left, right):
+    differences = (wide[left] - wide[right]).to_numpy()
+    t_value, p_value = stats.ttest_rel(wide[left], wide[right])
+
+    wins = 0
+    for value in differences:
+        if value > 0:
+            wins = wins + 1
+
+    spread = differences.std(ddof=1)
+    detectable = T_CRITICAL * spread / np.sqrt(len(differences))
+
+    print("%-13s vs %-13s delta %+.4f  t %+.2f  p %.3f  | %d/%d wins | could detect %.4f"
+          % (left, right, differences.mean(), t_value, p_value,
+             wins, len(differences), detectable))
+
+
+def main():
+    namespace = load_notebook_namespace()
+    folds = namespace["folds"]
+    arms = build_arms(namespace)
+    base_config = build_base_config(namespace)
+
     rows = []
-    for arm, loss_fn in arms:
+    for arm_index in range(len(arms)):
+        arm = arms[arm_index][0]
+        loss_fn = arms[arm_index][1]
         print("=== arm: %s ===" % arm, flush=True)
-        config = {**base, "loss_fn": loss_fn}
+
+        config = dict(base_config)
+        config["loss_fn"] = loss_fn
+
         for fold_id in range(len(folds)):
-            t0 = time.time()
-            maps, aurocs = [], []
-            for seed in SEEDS:
-                model, _, _ = ns["train_one_fold"](
-                    folds[fold_id], config, ns["encoder"], seed=seed,
-                    train_key="train")
-                test = ns["evaluate"](model, ns["encoder"], folds[fold_id]["test"])
-                maps.append(test["map"])
-                aurocs.append(test["auroc"])
-            rows.append({
-                "arm": arm, "fold": fold_id,
-                "test_map": float(np.mean(maps)),
-                "test_map_sd": float(np.std(maps, ddof=1)),
-                "test_auroc": float(np.mean(aurocs)),
-                "seconds": round(time.time() - t0, 1),
-            })
-            print("  %-12s fold %d  mAP %.4f (+-%.4f)  auroc %.4f  (%.0fs)"
-                  % (arm, fold_id, rows[-1]["test_map"], rows[-1]["test_map_sd"],
-                     rows[-1]["test_auroc"], rows[-1]["seconds"]), flush=True)
+            rows.append(run_fold(namespace, folds[fold_id], config, arm, fold_id))
 
     table = pd.DataFrame(rows)
     table.to_csv("loss_comparison.csv", index=False)
     wide = table.pivot(index="fold", columns="arm", values="test_map")
 
-    print("\n=== summary ===")
-    for arm, _ in arms:
+    print("")
+    print("=== summary ===")
+    for arm_index in range(len(arms)):
+        arm = arms[arm_index][0]
         part = table[table["arm"] == arm]
         print("%-13s mAP %.4f +- %.4f | AUROC %.4f"
               % (arm, part["test_map"].mean(), part["test_map"].std(),
                  part["test_auroc"].mean()))
-    print("random        mAP 0.0211")
+    print("%-13s mAP %.4f" % ("random", RANDOM_MAP))
 
-    print("\nper-fold test mAP")
+    print("")
+    print("per-fold test mAP")
     print(wide.to_string())
 
-    print("\n=== pairwise (paired across 10 folds) ===")
-    pairs = [("focal", "bce"), ("focal", "weighted_bce"), ("weighted_bce", "bce")]
-    for a, b in pairs:
-        d = (wide[a] - wide[b]).to_numpy()
-        t, p = stats.ttest_rel(wide[a], wide[b])
-        detect = 2.26 * d.std(ddof=1) / np.sqrt(len(d))
-        print("%-13s vs %-13s delta %+.4f  t %+.2f  p %.3f  | %d/%d wins | could detect %.4f"
-              % (a, b, d.mean(), t, p, int((d > 0).sum()), len(d), detect))
+    print("")
+    print("=== pairwise, paired across the folds ===")
+    compare(wide, "focal", "bce")
+    compare(wide, "focal", "weighted_bce")
+    compare(wide, "weighted_bce", "bce")
 
-    print("\nA null result is only meaningful if 'could detect' is small")
-    print("relative to the differences we care about.")
+    print("")
+    print("A null result only means something when the detectable gap is")
+    print("small next to the difference we would care about.")
 
 
 if __name__ == "__main__":

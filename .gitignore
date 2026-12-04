@@ -17,6 +17,12 @@ venv/
 /data/pairs.csv
 /data/*.fasta
 
+# MINT pair embeddings. One row per pair, so about 113 MB, which is over
+# the 100 MB file limit GitHub rejects on push. Rebuild it instead:
+#     python -m src.embed_mint
+/embeddings/pairs_mint*.npz
+/embeddings/mint_input.csv
+
 
 
 # Model checkpoints and arrays, too big for git.
@@ -32,6 +38,8 @@ venv/
 /wandb/
 /outputs/
 slurm-*.out
+mint_*.out
+losses_*.out
 
 # Editors and OS
 .vscode/
