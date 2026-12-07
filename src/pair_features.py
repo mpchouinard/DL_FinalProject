@@ -297,14 +297,28 @@ def main():
     print("  pairs with contacts : " + str(len(contacts)))
     print("  edges total         : " + str(total_edges))
 
-    peptide_names = sorted(peptide_sequences.keys())
+    # Names come from the pair table, never from the sequence dicts.
+    # Those dicts carry one stray nan key each, left over from a blank
+    # row in the source CSVs, which makes sorting their keys compare a
+    # float against a string. The pair table is the authoritative list
+    # of what we score anyway: 65 receptors by 339 peptides.
+    pairs = data["pairs"]
+    receptor_column = pairs["GPCR name"].astype(str).to_numpy()
+    peptide_column = pairs["Peptide"].astype(str).to_numpy()
+
+    peptides_by_receptor = {}
+    for row in range(len(pairs)):
+        receptor_name = receptor_column[row]
+        if receptor_name not in peptides_by_receptor:
+            peptides_by_receptor[receptor_name] = set()
+        peptides_by_receptor[receptor_name].add(peptide_column[row])
 
     print("")
     print("asking Zenodo for the file list")
     index = fetch_file_index()
     print("  pair representation archives : " + str(len(index)))
 
-    wanted = sorted(receptor_sequences.keys())
+    wanted = sorted(peptides_by_receptor.keys())
     absent = []
     for receptor_name in wanted:
         if receptor_name not in index:
@@ -356,6 +370,7 @@ def main():
                 raise KeyError(member + " not in " + entry["key"])
             bundle.extract(member, staging)
 
+        peptide_names = sorted(peptides_by_receptor[receptor_name])
         result = gather_receptor(extracted, receptor_name,
                                 peptide_names, contacts)
         feature_array, edge_array, kept_peptides, offsets, missing = result
