@@ -54,7 +54,7 @@ python -c "import h5py, pyarrow" || {
 mkdir -p "$STAGING"
 df -h "$STAGING" | tail -n 1
 
-python -m src.pair_features \
+python -u -m src.pair_features \
   --contacts "$ARPEGGIO" \
   --staging "$STAGING" \
   --out embeddings/pair_features.h5

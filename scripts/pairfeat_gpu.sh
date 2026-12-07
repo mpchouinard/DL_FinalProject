@@ -52,5 +52,5 @@ done
 
 python -c "import torch; assert torch.cuda.is_available(), 'No CUDA'; print('GPU:', torch.cuda.get_device_name(0))"
 
-python scripts/compare_pairfeat.py --contacts "$ARPEGGIO" --features "$FEATURES"
+python -u scripts/compare_pairfeat.py --contacts "$ARPEGGIO" --features "$FEATURES"
 echo "Done. See pairfeat_comparison.csv"

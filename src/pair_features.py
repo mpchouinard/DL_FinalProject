@@ -100,9 +100,15 @@ def download_archive(entry, destination):
     url = RECORD_URL + "/files/" + entry["key"] + "/content"
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
 
+    # Write to a scratch name and rename only once the file is whole.
+    # A reader in another process then never sees a partial archive,
+    # which is what lets a download helper and the extraction job share
+    # one staging folder safely.
+    partial = destination + ".part"
+
     digest = hashlib.md5()
     with urllib.request.urlopen(request, timeout=300) as response:
-        with open(destination, "wb") as handle:
+        with open(partial, "wb") as handle:
             while True:
                 chunk = response.read(1024 * 1024)
                 if len(chunk) == 0:
@@ -110,16 +116,19 @@ def download_archive(entry, destination):
                 handle.write(chunk)
                 digest.update(chunk)
 
-    actual_size = os.path.getsize(destination)
+    actual_size = os.path.getsize(partial)
     if expected_size is not None and actual_size != expected_size:
+        os.remove(partial)
         raise IOError("size mismatch for " + entry["key"]
                       + ": got " + str(actual_size)
                       + " expected " + str(expected_size))
 
     if checksum.startswith("md5:"):
         if digest.hexdigest() != checksum[4:]:
+            os.remove(partial)
             raise IOError("checksum mismatch for " + entry["key"])
 
+    os.replace(partial, destination)
     return True
 
 
@@ -256,7 +265,7 @@ def load_pair_features(output_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--contacts", required=True,
+    parser.add_argument("--contacts", default=None,
                         help="folder holding the extracted Arpeggio parquet files")
     parser.add_argument("--out", default=None,
                         help="output cache, default embeddings/pair_features.h5")
@@ -266,6 +275,8 @@ def main():
                         help="stop after this many receptors, 0 means all")
     parser.add_argument("--keep", action="store_true",
                         help="keep the downloaded archives instead of deleting them")
+    parser.add_argument("--download-only", action="store_true",
+                        help="fetch the archives into staging and extract nothing")
     args = parser.parse_args()
 
     root = project_root()
@@ -279,6 +290,54 @@ def main():
     if staging is None:
         staging = os.path.join(os.path.expanduser("~"), "deorphann", "staging")
     os.makedirs(staging, exist_ok=True)
+
+    # Fetching and extracting are separable, and on Turing they want to
+    # run in different places. The login node pulls from Zenodo an order
+    # of magnitude faster than a compute node does, while the extraction
+    # is decompression bound and belongs in a batch job. Downloads land
+    # atomically, so this can run at the same time as the extraction and
+    # the job will simply find the archives already waiting.
+    if args.download_only:
+        print("asking Zenodo for the file list")
+        index = fetch_file_index()
+        print("  pair representation archives : " + str(len(index)))
+        print("")
+
+        names = sorted(index.keys())
+        fetched = 0
+        skipped = 0
+        total_bytes = 0
+        clock = time.time()
+
+        for receptor_name in names:
+            entry = index[receptor_name]
+            destination = os.path.join(staging, entry["key"])
+
+            step = time.time()
+            if download_archive(entry, destination):
+                size = os.path.getsize(destination)
+                fetched = fetched + 1
+                total_bytes = total_bytes + size
+                elapsed = max(time.time() - step, 0.001)
+                print("%-14s %7.1f MB  %5.1f s  %5.1f MB/s"
+                      % (receptor_name, size / 1e6, elapsed,
+                         size / 1e6 / elapsed), flush=True)
+            else:
+                skipped = skipped + 1
+                print("%-14s already in staging" % receptor_name, flush=True)
+
+        total = max(time.time() - clock, 0.001)
+        print("")
+        print("fetched            : " + str(fetched))
+        print("already present    : " + str(skipped))
+        print("downloaded         : %.1f GB" % (total_bytes / 1e9))
+        print("wall clock         : %.1f min" % (total / 60.0))
+        if total_bytes > 0:
+            print("average rate       : %.1f MB/s" % (total_bytes / 1e6 / total))
+        return
+
+    if args.contacts is None:
+        raise ValueError("--contacts is required unless --download-only is set")
 
     with open(os.path.join(root, "Data", "c_elegans_preprocessed.pkl"), "rb") as handle:
         data = pickle.load(handle)
@@ -390,7 +449,7 @@ def main():
 
         print("%-14s %5d pairs  %7d edges  %5.1f MB  %5.1f s  %s"
               % (receptor_name, len(kept_peptides), len(feature_array),
-                 feature_array.nbytes / 1e6, elapsed, note))
+                 feature_array.nbytes / 1e6, elapsed, note), flush=True)
 
         if missing > 0:
             print("               %d pairs had no contacts entry or no dataset"
