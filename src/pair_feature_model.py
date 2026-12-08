@@ -1,39 +1,57 @@
-# DeorphaNN's AlphaFold pair representations as per edge features.
+# DeorphaNN's AlphaFold pair representations as model inputs.
 #
-# Background. Six arms in a row came back null, the last of them the
-# Arpeggio contact masked attention. Those masks say which residues
-# touch but nothing about how. DeorphaNN's own input carries a learned
-# 128 vector for every receptor by peptide residue position, which is
-# the one thing we never had. src.pair_features caches those vectors at
-# the contact positions. This turns them into a model input.
+# Background. Six arms in a row came back null on the sequence side:
+# embedding size, capacity, per fold tuning, the loss, interaction aware
+# pretraining with MINT, and interface topology from the Arpeggio
+# contact masks. Best of those was 0.1166 to 0.1360 mAP. Feeding
+# DeorphaNN's own pair representation instead gave 0.3888 against their
+# published 0.45, winning all ten folds at p 0.001.
 #
-# Three arms, and the middle one is the point of the exercise:
+# That jump is large enough that the controls matter more than squeezing
+# out more performance, so most of the arms below exist to attack the
+# result rather than improve it.
 #
-#   edgesonly   the pooled edge vectors and nothing else. No ESM-2, no
-#               attention, no sequence. If DeorphaNN's margin lives in
-#               the pair representation then this arm should clear 0.136
-#               on its own. If it lands near 0.136 as well, then even
-#               their own input does not carry the signal through our
-#               split, and that is a result about the evaluation rather
-#               than about features.
+# The arms:
 #
-#   pairfeat    contact masked cross attention over ESM-2 with the
-#               pooled edge vectors added to the readout. The best case
-#               if both sources contribute something.
+#   open        ESM-2 with open cross attention. The old baseline at
+#               0.1166, carried along so every run re-checks that the
+#               harness has not moved.
 #
-#   open        the existing open attention control. It scored 0.1360
-#               last run, so it doubles as a check that nothing in the
-#               harness moved underneath us.
+#   pairfeat    ESM-2 with contact masked attention plus the pooled edge
+#               vectors. Came in below edgesonly, which is why the
+#               sequence branch is suspected of diluting rather than
+#               adding.
 #
-# Edge counts run from 0 to 95 per pair with a median of 29, so padding
-# to the batch maximum is cheap. Pairs with no contacts keep a zero
-# descriptor rather than being dropped, because DeorphaNN only models
-# peptides inside the pocket and that absence is itself informative.
+#   edgesonly   mean and max over the pooled edge vectors, no sequence.
+#               The 0.3888 result.
 #
-# One thing worth stating in the writeup. These are DeorphaNN's own
-# AlphaFold outputs, so an arm that wins here is not evidence that our
-# pipeline is better. It would be evidence about which input carries
-# the signal, which is a different and in some ways more useful claim.
+#   edgecount   log of the edge count and nothing else, one scalar. The
+#               confound control. masked_max partially leaks interface
+#               size, since a max over 95 edges tends to exceed a max
+#               over 10, so this asks whether size alone explains the
+#               result. If this arm lands near edgesonly then the claim
+#               is only that AlphaFold predicts larger interfaces for
+#               real binders, which is a far weaker statement.
+#
+#   shuffled    each pair gets another pair's edge vectors, resampled to
+#               its own edge count. Count is preserved and chemistry is
+#               scrambled, so this should collapse toward random. If it
+#               does not, something leaks and the number is not real.
+#
+#   edgeattn    attention pooling over the edges in place of the mean,
+#               keeping the readout width identical to edgesonly so the
+#               only thing changing is how the edges are combined.
+#
+#   nodesonly   DeorphaNN's per residue node features, pooled at the
+#               interface and over the whole chain. The other half of
+#               their model's input.
+#
+#   nodefeat    node features and edge features together, which is
+#               their full input minus the GNN and the ensemble.
+#
+# Worth stating plainly in the writeup: these are DeorphaNN's own
+# AlphaFold outputs. An arm that wins here is not evidence our pipeline
+# is better. It is evidence about which input carries the signal.
 
 import numpy as np
 import torch
@@ -44,15 +62,51 @@ from src.mint_pairs import pair_key
 
 FEATURE_DIM = 128
 
+# Node features are stored as four stacked 128 vectors per pair:
+# receptor at the interface, receptor over the whole chain, peptide at
+# the interface, peptide over the whole chain.
+NODE_BLOCKS = 4
 
-# Pads a batch of per pair edge features into one tensor.
-# Returns the features, a padding mask that is True where there is no
-# edge, and how many real edges each pair had.
+MODES = (
+    "open",
+    "pairfeat",
+    "edgesonly",
+    "edgecount",
+    "shuffled",
+    "edgeattn",
+    "nodesonly",
+    "nodefeat",
+)
+
+
+# Pads a batch of per pair edge features into one tensor. Returns the
+# features and a padding mask that is True where there is no edge.
+#
+# With shuffle_seed set, every pair is handed another pair's vectors,
+# resampled with replacement to its own edge count. The donor map is
+# fixed once at construction, so the shuffled arm trains on a stable
+# scrambled dataset rather than on fresh noise every epoch.
 class EdgeFeatureBuilder:
-    def __init__(self, table, device="cpu", feature_dim=FEATURE_DIM):
+    def __init__(self, table, device="cpu", feature_dim=FEATURE_DIM,
+                 shuffle_seed=None):
         self.table = table
         self.device = device
         self.feature_dim = feature_dim
+        self.donors = None
+        self.generator = None
+
+        if shuffle_seed is not None:
+            rng = np.random.default_rng(shuffle_seed)
+            keys = sorted(table.keys())
+            order = rng.permutation(len(keys))
+
+            # A derangement would be tidier, but a plain permutation
+            # leaves only about one pair in e holding its own vectors,
+            # which cannot carry a result on its own.
+            self.donors = {}
+            for position in range(len(keys)):
+                self.donors[keys[position]] = keys[order[position]]
+            self.generator = np.random.default_rng(shuffle_seed + 1)
 
     def missing(self, receptor_names, peptide_names):
         count = 0
@@ -62,16 +116,30 @@ class EdgeFeatureBuilder:
                 count = count + 1
         return count
 
+    def features_for(self, key):
+        if key not in self.table:
+            return np.zeros((0, self.feature_dim), dtype=np.float32)
+
+        own = self.table[key][0]
+        if self.donors is None:
+            return own
+
+        donor_key = self.donors.get(key, key)
+        donor = self.table[donor_key][0]
+
+        if len(own) == 0 or len(donor) == 0:
+            return np.zeros((len(own), self.feature_dim), dtype=np.float32)
+
+        picks = self.generator.integers(0, len(donor), len(own))
+        return donor[picks]
+
     def build(self, receptor_names, peptide_names):
         blocks = []
         counts = []
 
         for position in range(len(receptor_names)):
             key = pair_key(receptor_names[position], peptide_names[position])
-            if key in self.table:
-                features = self.table[key][0]
-            else:
-                features = np.zeros((0, self.feature_dim), dtype=np.float32)
+            features = self.features_for(key)
             blocks.append(features)
             counts.append(len(features))
 
@@ -105,6 +173,42 @@ class EdgeFeatureBuilder:
         return padded, padding
 
 
+# Pads a batch of per pair node features. Every pair has exactly
+# NODE_BLOCKS vectors, so there is nothing to mask. A pair absent from
+# the cache gets zeros.
+class NodeFeatureBuilder:
+    def __init__(self, table, device="cpu", feature_dim=FEATURE_DIM):
+        self.table = table
+        self.device = device
+        self.feature_dim = feature_dim
+
+    def missing(self, receptor_names, peptide_names):
+        count = 0
+        for position in range(len(receptor_names)):
+            key = pair_key(receptor_names[position], peptide_names[position])
+            if key not in self.table:
+                count = count + 1
+        return count
+
+    def build(self, receptor_names, peptide_names):
+        width = NODE_BLOCKS * self.feature_dim
+        values = torch.zeros(
+            (len(receptor_names), width),
+            dtype=torch.float32,
+            device=self.device,
+        )
+
+        for position in range(len(receptor_names)):
+            key = pair_key(receptor_names[position], peptide_names[position])
+            if key not in self.table:
+                continue
+            block = np.asarray(self.table[key], dtype=np.float32).reshape(-1)
+            values[position, :len(block)] = torch.as_tensor(
+                block, dtype=torch.float32, device=self.device)
+
+        return values
+
+
 # Max over the real edges only. Pairs with no edges come back as zeros
 # rather than as negative infinity, which would wreck the next layer.
 def masked_max(values, padding_mask):
@@ -120,15 +224,24 @@ class PairFeatureModel(nn.Module):
                  feature_dim=FEATURE_DIM):
         super().__init__()
 
-        if mode not in ("pairfeat", "edgesonly", "open"):
+        if mode not in MODES:
             raise ValueError("unknown mode: " + str(mode))
 
         self.mode = mode
         self.num_heads = num_heads
 
-        self.use_edges = mode in ("pairfeat", "edgesonly")
         self.use_sequence = mode in ("pairfeat", "open")
         self.use_contacts = mode == "pairfeat"
+        self.use_edges = mode in ("pairfeat", "edgesonly", "shuffled",
+                                  "edgeattn", "nodefeat")
+        self.use_edge_attention = mode == "edgeattn"
+        self.use_count = mode == "edgecount"
+        self.use_nodes = mode in ("nodesonly", "nodefeat")
+
+        # The shuffled arm needs the scrambled builder, and the count
+        # arm needs the padding mask to work out edge counts, so both
+        # still ask the comparison script for an edge batch.
+        self.needs_edge_batch = self.use_edges or self.use_count
 
         readout_width = 0
 
@@ -158,6 +271,23 @@ class PairFeatureModel(nn.Module):
             self.edge_act = nn.GELU()
             self.edge_dropout = nn.Dropout(dropout)
             readout_width = readout_width + 2 * embedding_dim
+
+            if self.use_edge_attention:
+                self.edge_score = nn.Linear(embedding_dim, 1)
+
+        if self.use_count:
+            # No LayerNorm here. Normalising a single feature across its
+            # own one element dimension maps every value to zero, which
+            # would silently turn this into a bias only model and make
+            # the control meaningless.
+            readout_width = readout_width + 1
+
+        if self.use_nodes:
+            self.node_norm = nn.LayerNorm(NODE_BLOCKS * feature_dim)
+            self.node_proj = nn.Linear(NODE_BLOCKS * feature_dim, embedding_dim)
+            self.node_act = nn.GELU()
+            self.node_dropout = nn.Dropout(dropout)
+            readout_width = readout_width + embedding_dim
 
         self.classifier = nn.Sequential(
             nn.Linear(readout_width, hidden_dim),
@@ -222,6 +352,21 @@ class PairFeatureModel(nn.Module):
 
         return [peptide_pool, receptor_pool, attended_pool]
 
+    def attention_pool(self, hidden, edge_padding):
+        scores = self.edge_score(hidden).squeeze(-1)
+        scores = scores.masked_fill(edge_padding, float("-inf"))
+
+        # An all padded row is all negative infinity, and softmax of
+        # that is NaN. Flatten those rows to zero before the softmax and
+        # zero the result afterwards.
+        empty = edge_padding.all(dim=1, keepdim=True)
+        scores = torch.where(empty.expand_as(scores),
+                             torch.zeros_like(scores), scores)
+
+        weights = torch.softmax(scores, dim=1).unsqueeze(-1)
+        pooled = (hidden * weights).sum(dim=1)
+        return torch.where(empty, torch.zeros_like(pooled), pooled)
+
     def edge_features(self, edge_values, edge_padding):
         dtype = self.edge_proj.weight.dtype
         edge_values = edge_values.to(dtype=dtype)
@@ -230,11 +375,27 @@ class PairFeatureModel(nn.Module):
         hidden = self.edge_act(self.edge_proj(hidden))
         hidden = self.edge_dropout(hidden)
 
-        return [masked_mean(hidden, edge_padding), masked_max(hidden, edge_padding)]
+        if self.use_edge_attention:
+            first = self.attention_pool(hidden, edge_padding)
+        else:
+            first = masked_mean(hidden, edge_padding)
+
+        return [first, masked_max(hidden, edge_padding)]
+
+    def count_features(self, edge_padding):
+        counts = (~edge_padding).sum(dim=1, keepdim=True)
+        return [torch.log1p(counts.to(dtype=torch.float32))]
+
+    def node_features(self, node_values):
+        dtype = self.node_proj.weight.dtype
+        hidden = self.node_norm(node_values.to(dtype=dtype))
+        hidden = self.node_act(self.node_proj(hidden))
+        return [self.node_dropout(hidden)]
 
     def forward(self, receptor_residues=None, peptide_residues=None,
                 receptor_lengths=None, peptide_lengths=None,
-                contact_mask=None, edge_values=None, edge_padding=None):
+                contact_mask=None, edge_values=None, edge_padding=None,
+                node_values=None):
         parts = []
 
         if self.use_sequence:
@@ -244,6 +405,12 @@ class PairFeatureModel(nn.Module):
 
         if self.use_edges:
             parts.extend(self.edge_features(edge_values, edge_padding))
+
+        if self.use_count:
+            parts.extend(self.count_features(edge_padding))
+
+        if self.use_nodes:
+            parts.extend(self.node_features(node_values))
 
         features = torch.cat(parts, dim=-1)
         return self.classifier(features).squeeze(-1)

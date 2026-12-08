@@ -1,22 +1,29 @@
-# DeorphaNN pair representation edge features vs open attention.
+# DeorphaNN pair representation features against the sequence baseline.
 #
-#     python scripts/compare_pairfeat.py \
-#         --contacts ~/deorphann/arpeggio \
-#         --features embeddings/pair_features.h5
+#     python scripts/compare_pairfeat.py --contacts ~/deorphann/arpeggio
 #
-# Three arms on the same ten folds every other comparison in this
-# project used. The default of three seeds matches those runs, so the
-# numbers sit next to the earlier ones without any adjustment. Raise
-# --seeds to tighten the paired test at the cost of wall clock.
+# Every arm runs on the same ten folds, the same seeds, and the same
+# loss as every earlier comparison in this project. So the numbers sit
+# next to the older ones with no adjustment.
 #
-#   edgesonly  pooled AlphaFold pair vectors at the contact positions,
-#              no sequence at all
-#   pairfeat   contact masked attention over ESM-2 plus those vectors
-#   open       open attention over ESM-2, the 0.1360 control
+# Arms are chosen with --arms. See src.pair_feature_model for what each
+# one does. The default set needs only the edge cache. The two node arms
+# also need --nodes, built by src.node_features.
 #
-# Read the open arm first. If it does not come back near 0.1360 then
-# something in the harness changed and the other two numbers mean
-# nothing yet.
+# Read the open arm first. It scored 0.1166 to 0.1360 on earlier runs.
+# If it comes back far from that then the harness moved and nothing
+# else in the table means anything yet.
+#
+# After that, read edgecount and shuffled. Those two decide whether the
+# edgesonly result is real:
+#
+#   edgecount near edgesonly  means interface size explains it, and the
+#                             claim shrinks to AlphaFold predicting
+#                             larger interfaces for real binders
+#   shuffled near edgesonly   means something leaks and the number is
+#                             not trustworthy
+#
+# Both should land far below edgesonly. If they do, the result holds.
 
 import argparse
 import os
@@ -35,7 +42,9 @@ from src.arpeggio_graphs import load_contacts
 from src.cached_encoder import CachedEncoder
 from src.contact_attention import ContactMaskBuilder
 from src.mint_pairs import pair_key, project_root
-from src.pair_feature_model import EdgeFeatureBuilder, PairFeatureModel
+from src.node_features import load_node_features
+from src.pair_feature_model import (EdgeFeatureBuilder, MODES,
+                                    NodeFeatureBuilder, PairFeatureModel)
 from src.pair_features import load_pair_features
 from src.train_pooled import (
     focal_loss,
@@ -48,28 +57,50 @@ from src.train_pooled import (
 
 EPOCHS = 30
 PATIENCE = 5
-DEFAULT_SEEDS = 3
 BATCH_SIZE = 32
 LEARNING_RATE = 3e-4
 WEIGHT_DECAY = 0.1
 NEGATIVES_PER_AGONIST = 10
 GRAD_CLIP = 1.0
+DEFAULT_SEEDS = 3
 
 RANDOM_MAP = 0.0211
 DEORPHANN_MAP = 0.45
 
-# t value for 95 percent confidence with 9 degrees of freedom.
 # t value for 95 percent confidence with 9 degrees of freedom. The
 # paired test runs across the ten folds whatever the seed count, so
-# this does not change with --seeds. Extra seeds tighten each fold's
-# mean instead, which shrinks the spread of the differences and so
+# this does not change with --seeds. Extra seeds tighten each fold
+# mean instead. That shrinks the spread of the differences and so
 # lowers the smallest effect the test can resolve.
 T_CRITICAL = 2.26
 
-ARMS = ["edgesonly", "pairfeat", "open"]
+# The scrambled edge map is fixed by this seed, so the shuffled arm
+# trains on one stable scrambled dataset rather than fresh noise.
+SHUFFLE_SEED = 1234
 
-# A whole receptor is 339 pairs. Anything at or under this is scattered
-# gaps in DeorphaNN's archive, anything above it is a partial run.
+# Arms that need no node cache. The node arms are opt in because the
+# node cache takes a separate extraction run.
+DEFAULT_ARMS = ("edgesonly", "edgecount", "shuffled", "edgeattn",
+                "pairfeat", "open")
+
+NODE_ARMS = ("nodesonly", "nodefeat")
+
+# Which pairs of arms to test against each other, most important first.
+COMPARISONS = (
+    ("edgesonly", "open"),
+    ("edgecount", "edgesonly"),
+    ("shuffled", "edgesonly"),
+    ("shuffled", "open"),
+    ("edgecount", "open"),
+    ("edgeattn", "edgesonly"),
+    ("pairfeat", "edgesonly"),
+    ("nodesonly", "edgesonly"),
+    ("nodefeat", "edgesonly"),
+    ("nodefeat", "open"),
+)
+
+# A whole receptor is 339 pairs. At or under this is scattered gaps in
+# DeorphaNN's archive. Above it means a partial extraction run.
 MAX_MISSING_PAIRS = 50
 MAX_MISSING_SHOWN = 10
 
@@ -80,16 +111,72 @@ def pick_device():
     return "cpu"
 
 
-# Refuses to train on a half built cache. A missing receptor would
-# otherwise train happily on zero vectors and look like a null result.
+# Holds every builder a batch might need. Each arm asks for only the
+# inputs its own mode uses, so an arm with no sequence branch never
+# pays for an ESM lookup.
+class BatchInputs:
+    def __init__(self, encoder, mask_builder, edge_builder,
+                 shuffled_builder, node_builder):
+        self.encoder = encoder
+        self.mask_builder = mask_builder
+        self.edge_builder = edge_builder
+        self.shuffled_builder = shuffled_builder
+        self.node_builder = node_builder
+
+    def edges_for(self, mode):
+        if mode == "shuffled":
+            return self.shuffled_builder
+        return self.edge_builder
+
+    def build(self, model, receptor_names, peptide_names):
+        inputs = {}
+        inputs["receptor_residues"] = None
+        inputs["peptide_residues"] = None
+        inputs["receptor_lengths"] = None
+        inputs["peptide_lengths"] = None
+        inputs["contact_mask"] = None
+        inputs["edge_values"] = None
+        inputs["edge_padding"] = None
+        inputs["node_values"] = None
+
+        if model.use_sequence:
+            residues, lengths = self.encoder("receptor", receptor_names)
+            inputs["receptor_residues"] = residues
+            inputs["receptor_lengths"] = lengths
+
+            residues, lengths = self.encoder("peptide", peptide_names)
+            inputs["peptide_residues"] = residues
+            inputs["peptide_lengths"] = lengths
+
+            if model.use_contacts:
+                inputs["contact_mask"] = self.mask_builder.build(
+                    receptor_names,
+                    peptide_names,
+                    inputs["peptide_residues"].size(1),
+                    inputs["receptor_residues"].size(1),
+                )
+
+        if model.needs_edge_batch:
+            builder = self.edges_for(model.mode)
+            values, padding = builder.build(receptor_names, peptide_names)
+            inputs["edge_values"] = values
+            inputs["edge_padding"] = padding
+
+        if model.use_nodes:
+            inputs["node_values"] = self.node_builder.build(
+                receptor_names, peptide_names)
+
+        return inputs
+
+
 # Refuses to train on a half built cache, but tolerates the handful of
-# pairs DeorphaNN simply never published. A whole receptor missing is
-# 339 pairs and means the extraction stopped early, which would train
-# happily on zero vectors and manufacture a false null. A few scattered
-# pairs are gaps in their archive: the Arpeggio contacts list the pair
-# but interaction.h5 has no dataset for it. Those get a zero descriptor,
-# which is what an absent interface should look like anyway.
-def check_coverage(folds, table):
+# pairs DeorphaNN never published. A whole receptor missing means the
+# extraction stopped early, which would train on zero vectors and
+# manufacture a false null. A few scattered pairs are archive gaps. The
+# Arpeggio contacts list the pair but interaction.h5 has no dataset for
+# it. Those get a zero descriptor, which is what an absent interface
+# should look like anyway.
+def check_coverage(folds, table, label):
     needed = {}
     for fold in folds:
         for part in ("train", "test"):
@@ -111,94 +198,77 @@ def check_coverage(folds, table):
             if needed[key]:
                 absent_agonists = absent_agonists + 1
 
-    print("fold pairs needed  : " + str(len(needed)))
-    print("in the cache       : " + str(len(needed) - len(absent)))
+    print(label + " pairs needed : " + str(len(needed)))
+    print(label + " in the cache : " + str(len(needed) - len(absent)))
 
     if len(absent) == 0:
         return
 
+    share = 100.0 * len(absent) / len(needed)
     print("")
     print("missing from cache : " + str(len(absent))
-          + "  (%.3f percent)" % (100.0 * len(absent) / len(needed)))
+          + "  (%.3f percent)" % share)
     print("  of those agonists: " + str(absent_agonists))
 
-    for key in sorted(absent)[:MAX_MISSING_SHOWN]:
+    shown = sorted(absent)
+    shown = shown[:MAX_MISSING_SHOWN]
+
+    for key in shown:
         receptor_name, peptide_name = key.split(chr(0))
-        label = "agonist" if needed[key] else "negative"
-        print("  " + receptor_name + "  " + peptide_name + "  " + label)
+        if needed[key]:
+            tag = "agonist"
+        else:
+            tag = "negative"
+        print("  " + receptor_name + "  " + peptide_name + "  " + tag)
 
     if len(absent) > MAX_MISSING_SHOWN:
         print("  ... and " + str(len(absent) - MAX_MISSING_SHOWN) + " more")
 
     if len(absent) > MAX_MISSING_PAIRS:
         print("")
-        print("That is too many to be archive gaps. The extraction stopped")
-        print("early. Check squeue, then resubmit scripts/pair_features.sh")
-        print("to carry on from the last finished receptor.")
+        print("Too many to be archive gaps. The extraction stopped early.")
+        print("Check squeue, then resubmit the extraction script to carry")
+        print("on from the last finished receptor.")
         sys.exit(1)
 
     print("")
     print("Few enough to be gaps in DeorphaNN's archive rather than a")
-    print("partial extraction. Those pairs train on a zero edge")
-    print("descriptor. Carrying on. Say so in the writeup.")
+    print("partial extraction. Those pairs train on a zero descriptor.")
+    print("Carrying on. Say so in the writeup.")
 
 
-# One forward pass. Builds only the inputs this arm actually needs.
-def run_batch(model, encoder, mask_builder, edge_builder,
-              receptor_names, peptide_names):
-    receptor_residues = None
-    peptide_residues = None
-    receptor_lengths = None
-    peptide_lengths = None
-    mask = None
-    edge_values = None
-    edge_padding = None
-
-    if model.use_sequence:
-        receptor_residues, receptor_lengths = encoder("receptor", receptor_names)
-        peptide_residues, peptide_lengths = encoder("peptide", peptide_names)
-
-        if model.use_contacts:
-            mask = mask_builder.build(
-                receptor_names,
-                peptide_names,
-                peptide_residues.size(1),
-                receptor_residues.size(1),
-            )
-
-    if model.use_edges:
-        edge_values, edge_padding = edge_builder.build(receptor_names, peptide_names)
-
+def run_batch(model, inputs, receptor_names, peptide_names):
+    built = inputs.build(model, receptor_names, peptide_names)
     return model(
-        receptor_residues=receptor_residues,
-        peptide_residues=peptide_residues,
-        receptor_lengths=receptor_lengths,
-        peptide_lengths=peptide_lengths,
-        contact_mask=mask,
-        edge_values=edge_values,
-        edge_padding=edge_padding,
+        receptor_residues=built["receptor_residues"],
+        peptide_residues=built["peptide_residues"],
+        receptor_lengths=built["receptor_lengths"],
+        peptide_lengths=built["peptide_lengths"],
+        contact_mask=built["contact_mask"],
+        edge_values=built["edge_values"],
+        edge_padding=built["edge_padding"],
+        node_values=built["node_values"],
     )
 
 
 @torch.no_grad()
-def score_pairs(model, encoder, mask_builder, edge_builder, pairs, batch_size=256):
+def score_pairs(model, inputs, pairs, batch_size=256):
     model.eval()
     scores = []
     for receptor_names, peptide_names, _ in iterate_batches(
             pairs, batch_size, shuffle=False):
-        logits = run_batch(model, encoder, mask_builder, edge_builder,
-                           receptor_names, peptide_names)
+        logits = run_batch(model, inputs, receptor_names, peptide_names)
         scores.append(logits.float().cpu())
     return torch.cat(scores).numpy()
 
 
-def evaluate(model, encoder, mask_builder, edge_builder, pairs):
-    scores = score_pairs(model, encoder, mask_builder, edge_builder, pairs)
+def evaluate(model, inputs, pairs):
+    scores = score_pairs(model, inputs, pairs)
     return metrics_from_scores(pairs, scores)
 
 
 # Trains one fold once. Keeps the best epoch by validation mAP.
-def train_fold(fold, encoder, mask_builder, edge_builder, mode, device, seed):
+def train_fold(fold, inputs, mode, device, seed):
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
 
@@ -221,14 +291,13 @@ def train_fold(fold, encoder, mask_builder, edge_builder, mode, device, seed):
         for receptor_names, peptide_names, labels in iterate_batches(
                 epoch_pairs, BATCH_SIZE, shuffle=True, generator=generator):
             optimizer.zero_grad()
-            logits = run_batch(model, encoder, mask_builder, edge_builder,
-                               receptor_names, peptide_names)
+            logits = run_batch(model, inputs, receptor_names, peptide_names)
             loss = focal_loss(logits, labels.to(device))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP)
             optimizer.step()
 
-        validation = evaluate(model, encoder, mask_builder, edge_builder, val_pairs)
+        validation = evaluate(model, inputs, val_pairs)
         score = validation["map"]
 
         if np.isfinite(score) and score > best_score:
@@ -236,7 +305,8 @@ def train_fold(fold, encoder, mask_builder, edge_builder, mode, device, seed):
             best_epoch = epoch
             best_weights = {}
             for name in model.state_dict():
-                best_weights[name] = model.state_dict()[name].detach().cpu().clone()
+                weight = model.state_dict()[name]
+                best_weights[name] = weight.detach().cpu().clone()
         elif epoch - best_epoch >= PATIENCE:
             break
 
@@ -246,26 +316,25 @@ def train_fold(fold, encoder, mask_builder, edge_builder, mode, device, seed):
 
 
 # Trains one fold a few times and averages the test scores.
-def run_fold(fold, encoder, mask_builder, edge_builder, mode, device, fold_id, seeds):
+def run_fold(fold, inputs, mode, device, fold_id, seeds):
     start = time.time()
     maps = []
     aurocs = []
 
     for seed in seeds:
-        model = train_fold(fold, encoder, mask_builder, edge_builder,
-                           mode, device, seed)
-        test = evaluate(model, encoder, mask_builder, edge_builder, fold["test"])
+        model = train_fold(fold, inputs, mode, device, seed)
+        test = evaluate(model, inputs, fold["test"])
         maps.append(test["map"])
         aurocs.append(test["auroc"])
 
-    row = {
-        "arm": mode,
-        "fold": fold_id,
-        "test_map": float(np.mean(maps)),
-        "test_map_sd": float(np.std(maps, ddof=1)),
-        "test_auroc": float(np.mean(aurocs)),
-        "seconds": round(time.time() - start, 1),
-    }
+    row = {}
+    row["arm"] = mode
+    row["fold"] = fold_id
+    row["test_map"] = float(np.mean(maps))
+    row["test_map_sd"] = float(np.std(maps, ddof=1))
+    row["test_auroc"] = float(np.mean(aurocs))
+    row["seconds"] = round(time.time() - start, 1)
+
     print("  %-10s fold %d  mAP %.4f (+-%.4f)  auroc %.4f  (%.0fs)"
           % (mode, fold_id, row["test_map"], row["test_map_sd"],
              row["test_auroc"], row["seconds"]), flush=True)
@@ -274,6 +343,11 @@ def run_fold(fold, encoder, mask_builder, edge_builder, mode, device, fold_id, s
 
 # Paired comparison of two arms across the folds.
 def compare(wide, left, right):
+    if left not in wide.columns:
+        return
+    if right not in wide.columns:
+        return
+
     differences = (wide[left] - wide[right]).to_numpy()
     t_value, p_value = stats.ttest_rel(wide[left], wide[right])
 
@@ -290,19 +364,45 @@ def compare(wide, left, right):
              wins, len(differences), detectable))
 
 
+def parse_arms(text):
+    arms = []
+    for piece in text.split(","):
+        name = piece.strip()
+        if len(name) == 0:
+            continue
+        if name not in MODES:
+            raise ValueError("unknown arm: " + name)
+        if name not in arms:
+            arms.append(name)
+
+    if len(arms) == 0:
+        raise ValueError("no arms given")
+    return arms
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--contacts", required=True,
                         help="folder holding the extracted parquet files")
     parser.add_argument("--features", default="embeddings/pair_features.h5",
-                        help="cache built by src.pair_features")
+                        help="edge cache built by src.pair_features")
+    parser.add_argument("--nodes", default=None,
+                        help="node cache built by src.node_features")
+    parser.add_argument("--arms", default=",".join(DEFAULT_ARMS),
+                        help="comma separated arm names")
     parser.add_argument("--seeds", type=int, default=DEFAULT_SEEDS,
                         help="seeds per fold, more tightens the paired test")
     parser.add_argument("--out", default="pairfeat_comparison.csv",
                         help="where to write the per fold table")
     args = parser.parse_args()
 
+    arms = parse_arms(args.arms)
     seeds = list(range(args.seeds))
+
+    wants_nodes = False
+    for arm in arms:
+        if arm in NODE_ARMS:
+            wants_nodes = True
 
     root = project_root()
     device = pick_device()
@@ -321,48 +421,75 @@ def main():
 
     features_path = os.path.expanduser(args.features)
     if not os.path.exists(features_path):
-        print("no feature cache at " + features_path)
+        print("no edge cache at " + features_path)
         print("Build it first with sbatch scripts/pair_features.sh")
         sys.exit(1)
 
-    print("loading the edge feature cache")
-    table = load_pair_features(features_path)
+    print("loading the edge cache")
+    edge_table = load_pair_features(features_path)
 
-    edge_total = 0
-    for key in table:
-        edge_total = edge_total + len(table[key][0])
+    edge_count = 0
+    for key in edge_table:
+        edge_count = edge_count + len(edge_table[key][0])
 
-    print("cached pairs       : " + str(len(table)))
-    print("cached edges       : " + str(edge_total))
+    print("cached pairs       : " + str(len(edge_table)))
+    print("cached edges       : " + str(edge_count))
     print("arpeggio edges     : " + str(total_edges))
 
-    if edge_total != total_edges:
-        shortfall = total_edges - edge_total
+    if edge_count != total_edges:
+        shortfall = total_edges - edge_count
+        share = 100.0 * abs(shortfall) / total_edges
         print("shortfall          : " + str(shortfall)
-              + "  (%.3f percent)" % (100.0 * abs(shortfall) / total_edges))
+              + "  (%.3f percent)" % share)
         print("")
         print("The cache holds fewer edges than Arpeggio lists. A small")
         print("gap matches the pairs named below. A large one means the")
         print("extraction stopped early.")
 
-    check_coverage(folds, table)
+    check_coverage(folds, edge_table, "edge")
+
+    node_table = {}
+    if wants_nodes:
+        if args.nodes is None:
+            print("")
+            print("Arms " + str(NODE_ARMS) + " need --nodes.")
+            print("Build that cache with sbatch scripts/node_features.sh")
+            sys.exit(1)
+
+        nodes_path = os.path.expanduser(args.nodes)
+        if not os.path.exists(nodes_path):
+            print("no node cache at " + nodes_path)
+            sys.exit(1)
+
+        print("")
+        print("loading the node cache")
+        node_table = load_node_features(nodes_path)
+        print("cached pairs       : " + str(len(node_table)))
+        check_coverage(folds, node_table, "node")
 
     print("")
     print(str(len(folds)) + " folds, " + str(len(contacts)) + " pairs with contacts")
+    print("arms               : " + ", ".join(arms))
     print("seeds per fold     : " + str(len(seeds)))
     print("writing            : " + args.out)
 
     encoder = CachedEncoder("650M", device=device)
-    mask_builder = ContactMaskBuilder(contacts, device=device)
-    edge_builder = EdgeFeatureBuilder(table, device=device)
+    inputs = BatchInputs(
+        encoder,
+        ContactMaskBuilder(contacts, device=device),
+        EdgeFeatureBuilder(edge_table, device=device),
+        EdgeFeatureBuilder(edge_table, device=device,
+                           shuffle_seed=SHUFFLE_SEED),
+        NodeFeatureBuilder(node_table, device=device),
+    )
 
     rows = []
-    for mode in ARMS:
+    for mode in arms:
         print("")
         print("=== arm: " + mode + " ===", flush=True)
         for fold_id in range(len(folds)):
-            rows.append(run_fold(folds[fold_id], encoder, mask_builder,
-                                 edge_builder, mode, device, fold_id, seeds))
+            rows.append(run_fold(folds[fold_id], inputs, mode,
+                                 device, fold_id, seeds))
 
     table_out = pd.DataFrame(rows)
     table_out.to_csv(args.out, index=False)
@@ -370,7 +497,7 @@ def main():
 
     print("")
     print("=== summary ===")
-    for mode in ARMS:
+    for mode in arms:
         part = table_out[table_out["arm"] == mode]
         print("%-10s mAP %.4f +- %.4f | AUROC %.4f"
               % (mode, part["test_map"].mean(), part["test_map"].std(),
@@ -384,9 +511,8 @@ def main():
 
     print("")
     print("=== paired across the folds ===")
-    compare(wide, "edgesonly", "open")
-    compare(wide, "pairfeat", "open")
-    compare(wide, "pairfeat", "edgesonly")
+    for pairing in COMPARISONS:
+        compare(wide, pairing[0], pairing[1])
 
 
 if __name__ == "__main__":

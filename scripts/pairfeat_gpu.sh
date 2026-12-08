@@ -1,14 +1,31 @@
 #!/bin/bash
-# DeorphaNN pair representation edge features, all ten folds.
+# Run the pair representation arms on all ten folds.
 #
 #   cd ~/DL_FinalProject && sbatch scripts/pairfeat_gpu.sh
 #
-# Needs the feature cache from scripts/pair_features.sh to be finished.
-# The script refuses to start on a partial cache rather than training on
-# zero vectors and reporting a false null.
+# Needs the edge cache from scripts/pair_features.sh. The two node arms
+# also need the node cache from scripts/node_features.sh.
 #
-# If the extraction job is still queued or running, chain this behind it:
-#   sbatch --dependency=afterok:<extraction jobid> scripts/pairfeat_gpu.sh
+# Everything is set through the environment, so one script covers
+# every run:
+#
+#   PAIRFEAT_ARMS    arm names, separated by spaces
+#   PAIRFEAT_SEEDS   seeds per fold
+#   PAIRFEAT_OUT     output csv
+#   PAIRFEAT_NODES   node cache path, only the node arms need it
+#
+# Set them in the submitting shell and pass --export=ALL:
+#
+#   PAIRFEAT_ARMS="nodesonly nodefeat" sbatch --export=ALL scripts/pairfeat_gpu.sh
+#
+# Arm names are space separated rather than comma separated because
+# sbatch --export splits its own argument on commas. This script
+# converts the spaces to commas before calling Python.
+#
+# scripts/queue_pairfeat.sh sets all of this for you.
+#
+# The script refuses to start on a partial cache rather than training
+# on zero vectors and reporting a false null.
 
 #SBATCH --job-name=pfrun
 #SBATCH --account=cs541
@@ -34,6 +51,11 @@ ARPEGGIO="${ARPEGGIO_DIR:-$HOME/deorphann/arpeggio}"
 FEATURES="${PAIRFEAT_CACHE:-embeddings/pair_features.h5}"
 SEEDS="${PAIRFEAT_SEEDS:-3}"
 OUT="${PAIRFEAT_OUT:-pairfeat_comparison.csv}"
+NODES="${PAIRFEAT_NODES:-}"
+
+# Arms arrive space separated because sbatch --export splits on commas.
+RAW_ARMS="${PAIRFEAT_ARMS:-}"
+ARMS=$(echo "$RAW_ARMS" | tr ' ' ',')
 
 if [[ ! -d "$ARPEGGIO" ]]; then
   echo "Missing $ARPEGGIO - unpack the Arpeggio contacts zip first."
@@ -54,11 +76,24 @@ done
 
 python -c "import torch; assert torch.cuda.is_available(), 'No CUDA'; print('GPU:', torch.cuda.get_device_name(0))"
 
-echo "seeds: $SEEDS   writing: $OUT"
+echo "arms : ${ARMS:-default}"
+echo "seeds: $SEEDS"
+echo "out  : $OUT"
+echo "nodes: ${NODES:-none}"
 
-python -u scripts/compare_pairfeat.py \
-  --contacts "$ARPEGGIO" \
-  --features "$FEATURES" \
-  --seeds "$SEEDS" \
-  --out "$OUT"
+CMD=(python -u scripts/compare_pairfeat.py
+     --contacts "$ARPEGGIO"
+     --features "$FEATURES"
+     --seeds "$SEEDS"
+     --out "$OUT")
+
+if [[ -n "$ARMS" ]]; then
+  CMD+=(--arms "$ARMS")
+fi
+
+if [[ -n "$NODES" ]]; then
+  CMD+=(--nodes "$NODES")
+fi
+
+"${CMD[@]}"
 echo "Done. See $OUT"
