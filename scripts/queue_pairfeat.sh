@@ -28,17 +28,23 @@ mkdir -p logs
 
 STAGING="${PAIRFEAT_STAGING:-$HOME/deorphann/staging}"
 
-if [[ -d "$STAGING" ]]; then
-  ARCHIVES=$(ls -1 "$STAGING"/*_pair_representations.zip 2>/dev/null | wc -l)
-  PARTIAL=$(ls -1 "$STAGING"/*.part 2>/dev/null | wc -l)
-  echo "staging: $ARCHIVES complete archives, $PARTIAL still downloading"
-  if [[ "$PARTIAL" -gt 0 ]]; then
-    echo ""
-    echo "A download is still in progress. That is fine, the extraction"
-    echo "will fetch anything missing itself, just far more slowly."
-    echo "Press Ctrl-C now if you would rather wait for it to finish."
-    echo ""
-  fi
+# Count with a glob, not with ls piped into wc. Under set -e with
+# pipefail a glob that matches nothing makes ls exit non zero, the
+# pipeline inherits that, and the script dies before printing anything.
+# nullglob turns an unmatched glob into an empty array instead.
+shopt -s nullglob
+ARCHIVE_LIST=("$STAGING"/*_pair_representations.zip)
+PARTIAL_LIST=("$STAGING"/*.part)
+shopt -u nullglob
+
+echo "staging: ${#ARCHIVE_LIST[@]} complete archives, ${#PARTIAL_LIST[@]} still downloading"
+
+if [[ ${#PARTIAL_LIST[@]} -gt 0 ]]; then
+  echo ""
+  echo "A download is still in progress. That is fine, the extraction"
+  echo "will fetch anything missing itself, just far more slowly."
+  echo "Press Ctrl-C now if you would rather wait for it to finish."
+  echo ""
 fi
 
 EXTRACT=$(sbatch --parsable scripts/pair_features.sh)

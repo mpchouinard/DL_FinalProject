@@ -62,6 +62,11 @@ T_CRITICAL = 2.26
 
 ARMS = ["edgesonly", "pairfeat", "open"]
 
+# A whole receptor is 339 pairs. Anything at or under this is scattered
+# gaps in DeorphaNN's archive, anything above it is a partial run.
+MAX_MISSING_PAIRS = 50
+MAX_MISSING_SHOWN = 10
+
 
 def pick_device():
     if torch.cuda.is_available():
@@ -71,8 +76,15 @@ def pick_device():
 
 # Refuses to train on a half built cache. A missing receptor would
 # otherwise train happily on zero vectors and look like a null result.
+# Refuses to train on a half built cache, but tolerates the handful of
+# pairs DeorphaNN simply never published. A whole receptor missing is
+# 339 pairs and means the extraction stopped early, which would train
+# happily on zero vectors and manufacture a false null. A few scattered
+# pairs are gaps in their archive: the Arpeggio contacts list the pair
+# but interaction.h5 has no dataset for it. Those get a zero descriptor,
+# which is what an absent interface should look like anyway.
 def check_coverage(folds, table):
-    needed = set()
+    needed = {}
     for fold in folds:
         for part in ("train", "test"):
             if part not in fold:
@@ -80,23 +92,49 @@ def check_coverage(folds, table):
             pairs = fold[part]
             receptors = pairs["GPCR name"].to_numpy()
             peptides = pairs["Peptide"].to_numpy()
+            binds = pairs["binds"].to_numpy()
             for row in range(len(pairs)):
-                needed.add(pair_key(receptors[row], peptides[row]))
+                key = pair_key(receptors[row], peptides[row])
+                needed[key] = bool(binds[row])
 
     absent = []
+    absent_agonists = 0
     for key in needed:
         if key not in table:
             absent.append(key)
+            if needed[key]:
+                absent_agonists = absent_agonists + 1
 
     print("fold pairs needed  : " + str(len(needed)))
     print("in the cache       : " + str(len(needed) - len(absent)))
 
-    if len(absent) > 0:
+    if len(absent) == 0:
+        return
+
+    print("")
+    print("missing from cache : " + str(len(absent))
+          + "  (%.3f percent)" % (100.0 * len(absent) / len(needed)))
+    print("  of those agonists: " + str(absent_agonists))
+
+    for key in sorted(absent)[:MAX_MISSING_SHOWN]:
+        receptor_name, peptide_name = key.split(chr(0))
+        label = "agonist" if needed[key] else "negative"
+        print("  " + receptor_name + "  " + peptide_name + "  " + label)
+
+    if len(absent) > MAX_MISSING_SHOWN:
+        print("  ... and " + str(len(absent) - MAX_MISSING_SHOWN) + " more")
+
+    if len(absent) > MAX_MISSING_PAIRS:
         print("")
-        print("MISSING " + str(len(absent)) + " pairs from the feature cache.")
-        print("The extraction job has not finished. Check with squeue, then")
-        print("resubmit scripts/pair_features.sh to carry on where it stopped.")
+        print("That is too many to be archive gaps. The extraction stopped")
+        print("early. Check squeue, then resubmit scripts/pair_features.sh")
+        print("to carry on from the last finished receptor.")
         sys.exit(1)
+
+    print("")
+    print("Few enough to be gaps in DeorphaNN's archive rather than a")
+    print("partial extraction. Those pairs train on a zero edge")
+    print("descriptor. Carrying on. Say so in the writeup.")
 
 
 # One forward pass. Builds only the inputs this arm actually needs.
@@ -287,9 +325,13 @@ def main():
     print("arpeggio edges     : " + str(total_edges))
 
     if edge_total != total_edges:
+        shortfall = total_edges - edge_total
+        print("shortfall          : " + str(shortfall)
+              + "  (%.3f percent)" % (100.0 * abs(shortfall) / total_edges))
         print("")
-        print("WARNING: edge counts disagree with the Arpeggio contacts.")
-        print("The cache may be partial. Check it before trusting the run.")
+        print("The cache holds fewer edges than Arpeggio lists. A small")
+        print("gap matches the pairs named below. A large one means the")
+        print("extraction stopped early.")
 
     check_coverage(folds, table)
 
