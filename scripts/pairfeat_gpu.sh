@@ -32,6 +32,8 @@ source .venv/bin/activate
 
 ARPEGGIO="${ARPEGGIO_DIR:-$HOME/deorphann/arpeggio}"
 FEATURES="${PAIRFEAT_CACHE:-embeddings/pair_features.h5}"
+SEEDS="${PAIRFEAT_SEEDS:-3}"
+OUT="${PAIRFEAT_OUT:-pairfeat_comparison.csv}"
 
 if [[ ! -d "$ARPEGGIO" ]]; then
   echo "Missing $ARPEGGIO - unpack the Arpeggio contacts zip first."
@@ -52,5 +54,11 @@ done
 
 python -c "import torch; assert torch.cuda.is_available(), 'No CUDA'; print('GPU:', torch.cuda.get_device_name(0))"
 
-python -u scripts/compare_pairfeat.py --contacts "$ARPEGGIO" --features "$FEATURES"
-echo "Done. See pairfeat_comparison.csv"
+echo "seeds: $SEEDS   writing: $OUT"
+
+python -u scripts/compare_pairfeat.py \
+  --contacts "$ARPEGGIO" \
+  --features "$FEATURES" \
+  --seeds "$SEEDS" \
+  --out "$OUT"
+echo "Done. See $OUT"

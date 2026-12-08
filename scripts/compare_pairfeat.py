@@ -4,9 +4,10 @@
 #         --contacts ~/deorphann/arpeggio \
 #         --features embeddings/pair_features.h5
 #
-# Three arms on the same ten folds and the same three seeds every other
-# comparison in this project used, so the numbers sit next to the
-# earlier ones without any adjustment.
+# Three arms on the same ten folds every other comparison in this
+# project used. The default of three seeds matches those runs, so the
+# numbers sit next to the earlier ones without any adjustment. Raise
+# --seeds to tighten the paired test at the cost of wall clock.
 #
 #   edgesonly  pooled AlphaFold pair vectors at the contact positions,
 #              no sequence at all
@@ -47,7 +48,7 @@ from src.train_pooled import (
 
 EPOCHS = 30
 PATIENCE = 5
-SEEDS = [0, 1, 2]
+DEFAULT_SEEDS = 3
 BATCH_SIZE = 32
 LEARNING_RATE = 3e-4
 WEIGHT_DECAY = 0.1
@@ -58,6 +59,11 @@ RANDOM_MAP = 0.0211
 DEORPHANN_MAP = 0.45
 
 # t value for 95 percent confidence with 9 degrees of freedom.
+# t value for 95 percent confidence with 9 degrees of freedom. The
+# paired test runs across the ten folds whatever the seed count, so
+# this does not change with --seeds. Extra seeds tighten each fold's
+# mean instead, which shrinks the spread of the differences and so
+# lowers the smallest effect the test can resolve.
 T_CRITICAL = 2.26
 
 ARMS = ["edgesonly", "pairfeat", "open"]
@@ -240,12 +246,12 @@ def train_fold(fold, encoder, mask_builder, edge_builder, mode, device, seed):
 
 
 # Trains one fold a few times and averages the test scores.
-def run_fold(fold, encoder, mask_builder, edge_builder, mode, device, fold_id):
+def run_fold(fold, encoder, mask_builder, edge_builder, mode, device, fold_id, seeds):
     start = time.time()
     maps = []
     aurocs = []
 
-    for seed in SEEDS:
+    for seed in seeds:
         model = train_fold(fold, encoder, mask_builder, edge_builder,
                            mode, device, seed)
         test = evaluate(model, encoder, mask_builder, edge_builder, fold["test"])
@@ -290,7 +296,13 @@ def main():
                         help="folder holding the extracted parquet files")
     parser.add_argument("--features", default="embeddings/pair_features.h5",
                         help="cache built by src.pair_features")
+    parser.add_argument("--seeds", type=int, default=DEFAULT_SEEDS,
+                        help="seeds per fold, more tightens the paired test")
+    parser.add_argument("--out", default="pairfeat_comparison.csv",
+                        help="where to write the per fold table")
     args = parser.parse_args()
+
+    seeds = list(range(args.seeds))
 
     root = project_root()
     device = pick_device()
@@ -337,6 +349,8 @@ def main():
 
     print("")
     print(str(len(folds)) + " folds, " + str(len(contacts)) + " pairs with contacts")
+    print("seeds per fold     : " + str(len(seeds)))
+    print("writing            : " + args.out)
 
     encoder = CachedEncoder("650M", device=device)
     mask_builder = ContactMaskBuilder(contacts, device=device)
@@ -348,10 +362,10 @@ def main():
         print("=== arm: " + mode + " ===", flush=True)
         for fold_id in range(len(folds)):
             rows.append(run_fold(folds[fold_id], encoder, mask_builder,
-                                 edge_builder, mode, device, fold_id))
+                                 edge_builder, mode, device, fold_id, seeds))
 
     table_out = pd.DataFrame(rows)
-    table_out.to_csv("pairfeat_comparison.csv", index=False)
+    table_out.to_csv(args.out, index=False)
     wide = table_out.pivot(index="fold", columns="arm", values="test_map")
 
     print("")
