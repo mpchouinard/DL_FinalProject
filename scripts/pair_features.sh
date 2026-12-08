@@ -54,9 +54,15 @@ python -c "import h5py, pyarrow" || {
 mkdir -p "$STAGING"
 df -h "$STAGING" | tail -n 1
 
+# --keep leaves the archives in staging instead of deleting each one
+# after use. They cost 37 GB on a filesystem with hundreds of TB free,
+# and refetching them takes about four hours, so keeping them is the
+# cheap side of that trade. Delete the staging folder by hand once the
+# cache is built and the training has run.
 python -u -m src.pair_features \
   --contacts "$ARPEGGIO" \
   --staging "$STAGING" \
-  --out embeddings/pair_features.h5
+  --out embeddings/pair_features.h5 \
+  --keep
 
 echo "Done. Cache is embeddings/pair_features.h5"
