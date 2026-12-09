@@ -76,7 +76,13 @@ MODES = (
     "edgeattn",
     "nodesonly",
     "nodefeat",
+    "confonly",
+    "confall",
 )
+
+# AlphaFold confidence, six pLDDT scalars per pair. See
+# src.confidence_features for what each one is.
+CONFIDENCE_DIM = 6
 
 
 # Pads a batch of per pair edge features into one tensor. Returns the
@@ -209,6 +215,40 @@ class NodeFeatureBuilder:
         return values
 
 
+# Pads a batch of per pair confidence scalars. Like the node builder
+# there is nothing to mask, because every pair has the same six
+# numbers. A pair absent from the cache gets zeros.
+class ConfidenceBuilder:
+    def __init__(self, table, device="cpu"):
+        self.table = table
+        self.device = device
+
+    def missing(self, receptor_names, peptide_names):
+        count = 0
+        for position in range(len(receptor_names)):
+            key = pair_key(receptor_names[position], peptide_names[position])
+            if key not in self.table:
+                count = count + 1
+        return count
+
+    def build(self, receptor_names, peptide_names):
+        values = torch.zeros(
+            (len(receptor_names), CONFIDENCE_DIM),
+            dtype=torch.float32,
+            device=self.device,
+        )
+
+        for position in range(len(receptor_names)):
+            key = pair_key(receptor_names[position], peptide_names[position])
+            if key not in self.table:
+                continue
+            block = np.asarray(self.table[key], dtype=np.float32).reshape(-1)
+            values[position, :len(block)] = torch.as_tensor(
+                block, dtype=torch.float32, device=self.device)
+
+        return values
+
+
 # Max over the real edges only. Pairs with no edges come back as zeros
 # rather than as negative infinity, which would wreck the next layer.
 def masked_max(values, padding_mask):
@@ -233,10 +273,11 @@ class PairFeatureModel(nn.Module):
         self.use_sequence = mode in ("pairfeat", "open")
         self.use_contacts = mode == "pairfeat"
         self.use_edges = mode in ("pairfeat", "edgesonly", "shuffled",
-                                  "edgeattn", "nodefeat")
+                                  "edgeattn", "nodefeat", "confall")
         self.use_edge_attention = mode == "edgeattn"
         self.use_count = mode == "edgecount"
-        self.use_nodes = mode in ("nodesonly", "nodefeat")
+        self.use_nodes = mode in ("nodesonly", "nodefeat", "confall")
+        self.use_confidence = mode in ("confonly", "confall")
 
         # The shuffled arm needs the scrambled builder, and the count
         # arm needs the padding mask to work out edge counts, so both
@@ -288,6 +329,16 @@ class PairFeatureModel(nn.Module):
             self.node_act = nn.GELU()
             self.node_dropout = nn.Dropout(dropout)
             readout_width = readout_width + embedding_dim
+
+        if self.use_confidence:
+            # No LayerNorm and no projection, for the same reason the
+            # count arm has none. LayerNorm across six features would
+            # centre each pair on its own mean and throw away the
+            # absolute pLDDT level, which is the whole signal being
+            # tested. The scalars arrive already divided by 100, so
+            # they are on a sane scale, and the readout can weight
+            # them however it likes.
+            readout_width = readout_width + CONFIDENCE_DIM
 
         self.classifier = nn.Sequential(
             nn.Linear(readout_width, hidden_dim),
@@ -395,7 +446,7 @@ class PairFeatureModel(nn.Module):
     def forward(self, receptor_residues=None, peptide_residues=None,
                 receptor_lengths=None, peptide_lengths=None,
                 contact_mask=None, edge_values=None, edge_padding=None,
-                node_values=None):
+                node_values=None, confidence_values=None):
         parts = []
 
         if self.use_sequence:
@@ -411,6 +462,9 @@ class PairFeatureModel(nn.Module):
 
         if self.use_nodes:
             parts.extend(self.node_features(node_values))
+
+        if self.use_confidence:
+            parts.append(confidence_values)
 
         features = torch.cat(parts, dim=-1)
         return self.classifier(features).squeeze(-1)

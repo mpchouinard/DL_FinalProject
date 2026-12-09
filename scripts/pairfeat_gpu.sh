@@ -52,6 +52,7 @@ FEATURES="${PAIRFEAT_CACHE:-embeddings/pair_features.h5}"
 SEEDS="${PAIRFEAT_SEEDS:-3}"
 OUT="${PAIRFEAT_OUT:-pairfeat_comparison.csv}"
 NODES="${PAIRFEAT_NODES:-}"
+CONFIDENCE="${PAIRFEAT_CONFIDENCE:-}"
 
 # Arms arrive space separated because sbatch --export splits on commas.
 RAW_ARMS="${PAIRFEAT_ARMS:-}"
@@ -80,6 +81,7 @@ echo "arms : ${ARMS:-default}"
 echo "seeds: $SEEDS"
 echo "out  : $OUT"
 echo "nodes: ${NODES:-none}"
+echo "conf : ${CONFIDENCE:-none}"
 
 CMD=(python -u scripts/compare_pairfeat.py
      --contacts "$ARPEGGIO"
@@ -93,6 +95,10 @@ fi
 
 if [[ -n "$NODES" ]]; then
   CMD+=(--nodes "$NODES")
+fi
+
+if [[ -n "$CONFIDENCE" ]]; then
+  CMD+=(--confidence "$CONFIDENCE")
 fi
 
 "${CMD[@]}"

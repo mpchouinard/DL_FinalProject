@@ -43,8 +43,10 @@ from src.cached_encoder import CachedEncoder
 from src.contact_attention import ContactMaskBuilder
 from src.mint_pairs import pair_key, project_root
 from src.node_features import load_node_features
-from src.pair_feature_model import (EdgeFeatureBuilder, MODES,
-                                    NodeFeatureBuilder, PairFeatureModel)
+from src.confidence_features import load_confidence_features
+from src.pair_feature_model import (ConfidenceBuilder, EdgeFeatureBuilder,
+                                    MODES, NodeFeatureBuilder,
+                                    PairFeatureModel)
 from src.pair_features import load_pair_features
 from src.train_pooled import (
     focal_loss,
@@ -83,7 +85,10 @@ SHUFFLE_SEED = 1234
 DEFAULT_ARMS = ("edgesonly", "edgecount", "shuffled", "edgeattn",
                 "pairfeat", "open")
 
-NODE_ARMS = ("nodesonly", "nodefeat")
+NODE_ARMS = ("nodesonly", "nodefeat", "confall")
+
+# Arms that need the AlphaFold confidence cache.
+CONFIDENCE_ARMS = ("confonly", "confall")
 
 # Which pairs of arms to test against each other, most important first.
 COMPARISONS = (
@@ -97,6 +102,9 @@ COMPARISONS = (
     ("nodesonly", "edgesonly"),
     ("nodefeat", "edgesonly"),
     ("nodefeat", "open"),
+    ("confonly", "edgesonly"),
+    ("confonly", "open"),
+    ("confall", "nodefeat"),
 )
 
 # A whole receptor is 339 pairs. At or under this is scattered gaps in
@@ -116,12 +124,13 @@ def pick_device():
 # pays for an ESM lookup.
 class BatchInputs:
     def __init__(self, encoder, mask_builder, edge_builder,
-                 shuffled_builder, node_builder):
+                 shuffled_builder, node_builder, confidence_builder):
         self.encoder = encoder
         self.mask_builder = mask_builder
         self.edge_builder = edge_builder
         self.shuffled_builder = shuffled_builder
         self.node_builder = node_builder
+        self.confidence_builder = confidence_builder
 
     def edges_for(self, mode):
         if mode == "shuffled":
@@ -138,6 +147,7 @@ class BatchInputs:
         inputs["edge_values"] = None
         inputs["edge_padding"] = None
         inputs["node_values"] = None
+        inputs["confidence_values"] = None
 
         if model.use_sequence:
             residues, lengths = self.encoder("receptor", receptor_names)
@@ -164,6 +174,10 @@ class BatchInputs:
 
         if model.use_nodes:
             inputs["node_values"] = self.node_builder.build(
+                receptor_names, peptide_names)
+
+        if model.use_confidence:
+            inputs["confidence_values"] = self.confidence_builder.build(
                 receptor_names, peptide_names)
 
         return inputs
@@ -248,6 +262,7 @@ def run_batch(model, inputs, receptor_names, peptide_names):
         edge_values=built["edge_values"],
         edge_padding=built["edge_padding"],
         node_values=built["node_values"],
+        confidence_values=built["confidence_values"],
     )
 
 
@@ -315,17 +330,37 @@ def train_fold(fold, inputs, mode, device, seed):
     return model
 
 
-# Trains one fold a few times and averages the test scores.
+# Trains one fold once per seed and reports the result two ways.
+#
+# test_map is the mean mAP of the single models, which is what every
+# earlier run reported and is kept so the numbers stay comparable.
+#
+# ens_map scores the seeds as one ensemble. The predictions are
+# averaged first and the metric is computed once, which is a
+# different thing from averaging the metrics. DeorphaNN uses a ten
+# model bootstrap ensemble, so this is the like for like comparison.
+# Averaging already costs nothing, because the models are trained
+# either way.
+#
+# Probabilities are averaged, not logits. Two seeds can put their
+# logits on quite different scales, and one model with large logits
+# would otherwise decide the ordering on its own.
 def run_fold(fold, inputs, mode, device, fold_id, seeds):
     start = time.time()
     maps = []
     aurocs = []
+    stacked = []
 
     for seed in seeds:
         model = train_fold(fold, inputs, mode, device, seed)
-        test = evaluate(model, inputs, fold["test"])
+        scores = score_pairs(model, inputs, fold["test"])
+        test = metrics_from_scores(fold["test"], scores)
         maps.append(test["map"])
         aurocs.append(test["auroc"])
+        stacked.append(1.0 / (1.0 + np.exp(-scores)))
+
+    pooled = np.mean(np.stack(stacked, axis=0), axis=0)
+    ensemble = metrics_from_scores(fold["test"], pooled)
 
     row = {}
     row["arm"] = mode
@@ -333,11 +368,13 @@ def run_fold(fold, inputs, mode, device, fold_id, seeds):
     row["test_map"] = float(np.mean(maps))
     row["test_map_sd"] = float(np.std(maps, ddof=1))
     row["test_auroc"] = float(np.mean(aurocs))
+    row["ens_map"] = float(ensemble["map"])
+    row["ens_auroc"] = float(ensemble["auroc"])
     row["seconds"] = round(time.time() - start, 1)
 
-    print("  %-10s fold %d  mAP %.4f (+-%.4f)  auroc %.4f  (%.0fs)"
+    print("  %-10s fold %d  mAP %.4f (+-%.4f)  ens %.4f  auroc %.4f  (%.0fs)"
           % (mode, fold_id, row["test_map"], row["test_map_sd"],
-             row["test_auroc"], row["seconds"]), flush=True)
+             row["ens_map"], row["test_auroc"], row["seconds"]), flush=True)
     return row
 
 
@@ -388,6 +425,8 @@ def main():
                         help="edge cache built by src.pair_features")
     parser.add_argument("--nodes", default=None,
                         help="node cache built by src.node_features")
+    parser.add_argument("--confidence", default=None,
+                        help="pLDDT cache built by src.confidence_features")
     parser.add_argument("--arms", default=",".join(DEFAULT_ARMS),
                         help="comma separated arm names")
     parser.add_argument("--seeds", type=int, default=DEFAULT_SEEDS,
@@ -403,6 +442,11 @@ def main():
     for arm in arms:
         if arm in NODE_ARMS:
             wants_nodes = True
+
+    wants_confidence = False
+    for arm in arms:
+        if arm in CONFIDENCE_ARMS:
+            wants_confidence = True
 
     root = project_root()
     device = pick_device()
@@ -467,6 +511,25 @@ def main():
         print("cached pairs       : " + str(len(node_table)))
         check_coverage(folds, node_table, "node")
 
+    confidence_table = {}
+    if wants_confidence:
+        if args.confidence is None:
+            print("")
+            print("Arms " + str(CONFIDENCE_ARMS) + " need --confidence.")
+            print("Build that cache with sbatch scripts/confidence_features.sh")
+            sys.exit(1)
+
+        confidence_path = os.path.expanduser(args.confidence)
+        if not os.path.exists(confidence_path):
+            print("no confidence cache at " + confidence_path)
+            sys.exit(1)
+
+        print("")
+        print("loading the confidence cache")
+        confidence_table = load_confidence_features(confidence_path)
+        print("cached pairs       : " + str(len(confidence_table)))
+        check_coverage(folds, confidence_table, "confidence")
+
     print("")
     print(str(len(folds)) + " folds, " + str(len(contacts)) + " pairs with contacts")
     print("arms               : " + ", ".join(arms))
@@ -481,6 +544,7 @@ def main():
         EdgeFeatureBuilder(edge_table, device=device,
                            shuffle_seed=SHUFFLE_SEED),
         NodeFeatureBuilder(node_table, device=device),
+        ConfidenceBuilder(confidence_table, device=device),
     )
 
     rows = []
@@ -494,25 +558,40 @@ def main():
     table_out = pd.DataFrame(rows)
     table_out.to_csv(args.out, index=False)
     wide = table_out.pivot(index="fold", columns="arm", values="test_map")
+    wide_ens = table_out.pivot(index="fold", columns="arm", values="ens_map")
 
     print("")
     print("=== summary ===")
+    print("%-10s %8s %8s %8s %8s"
+          % ("arm", "mAP", "sd", "ens mAP", "AUROC"))
     for mode in arms:
         part = table_out[table_out["arm"] == mode]
-        print("%-10s mAP %.4f +- %.4f | AUROC %.4f"
+        print("%-10s %8.4f %8.4f %8.4f %8.4f"
               % (mode, part["test_map"].mean(), part["test_map"].std(),
-                 part["test_auroc"].mean()))
-    print("%-10s mAP %.4f" % ("random", RANDOM_MAP))
-    print("%-10s mAP %.4f" % ("deorph", DEORPHANN_MAP))
+                 part["ens_map"].mean(), part["test_auroc"].mean()))
+    print("%-10s %8.4f" % ("random", RANDOM_MAP))
+    print("%-10s %8.4f" % ("deorph", DEORPHANN_MAP))
+
+    print("")
+    print("ensembling the seeds instead of averaging their scores")
+    for mode in arms:
+        part = table_out[table_out["arm"] == mode]
+        gain = part["ens_map"].mean() - part["test_map"].mean()
+        print("  %-10s %+.4f" % (mode, gain))
 
     print("")
     print("per-fold test mAP")
     print(wide.to_string())
 
     print("")
-    print("=== paired across the folds ===")
+    print("=== paired across the folds, single models ===")
     for pairing in COMPARISONS:
         compare(wide, pairing[0], pairing[1])
+
+    print("")
+    print("=== paired across the folds, ensembled ===")
+    for pairing in COMPARISONS:
+        compare(wide_ens, pairing[0], pairing[1])
 
 
 if __name__ == "__main__":
