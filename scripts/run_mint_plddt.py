@@ -21,6 +21,7 @@
 #                        marginal contribution above pLDDT.
 
 import argparse
+import gc
 import os
 import pickle
 import sys
@@ -543,6 +544,8 @@ def main():
             edge_dim = 0
         elif arm == "mint_gnn_norm":
             if "mint_only" not in caches:
+                caches.clear()
+                gc.collect()
                 print("\nbuilding normalized MINT-only graphs...")
                 caches["mint_only"] = build_mint_plddt_cache(
                     pairs, mint_table, deeptmhmm, use_bonds=False
@@ -553,6 +556,8 @@ def main():
             edge_dim = EDGE_DIM
         elif arm == "mint_plddt_shuffled":
             if "shuffled" not in caches:
+                caches.clear()
+                gc.collect()
                 print("\nbuilding shuffled MINT + real bond/pLDDT graphs...")
                 caches["shuffled"] = build_mint_plddt_cache(
                     pairs,
@@ -568,6 +573,8 @@ def main():
             edge_dim = EDGE_DIM + EDGE_BOND_DIM
         else:
             if "full" not in caches:
+                caches.clear()
+                gc.collect()
                 print("\nbuilding MINT + PDB bond graphs...")
                 caches["full"] = build_mint_plddt_cache(
                     pairs,
