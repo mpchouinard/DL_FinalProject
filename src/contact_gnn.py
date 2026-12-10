@@ -414,8 +414,20 @@ class GraphBatchBuilder:
 
             if key in self.edge_table:
                 bundle = self.edge_table[key]
-                features = np.asarray(bundle["features"], dtype=np.float32)
-                edges = np.asarray(bundle["edges"], dtype=np.int64)
+
+                # src.pair_features stores a pair as the plain tuple
+                # (features, edges). Dicts are accepted too so the
+                # tests can build a table by hand without mirroring
+                # that layout.
+                if isinstance(bundle, dict):
+                    raw_features = bundle["features"]
+                    raw_edges = bundle["edges"]
+                else:
+                    raw_features = bundle[0]
+                    raw_edges = bundle[1]
+
+                features = np.asarray(raw_features, dtype=np.float32)
+                edges = np.asarray(raw_edges, dtype=np.int64)
 
                 r_slot = np.searchsorted(rec_ids, edges[:, 0])
                 p_slot = np.searchsorted(pep_ids, edges[:, 1])
