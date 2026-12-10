@@ -50,3 +50,10 @@ embeddings/mint_pilot_pairs.npz
 embeddings/mint_full_pairs.npz
 Data/mint_full_pairs.csv
 third_party/deorphann/
+
+# Agent / IDE assistant artifacts (local only; not part of the science codebase)
+/agent_reports/
+AGENTS.md
+Agents.md
+.licenses/
+attach-devcontainer.ps1
