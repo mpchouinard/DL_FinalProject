@@ -1,0 +1,43 @@
+{
+  "name": "DL_FinalProject (Shared Sandbox)",
+  "image": "cursor-sandbox:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "bash",
+            "icon": "terminal-bash"
+          },
+          "zsh": {
+            "path": "zsh"
+          }
+        }
+      }
+    }
+  },
+  "remoteUser": "node",
+  "mounts": [
+    "source=cursor-sandbox-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+    "source=cursor-sandbox-claude,target=/home/node/.claude,type=volume",
+    "source=cursor-sandbox-codex,target=/home/node/.codex,type=volume",
+    "source=cursor-sandbox-grok,target=/home/node/.grok,type=volume",
+    "source=cursor-sandbox-gemini,target=/home/node/.gemini,type=volume",
+    "source=cursor-sandbox-cursor,target=/home/node/.cursor,type=volume"
+  ],
+  "containerEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "POWERLEVEL9K_DISABLE_GITSTATUS": "true",
+    "AGENT_CLI_CREDENTIAL_STORE": "file",
+    "CURSOR_CONFIG_DIR": "/home/node/.cursor",
+    "GROK_HOME": "/home/node/.grok"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace"
+}
