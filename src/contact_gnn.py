@@ -25,6 +25,9 @@ from torch import nn
 
 from src.mint_pairs import pair_key
 
+# Six pLDDT scalars a pair, from src.confidence_features.
+CONFIDENCE_DIM = 6
+
 FEATURE_DIM = 128
 # Packs a (receptor residue, peptide residue) pair into one
 # integer for matching. Receptors run to about 540 residues and
@@ -143,8 +146,8 @@ class ContactGNN(nn.Module):
         super().__init__()
 
         self.mode = mode
-        self.use_mint = mode in ("gnnmint", "gnnall")
-        self.use_mint_edges = mode == "gnnall"
+        self.use_mint = mode in ("gnnmint", "gnnall", "gnnfull")
+        self.use_mint_edges = mode in ("gnnall", "gnnfull")
 
         # Duck types the pooled arms so the comparison harness can
         # drive this model with the same code path.
@@ -154,7 +157,13 @@ class ContactGNN(nn.Module):
         self.use_edge_attention = False
         self.use_count = False
         self.use_nodes = False
-        self.use_confidence = False
+
+        # pLDDT joins at the readout, not at the nodes. It is one
+        # measurement for the whole complex, so putting it on every
+        # node would repeat the same six numbers across the graph and
+        # let message passing smear them. The harness fills
+        # confidence_values whenever this is True.
+        self.use_confidence = mode == "gnnfull"
         self.needs_edge_batch = False
         self.use_graph = True
 
@@ -186,14 +195,19 @@ class ContactGNN(nn.Module):
             self.layers.append(
                 ContactAttention(hidden_dim, edge_width, heads, dropout))
 
+        readout_width = 2 * hidden_dim
+        if self.use_confidence:
+            readout_width = readout_width + CONFIDENCE_DIM
+
         self.classifier = nn.Sequential(
-            nn.Linear(2 * hidden_dim, readout_dim),
+            nn.Linear(readout_width, readout_dim),
             nn.GELU(),
             nn.Dropout(dropout),
             nn.Linear(readout_dim, 1),
         )
 
-    def forward(self, graph_batch=None, **ignored):
+    def forward(self, graph_batch=None, confidence_values=None,
+                **ignored):
         nodes = graph_batch["nodes"]
         node_types = graph_batch["node_types"]
         graph_id = graph_batch["graph_id"]
@@ -216,6 +230,19 @@ class ContactGNN(nn.Module):
             hidden = layer(hidden, edge_index, edges)
 
         pooled = pool_graphs(hidden, graph_id, count)
+
+        if self.use_confidence:
+            # No LayerNorm and no projection on these six, for the
+            # same reason the pooled confonly arm leaves them raw.
+            # Normalising across six features would centre each pair
+            # on its own mean and throw away the absolute pLDDT level,
+            # which is the part that separates agonists.
+            if confidence_values is None:
+                confidence_values = torch.zeros(
+                    (pooled.shape[0], CONFIDENCE_DIM),
+                    dtype=pooled.dtype, device=pooled.device)
+            pooled = torch.cat([pooled, confidence_values], dim=1)
+
         return self.classifier(pooled).squeeze(-1)
 
 

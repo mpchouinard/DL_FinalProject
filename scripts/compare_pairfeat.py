@@ -93,7 +93,10 @@ NODE_ARMS = ("nodesonly", "nodefeat", "confall")
 # Arms that run a graph network over the contact graph instead of
 # pooling it. These need the per residue node cache, not the pooled
 # one, and they build a different kind of batch.
-GRAPH_ARMS = ("gnn", "gnnmint", "gnnall")
+GRAPH_ARMS = ("gnn", "gnnmint", "gnnall", "gnnfull")
+
+# Graph arms that also want the pLDDT scalars at the readout.
+GRAPH_CONFIDENCE_ARMS = ("gnnfull",)
 
 # Arms that need the AlphaFold confidence cache.
 CONFIDENCE_ARMS = ("confonly", "confall")
@@ -487,6 +490,8 @@ def main():
     for arm in arms:
         if arm in CONFIDENCE_ARMS:
             wants_confidence = True
+        if arm in GRAPH_CONFIDENCE_ARMS:
+            wants_confidence = True
 
     wants_graph = False
     wants_mint = False
@@ -563,7 +568,8 @@ def main():
     if wants_confidence:
         if args.confidence is None:
             print("")
-            print("Arms " + str(CONFIDENCE_ARMS) + " need --confidence.")
+            print("Arms " + str(CONFIDENCE_ARMS + GRAPH_CONFIDENCE_ARMS)
+              + " need --confidence.")
             print("Build that cache with sbatch scripts/confidence_features.sh")
             sys.exit(1)
 
