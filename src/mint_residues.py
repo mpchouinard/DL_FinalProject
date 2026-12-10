@@ -299,3 +299,77 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Adapter for Nate's cache, embeddings/mint_graph_features.h5.
+#
+# Nate's src.mint_graph_features extracts the same MINT hidden states
+# this module does, and also the cross chain attention for edges. Once
+# his cache exists there is no reason to run MINT twice, so the graph
+# arms read his file through here instead.
+#
+# His layout against ours:
+#
+#   gpcr_feats    contact receptor residues      -> rec
+#   gpcr_indices  their residue numbers          -> rec_ids
+#   pep_feats     every peptide residue in order -> pep
+#   (no indices, the order is the residue number) -> pep_ids
+#
+# His 660-d cross chain attention comes through as edge_feats and
+# edge_pairs, which the gnnall arm concatenates onto the AlphaFold
+# edge vectors. That arm is the full combination: both sources on
+# both the nodes and the edges.
+def load_mint_graph_adapter(output_path):
+    from src.mint_graph_features import load_mint_graph_features
+
+    source = load_mint_graph_features(output_path)
+
+    table = {}
+    for key in source:
+        entry = source[key]
+
+        rec_values = np.asarray(entry["gpcr_feats"], dtype=np.float32)
+        rec_ids = np.asarray(entry["gpcr_indices"], dtype=np.int64)
+        pep_values = np.asarray(entry["pep_feats"], dtype=np.float32)
+        pep_ids = np.arange(len(pep_values), dtype=np.int64)
+
+        # mint_rows matches by residue number with searchsorted, so the
+        # ids have to be sorted. His receptor indices come from
+        # np.unique and already are, but a cache built another way
+        # would break the lookup silently rather than loudly.
+        order = np.argsort(rec_ids)
+        rec_ids = rec_ids[order]
+        rec_values = rec_values[order]
+
+        converted = {}
+        converted["rec"] = rec_values
+        converted["rec_ids"] = rec_ids
+        converted["pep"] = pep_values
+        converted["pep_ids"] = pep_ids
+        converted["edge_feats"] = np.asarray(entry["edge_feats"],
+                                             dtype=np.float32)
+        converted["edge_pairs"] = np.asarray(entry["edge_pairs"],
+                                             dtype=np.int64)
+
+        table[key] = converted
+
+    return table
+
+
+# Reads whichever MINT cache the path actually holds.
+def load_any_mint_cache(output_path):
+    import h5py
+
+    with h5py.File(output_path, "r") as handle:
+        names = list(handle)
+        if len(names) == 0:
+            return {}
+        probe = handle[names[0]]
+        theirs = "gpcr_node_features" in probe
+
+    if theirs:
+        print("MINT cache     : mint_graph_features layout")
+        return load_mint_graph_adapter(output_path)
+
+    print("MINT cache     : mint_residues layout")
+    return load_mint_residues(output_path)

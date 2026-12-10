@@ -46,7 +46,7 @@ from src.node_features import load_node_features
 from src.confidence_features import load_confidence_features
 from src.contact_gnn import ContactGNN, GraphBatchBuilder
 from src.graph_nodes import load_graph_nodes
-from src.mint_residues import load_mint_residues
+from src.mint_residues import load_any_mint_cache
 from src.pair_feature_model import (ConfidenceBuilder, EdgeFeatureBuilder,
                                     MODES, NodeFeatureBuilder,
                                     PairFeatureModel)
@@ -93,7 +93,7 @@ NODE_ARMS = ("nodesonly", "nodefeat", "confall")
 # Arms that run a graph network over the contact graph instead of
 # pooling it. These need the per residue node cache, not the pooled
 # one, and they build a different kind of batch.
-GRAPH_ARMS = ("gnn", "gnnmint")
+GRAPH_ARMS = ("gnn", "gnnmint", "gnnall")
 
 # Arms that need the AlphaFold confidence cache.
 CONFIDENCE_ARMS = ("confonly", "confall")
@@ -309,9 +309,12 @@ def evaluate(model, inputs, pairs):
 def build_model(mode, inputs):
     if mode in GRAPH_ARMS:
         extra = 0
+        extra_edge = 0
         if inputs.graph_builder is not None:
             extra = inputs.graph_builder.mint_dim
-        return ContactGNN(mode=mode, extra_node_dim=extra)
+            extra_edge = inputs.graph_builder.mint_edge_dim
+        return ContactGNN(mode=mode, extra_node_dim=extra,
+                          extra_edge_dim=extra_edge)
     return PairFeatureModel(mode=mode)
 
 
@@ -609,7 +612,7 @@ def main():
 
             print("")
             print("loading the MINT residue cache")
-            mint_table = load_mint_residues(mint_path)
+            mint_table = load_any_mint_cache(mint_path)
             print("cached pairs       : " + str(len(mint_table)))
             check_coverage(folds, mint_table, "MINT")
 

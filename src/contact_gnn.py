@@ -26,6 +26,11 @@ from torch import nn
 from src.mint_pairs import pair_key
 
 FEATURE_DIM = 128
+# Packs a (receptor residue, peptide residue) pair into one
+# integer for matching. Receptors run to about 540 residues and
+# peptides to 37, so this stride cannot collide.
+PAIR_STRIDE = 100000
+
 RECEPTOR_TYPE = 0
 PEPTIDE_TYPE = 1
 NODE_TYPES = 2
@@ -134,11 +139,12 @@ class ContactGNN(nn.Module):
     def __init__(self, mode="gnn", node_dim=FEATURE_DIM,
                  edge_dim=FEATURE_DIM, hidden_dim=128, heads=4,
                  layers=2, readout_dim=64, dropout=0.1,
-                 extra_node_dim=0):
+                 extra_node_dim=0, extra_edge_dim=0):
         super().__init__()
 
         self.mode = mode
-        self.use_mint = mode == "gnnmint"
+        self.use_mint = mode in ("gnnmint", "gnnall")
+        self.use_mint_edges = mode == "gnnall"
 
         # Duck types the pooled arms so the comparison harness can
         # drive this model with the same code path.
@@ -152,18 +158,33 @@ class ContactGNN(nn.Module):
         self.needs_edge_batch = False
         self.use_graph = True
 
+        # The batch builder always lays a node out as
+        #
+        #     [ AlphaFold 128 | MINT 1280 ]
+        #
+        # and an edge as [ AlphaFold 128 | MINT attention 660 ], so
+        # every arm can share one builder and one cache. An arm that
+        # does not want MINT slices it off here instead of making the
+        # builder produce a second copy of the batch. The AlphaFold
+        # block comes first precisely so that slice is a prefix.
         width = node_dim
         if self.use_mint:
             width = width + extra_node_dim
+        self.node_width = width
+
+        edge_width = edge_dim
+        if self.use_mint_edges:
+            edge_width = edge_width + extra_edge_dim
+        self.edge_width = edge_width
 
         self.node_proj = nn.Linear(width, hidden_dim)
         self.node_type = nn.Embedding(NODE_TYPES, hidden_dim)
-        self.edge_norm = nn.LayerNorm(edge_dim)
+        self.edge_norm = nn.LayerNorm(edge_width)
 
         self.layers = nn.ModuleList()
         for _ in range(layers):
             self.layers.append(
-                ContactAttention(hidden_dim, edge_dim, heads, dropout))
+                ContactAttention(hidden_dim, edge_width, heads, dropout))
 
         self.classifier = nn.Sequential(
             nn.Linear(2 * hidden_dim, readout_dim),
@@ -179,6 +200,14 @@ class ContactGNN(nn.Module):
         edge_index = graph_batch["edge_index"]
         edge_values = graph_batch["edge_values"]
         count = graph_batch["count"]
+
+        # Take only the prefix this arm was built for. A batch always
+        # carries MINT when the cache is loaded, so the gnn arm has to
+        # cut it away or it feeds 1408 columns to a 128 wide layer.
+        if nodes.shape[1] > self.node_width:
+            nodes = nodes[:, :self.node_width]
+        if edge_values.shape[1] > self.edge_width:
+            edge_values = edge_values[:, :self.edge_width]
 
         hidden = self.node_proj(nodes) + self.node_type(node_types)
         edges = self.edge_norm(edge_values)
@@ -212,12 +241,59 @@ class GraphBatchBuilder:
         self.feature_dim = feature_dim
 
         self.mint_dim = 0
+        self.mint_edge_dim = 0
         if mint_table is not None:
             for key in mint_table:
                 block = np.asarray(mint_table[key]["rec"])
                 if block.ndim == 2:
                     self.mint_dim = int(block.shape[1])
                     break
+            for key in mint_table:
+                entry = mint_table[key]
+                if "edge_feats" not in entry:
+                    break
+                block = np.asarray(entry["edge_feats"])
+                if block.ndim == 2:
+                    self.mint_edge_dim = int(block.shape[1])
+                    break
+
+        self.edge_dim = self.feature_dim + self.mint_edge_dim
+
+    # MINT attention rows for the contacts this pair's edges came from.
+    #
+    # Both edge lists come from the same Arpeggio contacts, so they
+    # hold the same pairs, but nothing guarantees the same order. They
+    # are matched on the (receptor, peptide) pair itself, packed into
+    # one integer so searchsorted can do the work. A contact MINT has
+    # no attention row for falls back to zeros.
+    def mint_edge_rows(self, key, edges):
+        block = np.zeros((len(edges), self.mint_edge_dim), dtype=np.float32)
+        if self.mint_edge_dim == 0:
+            return block
+        if self.mint_table is None or key not in self.mint_table:
+            return block
+
+        entry = self.mint_table[key]
+        if "edge_feats" not in entry:
+            return block
+
+        source = np.asarray(entry["edge_feats"], dtype=np.float32)
+        pairs = np.asarray(entry["edge_pairs"], dtype=np.int64)
+        if len(pairs) == 0:
+            return block
+
+        packed = pairs[:, 0] * PAIR_STRIDE + pairs[:, 1]
+        order = np.argsort(packed)
+        packed = packed[order]
+        source = source[order]
+
+        wanted = edges[:, 0] * PAIR_STRIDE + edges[:, 1]
+        slot = np.searchsorted(packed, wanted)
+        slot = np.clip(slot, 0, len(packed) - 1)
+        good = packed[slot] == wanted
+
+        block[good] = source[slot[good]]
+        return block
 
     def missing(self, receptor_names, peptide_names):
         count = 0
@@ -334,6 +410,11 @@ class GraphBatchBuilder:
                 p_slot = p_slot[good]
                 features = features[good]
 
+                if self.mint_edge_dim > 0:
+                    attention = self.mint_edge_rows(key, edges[good])
+                    features = np.concatenate([features, attention],
+                                              axis=1)
+
                 left = offset + r_slot
                 right = offset + len(rec_values) + p_slot
 
@@ -354,7 +435,7 @@ class GraphBatchBuilder:
         if len(source_blocks) == 0:
             source = np.zeros(0, dtype=np.int64)
             target = np.zeros(0, dtype=np.int64)
-            edge_values = np.zeros((0, self.feature_dim), dtype=np.float32)
+            edge_values = np.zeros((0, self.edge_dim), dtype=np.float32)
         else:
             source = np.concatenate(source_blocks)
             target = np.concatenate(target_blocks)
