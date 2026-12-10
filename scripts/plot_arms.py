@@ -50,6 +50,8 @@ LABEL_COLUMN = 0.775
 
 # Plain names for the figure. The code names mean nothing to a reader.
 LABELS = {
+    "confall": "Node + edge + confidence",
+    "confonly": "AlphaFold confidence only (6 numbers)",
     "nodefeat": "Node + edge features",
     "edgeattn": "Edge features, attention pool",
     "nodesonly": "Node features only",

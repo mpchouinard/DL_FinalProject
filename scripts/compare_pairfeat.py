@@ -44,6 +44,9 @@ from src.contact_attention import ContactMaskBuilder
 from src.mint_pairs import pair_key, project_root
 from src.node_features import load_node_features
 from src.confidence_features import load_confidence_features
+from src.contact_gnn import ContactGNN, GraphBatchBuilder
+from src.graph_nodes import load_graph_nodes
+from src.mint_residues import load_mint_residues
 from src.pair_feature_model import (ConfidenceBuilder, EdgeFeatureBuilder,
                                     MODES, NodeFeatureBuilder,
                                     PairFeatureModel)
@@ -87,6 +90,11 @@ DEFAULT_ARMS = ("edgesonly", "edgecount", "shuffled", "edgeattn",
 
 NODE_ARMS = ("nodesonly", "nodefeat", "confall")
 
+# Arms that run a graph network over the contact graph instead of
+# pooling it. These need the per residue node cache, not the pooled
+# one, and they build a different kind of batch.
+GRAPH_ARMS = ("gnn", "gnnmint")
+
 # Arms that need the AlphaFold confidence cache.
 CONFIDENCE_ARMS = ("confonly", "confall")
 
@@ -105,6 +113,10 @@ COMPARISONS = (
     ("confonly", "edgesonly"),
     ("confonly", "open"),
     ("confall", "nodefeat"),
+    ("gnn", "nodefeat"),
+    ("gnn", "edgesonly"),
+    ("gnnmint", "gnn"),
+    ("gnnmint", "nodefeat"),
 )
 
 # A whole receptor is 339 pairs. At or under this is scattered gaps in
@@ -124,13 +136,15 @@ def pick_device():
 # pays for an ESM lookup.
 class BatchInputs:
     def __init__(self, encoder, mask_builder, edge_builder,
-                 shuffled_builder, node_builder, confidence_builder):
+                 shuffled_builder, node_builder, confidence_builder,
+                 graph_builder=None):
         self.encoder = encoder
         self.mask_builder = mask_builder
         self.edge_builder = edge_builder
         self.shuffled_builder = shuffled_builder
         self.node_builder = node_builder
         self.confidence_builder = confidence_builder
+        self.graph_builder = graph_builder
 
     def edges_for(self, mode):
         if mode == "shuffled":
@@ -148,6 +162,12 @@ class BatchInputs:
         inputs["edge_padding"] = None
         inputs["node_values"] = None
         inputs["confidence_values"] = None
+        inputs["graph_batch"] = None
+
+        if getattr(model, "use_graph", False):
+            inputs["graph_batch"] = self.graph_builder.build(
+                receptor_names, peptide_names)
+            return inputs
 
         if model.use_sequence:
             residues, lengths = self.encoder("receptor", receptor_names)
@@ -263,6 +283,7 @@ def run_batch(model, inputs, receptor_names, peptide_names):
         edge_padding=built["edge_padding"],
         node_values=built["node_values"],
         confidence_values=built["confidence_values"],
+        graph_batch=built["graph_batch"],
     )
 
 
@@ -282,6 +303,18 @@ def evaluate(model, inputs, pairs):
     return metrics_from_scores(pairs, scores)
 
 
+# Picks the right network for an arm. The graph arms are a different
+# class, not another mode of the pooled model, because they consume a
+# batch of graphs rather than padded tensors.
+def build_model(mode, inputs):
+    if mode in GRAPH_ARMS:
+        extra = 0
+        if inputs.graph_builder is not None:
+            extra = inputs.graph_builder.mint_dim
+        return ContactGNN(mode=mode, extra_node_dim=extra)
+    return PairFeatureModel(mode=mode)
+
+
 # Trains one fold once. Keeps the best epoch by validation mAP.
 def train_fold(fold, inputs, mode, device, seed):
     torch.manual_seed(seed)
@@ -290,7 +323,7 @@ def train_fold(fold, inputs, mode, device, seed):
     train_pairs = train_pairs_for(fold, "train")
     train_pairs, val_pairs = validation_for(fold, train_pairs, seed)
 
-    model = PairFeatureModel(mode=mode).to(device)
+    model = build_model(mode, inputs).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
 
@@ -407,7 +440,7 @@ def parse_arms(text):
         name = piece.strip()
         if len(name) == 0:
             continue
-        if name not in MODES:
+        if name not in MODES and name not in GRAPH_ARMS:
             raise ValueError("unknown arm: " + name)
         if name not in arms:
             arms.append(name)
@@ -427,6 +460,10 @@ def main():
                         help="node cache built by src.node_features")
     parser.add_argument("--confidence", default=None,
                         help="pLDDT cache built by src.confidence_features")
+    parser.add_argument("--graph-nodes", default=None,
+                        help="per residue node cache built by src.graph_nodes")
+    parser.add_argument("--mint", default=None,
+                        help="per residue MINT cache, for the gnnmint arm")
     parser.add_argument("--arms", default=",".join(DEFAULT_ARMS),
                         help="comma separated arm names")
     parser.add_argument("--seeds", type=int, default=DEFAULT_SEEDS,
@@ -447,6 +484,14 @@ def main():
     for arm in arms:
         if arm in CONFIDENCE_ARMS:
             wants_confidence = True
+
+    wants_graph = False
+    wants_mint = False
+    for arm in arms:
+        if arm in GRAPH_ARMS:
+            wants_graph = True
+        if arm == "gnnmint":
+            wants_mint = True
 
     root = project_root()
     device = pick_device()
@@ -530,6 +575,48 @@ def main():
         print("cached pairs       : " + str(len(confidence_table)))
         check_coverage(folds, confidence_table, "confidence")
 
+    graph_builder = None
+    if wants_graph:
+        if args.graph_nodes is None:
+            print("")
+            print("Arms " + str(GRAPH_ARMS) + " need --graph-nodes.")
+            print("Build that cache with sbatch scripts/graph_nodes.sh")
+            sys.exit(1)
+
+        graph_path = os.path.expanduser(args.graph_nodes)
+        if not os.path.exists(graph_path):
+            print("no graph node cache at " + graph_path)
+            sys.exit(1)
+
+        print("")
+        print("loading the per residue node cache")
+        graph_table = load_graph_nodes(graph_path)
+        print("cached pairs       : " + str(len(graph_table)))
+        check_coverage(folds, graph_table, "graph node")
+
+        mint_table = None
+        if wants_mint:
+            if args.mint is None:
+                print("")
+                print("The gnnmint arm needs --mint.")
+                print("Build that cache with sbatch scripts/mint_residues.sh")
+                sys.exit(1)
+
+            mint_path = os.path.expanduser(args.mint)
+            if not os.path.exists(mint_path):
+                print("no MINT cache at " + mint_path)
+                sys.exit(1)
+
+            print("")
+            print("loading the MINT residue cache")
+            mint_table = load_mint_residues(mint_path)
+            print("cached pairs       : " + str(len(mint_table)))
+            check_coverage(folds, mint_table, "MINT")
+
+        graph_builder = GraphBatchBuilder(graph_table, edge_table,
+                                          device=device,
+                                          mint_table=mint_table)
+
     print("")
     print(str(len(folds)) + " folds, " + str(len(contacts)) + " pairs with contacts")
     print("arms               : " + ", ".join(arms))
@@ -545,6 +632,7 @@ def main():
                            shuffle_seed=SHUFFLE_SEED),
         NodeFeatureBuilder(node_table, device=device),
         ConfidenceBuilder(confidence_table, device=device),
+        graph_builder,
     )
 
     rows = []

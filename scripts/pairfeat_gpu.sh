@@ -53,6 +53,8 @@ SEEDS="${PAIRFEAT_SEEDS:-3}"
 OUT="${PAIRFEAT_OUT:-pairfeat_comparison.csv}"
 NODES="${PAIRFEAT_NODES:-}"
 CONFIDENCE="${PAIRFEAT_CONFIDENCE:-}"
+GRAPH="${PAIRFEAT_GRAPH:-}"
+MINT="${PAIRFEAT_MINT:-}"
 
 # Arms arrive space separated because sbatch --export splits on commas.
 RAW_ARMS="${PAIRFEAT_ARMS:-}"
@@ -82,6 +84,8 @@ echo "seeds: $SEEDS"
 echo "out  : $OUT"
 echo "nodes: ${NODES:-none}"
 echo "conf : ${CONFIDENCE:-none}"
+echo "graph: ${GRAPH:-none}"
+echo "mint : ${MINT:-none}"
 
 CMD=(python -u scripts/compare_pairfeat.py
      --contacts "$ARPEGGIO"
@@ -99,6 +103,14 @@ fi
 
 if [[ -n "$CONFIDENCE" ]]; then
   CMD+=(--confidence "$CONFIDENCE")
+fi
+
+if [[ -n "$GRAPH" ]]; then
+  CMD+=(--graph-nodes "$GRAPH")
+fi
+
+if [[ -n "$MINT" ]]; then
+  CMD+=(--mint "$MINT")
 fi
 
 "${CMD[@]}"
