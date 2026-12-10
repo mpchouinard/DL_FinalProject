@@ -49,3 +49,4 @@ embeddings/mint_pilot_pairs.npz
 
 embeddings/mint_full_pairs.npz
 Data/mint_full_pairs.csv
+third_party/deorphann/

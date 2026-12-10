@@ -58,8 +58,12 @@ python -c "import h5py, pyarrow, torch; assert torch.cuda.is_available(), 'No CU
 export MINT_ROOT="${PWD}/third_party/mint"
 export MINT_CHECKPOINT="${PWD}/models/mint.ckpt"
 
-# Try batch size 4 first; fall back to 2 if attention tensors exceed VRAM.
+# Try batch size 8 first (fits easily on A100); fall back to 4 or 2 if VRAM is smaller.
 python -u -m src.mint_graph_features \
+  --contacts "$ARPEGGIO" \
+  --out "$OUT" \
+  --batch-size 8 \
+  || python -u -m src.mint_graph_features \
   --contacts "$ARPEGGIO" \
   --out "$OUT" \
   --batch-size 4 \

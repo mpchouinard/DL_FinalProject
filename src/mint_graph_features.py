@@ -173,7 +173,17 @@ def _slice_pair_from_batch(
     # Token layout from CollateFn:
     #   chain 0: [<cls>, r_0, ..., r_{L_r-1}, <eos>, pad...]  (width = rec_width)
     #   chain 1: [<cls>, p_0, ..., p_{L_p-1}, <eos>, pad...]
-    pep_feats = reps[rec_width + 1 : rec_width + 1 + pep_len].astype(np.float16)
+    is_tensor = torch.is_tensor(reps)
+
+    if is_tensor:
+        pep_feats = (
+            reps[rec_width + 1 : rec_width + 1 + pep_len]
+            .to(dtype=torch.float16)
+            .cpu()
+            .numpy()
+        )
+    else:
+        pep_feats = reps[rec_width + 1 : rec_width + 1 + pep_len].astype(np.float16)
 
     if len(r_side) == 0:
         return (
@@ -185,15 +195,34 @@ def _slice_pair_from_batch(
         )
 
     unique_r = np.unique(r_side).astype(np.int32)
-    rec_feats = reps[1 + unique_r].astype(np.float16)
-
-    rt = 1 + r_side.astype(np.int64)
-    pt = rec_width + 1 + p_side.astype(np.int64)
-    # Symmetrized cross-chain attention weights (660,) matching DeorphaNN's P_int.
-    e_rp = attns[:, rt, pt]
-    e_pr = attns[:, pt, rt]
-    edge_feats = (0.5 * (e_rp + e_pr)).T.astype(np.float16)
     edge_pairs = np.stack([r_side, p_side], axis=1).astype(np.int32)
+
+    if is_tensor:
+        dev = reps.device
+        rec_idx_t = torch.as_tensor(1 + unique_r, dtype=torch.long, device=dev)
+        rec_feats = reps[rec_idx_t].to(dtype=torch.float16).cpu().numpy()
+
+        rt = torch.as_tensor(1 + r_side, dtype=torch.long, device=dev)
+        pt = torch.as_tensor(rec_width + 1 + p_side, dtype=torch.long, device=dev)
+        # attns is (33, 20, T, T) on GPU; slice only contact pairs before D2H copy.
+        e_rp = attns[:, :, rt, pt]
+        e_pr = attns[:, :, pt, rt]
+        sym = 0.5 * (e_rp + e_pr)
+        edge_feats = (
+            sym.reshape(-1, len(r_side))
+            .transpose(0, 1)
+            .to(dtype=torch.float16)
+            .cpu()
+            .numpy()
+        )
+    else:
+        rec_feats = reps[1 + unique_r].astype(np.float16)
+        rt = 1 + r_side.astype(np.int64)
+        pt = rec_width + 1 + p_side.astype(np.int64)
+        # Symmetrized cross-chain attention weights (660,) matching DeorphaNN's P_int.
+        e_rp = attns[:, rt, pt]
+        e_pr = attns[:, pt, rt]
+        edge_feats = (0.5 * (e_rp + e_pr)).T.astype(np.float16)
 
     return rec_feats, unique_r, pep_feats, edge_feats, edge_pairs
 
@@ -280,15 +309,8 @@ def extract_receptor(
                     need_head_weights=True,
                 )
 
-            reps_batch = out["representations"][33].detach().cpu().numpy()
-            # (B, L=33, H=20, T, T) -> (B, 660, T, T)
-            attns = out["attentions"]
-            attns_batch = (
-                attns.reshape(attns.size(0), -1, attns.size(3), attns.size(4))
-                .detach()
-                .cpu()
-                .numpy()
-            )
+            reps_batch = out["representations"][33]
+            attns_batch = out["attentions"]
 
             for b, peptide_name in enumerate(batch_peptides):
                 pep_len = len(peptide_seqs[peptide_name])
