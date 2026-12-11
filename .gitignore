@@ -22,8 +22,9 @@ venv/
 #     python -m src.embed_mint
 /embeddings/pairs_mint*.npz
 /embeddings/mint_input.csv
-
-
+embeddings/mint_pilot_pairs.npz
+embeddings/mint_full_pairs.npz
+Data/mint_full_pairs.csv
 
 # Model checkpoints and arrays, too big for git.
 /checkpoints/
@@ -40,6 +41,7 @@ venv/
 slurm-*.out
 mint_*.out
 losses_*.out
+optuna_study.db
 
 # Editors and OS
 .vscode/
@@ -48,3 +50,7 @@ losses_*.out
 
 # Training outputs
 checkpoints/
+
+# MINT checkpoint (large; download locally, see README)
+/models/
+*.ckpt

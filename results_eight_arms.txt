@@ -1,0 +1,108 @@
+=== summary ===
+edgesonly  mAP 0.3871 +- 0.1240 | AUROC 0.8807
+edgecount  mAP 0.0287 +- 0.0167 | AUROC 0.5063
+shuffled   mAP 0.0317 +- 0.0140 | AUROC 0.4816
+edgeattn   mAP 0.3921 +- 0.1332 | AUROC 0.8791
+pairfeat   mAP 0.3446 +- 0.1178 | AUROC 0.8697
+open       mAP 0.1316 +- 0.0825 | AUROC 0.8046
+nodesonly  mAP 0.3981 +- 0.1071 | AUROC 0.8712
+nodefeat   mAP 0.4240 +- 0.1401 | AUROC 0.8789
+random     mAP 0.0211
+deorph     mAP 0.4500
+
+per-fold test mAP
+arm   edgeattn  edgecount  edgesonly  nodefeat  nodesonly      open  pairfeat  shuffled
+fold                                                                                   
+0     0.269990   0.015829   0.262651  0.298962   0.299182  0.034846  0.161483  0.020458
+1     0.253381   0.048337   0.260941  0.245579   0.263255  0.223223  0.289209  0.053360
+2     0.367465   0.044475   0.369845  0.510508   0.543638  0.209783  0.351997  0.027863
+3     0.210413   0.056910   0.223392  0.235540   0.313817  0.271982  0.259477  0.053283
+4     0.297243   0.012400   0.287804  0.330726   0.344541  0.070670  0.197814  0.037094
+5     0.480940   0.022911   0.464370  0.504415   0.379844  0.140284  0.399194  0.013592
+6     0.563367   0.036996   0.563453  0.619589   0.600705  0.099812  0.346538  0.040638
+7     0.593828   0.009403   0.539732  0.592716   0.438943  0.044397  0.503252  0.017737
+8     0.445700   0.016880   0.480541  0.488061   0.374696  0.063826  0.486637  0.028844
+9     0.438318   0.022846   0.418431  0.413676   0.422775  0.157646  0.450476  0.024237
+
+=== paired across the folds ===
+edgesonly  vs open       delta +0.2555  t +4.56  p 0.001  | 9/10 wins | could detect 0.1267
+edgecount  vs edgesonly  delta -0.3584  t -8.62  p 0.000  | 0/10 wins | could detect 0.0940
+shuffled   vs edgesonly  delta -0.3554  t -8.54  p 0.000  | 0/10 wins | could detect 0.0940
+shuffled   vs open       delta -0.0999  t -4.22  p 0.002  | 0/10 wins | could detect 0.0535
+edgecount  vs open       delta -0.1029  t -4.81  p 0.001  | 0/10 wins | could detect 0.0484
+edgeattn   vs edgesonly  delta +0.0049  t +0.67  p 0.521  | 5/10 wins | could detect 0.0167
+pairfeat   vs edgesonly  delta -0.0425  t -1.70  p 0.124  | 4/10 wins | could detect 0.0566
+nodesonly  vs edgesonly  delta +0.0110  t +0.39  p 0.705  | 7/10 wins | could detect 0.0638
+nodefeat   vs edgesonly  delta +0.0369  t +2.65  p 0.026  | 8/10 wins | could detect 0.0314
+nodefeat   vs open       delta +0.2923  t +4.87  p 0.001  | 9/10 wins | could detect 0.1356
+Done. See pairfeat_all_3seeds.csv
+
+=== summary ===
+edgesonly  mAP 0.3925 +- 0.1268 | AUROC 0.8816
+edgecount  mAP 0.0304 +- 0.0162 | AUROC 0.5013
+shuffled   mAP 0.0346 +- 0.0156 | AUROC 0.4934
+open       mAP 0.1212 +- 0.0688 | AUROC 0.7927
+random     mAP 0.0211
+deorph     mAP 0.4500
+
+per-fold test mAP
+arm   edgecount  edgesonly      open  shuffled
+fold                                          
+0      0.016585   0.260163  0.033317  0.023202
+1      0.050962   0.245998  0.194862  0.065459
+2      0.040575   0.371799  0.164030  0.031895
+3      0.059319   0.240977  0.243867  0.056806
+4      0.011918   0.309267  0.086575  0.033679
+5      0.029169   0.450154  0.106037  0.020615
+6      0.036134   0.601684  0.102811  0.041660
+7      0.012197   0.529107  0.051969  0.019008
+8      0.023446   0.481635  0.059430  0.025579
+9      0.023956   0.434102  0.168673  0.028024
+
+=== paired across the folds ===
+edgesonly  vs open       delta +0.2713  t +5.10  p 0.001  | 9/10 wins | could detect 0.1201
+edgecount  vs edgesonly  delta -0.3621  t -8.59  p 0.000  | 0/10 wins | could detect 0.0953
+shuffled   vs edgesonly  delta -0.3579  t -8.37  p 0.000  | 0/10 wins | could detect 0.0966
+shuffled   vs open       delta -0.0866  t -4.72  p 0.001  | 0/10 wins | could detect 0.0414
+edgecount  vs open       delta -0.0907  t -5.17  p 0.001  | 0/10 wins | could detect 0.0397
+Done. See pairfeat_controls_25seeds.csv
+
+=== summary ===
+edgesonly  mAP 0.3888 +- 0.1245 | AUROC 0.8806
+edgecount  mAP 0.0326 +- 0.0152 | AUROC 0.5142
+shuffled   mAP 0.0341 +- 0.0161 | AUROC 0.4964
+edgeattn   mAP 0.3984 +- 0.1289 | AUROC 0.8835
+pairfeat   mAP 0.3377 +- 0.1179 | AUROC 0.8729
+open       mAP 0.1134 +- 0.0710 | AUROC 0.7901
+nodesonly  mAP 0.3965 +- 0.1099 | AUROC 0.8720
+nodefeat   mAP 0.4204 +- 0.1338 | AUROC 0.8843
+random     mAP 0.0211
+deorph     mAP 0.4500
+
+per-fold test mAP
+arm   edgeattn  edgecount  edgesonly  nodefeat  nodesonly      open  pairfeat  shuffled
+fold                                                                                   
+0     0.254270   0.016335   0.257616  0.287545   0.296955  0.034737  0.166854  0.021141
+1     0.261332   0.048682   0.241555  0.257390   0.264313  0.181341  0.303818  0.059996
+2     0.361151   0.041873   0.377193  0.472005   0.536140  0.195700  0.333085  0.030017
+3     0.230324   0.057467   0.240733  0.252647   0.314481  0.240384  0.270513  0.061769
+4     0.325996   0.011621   0.297108  0.336953   0.350855  0.054990  0.213581  0.035814
+5     0.467396   0.038248   0.441807  0.478506   0.397410  0.080429  0.305974  0.018138
+6     0.591071   0.037061   0.571969  0.641106   0.623160  0.091095  0.309333  0.042521
+7     0.545870   0.016627   0.538786  0.569001   0.367127  0.058411  0.530276  0.016616
+8     0.485689   0.035122   0.482095  0.491351   0.390239  0.058721  0.480263  0.026089
+9     0.460760   0.023291   0.439143  0.417327   0.423878  0.137859  0.462912  0.029283
+
+=== paired across the folds ===
+edgesonly  vs open       delta +0.2754  t +5.24  p 0.001  | 10/10 wins | could detect 0.1188
+edgecount  vs edgesonly  delta -0.3562  t -8.76  p 0.000  | 0/10 wins | could detect 0.0919
+shuffled   vs edgesonly  delta -0.3547  t -8.40  p 0.000  | 0/10 wins | could detect 0.0954
+shuffled   vs open       delta -0.0792  t -4.16  p 0.002  | 0/10 wins | could detect 0.0431
+edgecount  vs open       delta -0.0807  t -4.29  p 0.002  | 0/10 wins | could detect 0.0425
+edgeattn   vs edgesonly  delta +0.0096  t +1.92  p 0.086  | 7/10 wins | could detect 0.0113
+pairfeat   vs edgesonly  delta -0.0511  t -1.68  p 0.128  | 3/10 wins | could detect 0.0690
+nodesonly  vs edgesonly  delta +0.0077  t +0.26  p 0.800  | 6/10 wins | could detect 0.0664
+nodefeat   vs edgesonly  delta +0.0316  t +3.08  p 0.013  | 9/10 wins | could detect 0.0232
+nodefeat   vs open       delta +0.3070  t +5.60  p 0.000  | 10/10 wins | could detect 0.1238
+Done. See pairfeat_all_9seeds.csv
+
