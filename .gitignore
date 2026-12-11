@@ -57,3 +57,8 @@ AGENTS.md
 Agents.md
 .licenses/
 attach-devcontainer.ps1
+
+# Paper formatting / LaTeX drafts and compiled outputs
+/CS541FinalProject/
+Deconstructing AlphaFold2*.md
+Deconstructing AlphaFold2*.pdf
